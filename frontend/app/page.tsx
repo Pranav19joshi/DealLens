@@ -1,0 +1,177 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Badge, ErrorNote, Spinner } from "@/components/ui";
+import { call, money, verdictTone, type Currency, type RunRow } from "@/lib/api";
+
+const EXAMPLES = ["TCS.NS", "INFY.NS", "MSFT", "NKE"];
+const SHOWN = 8;
+
+export default function Home() {
+  const router = useRouter();
+  const [ticker, setTicker] = useState("");
+  const [price, setPrice] = useState("");
+  const [chosen, setChosen] = useState<Currency | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [runs, setRuns] = useState<RunRow[] | null>(null);
+  const [all, setAll] = useState(false);
+
+  // Follows the ticker until you pick one yourself.
+  const currency: Currency = chosen ?? (/\.(NS|BO)$/i.test(ticker.trim()) ? "INR" : "USD");
+  const amount = price.trim() === "" ? null : Number(price.replace(/,/g, ""));
+  const badPrice = amount !== null && !(amount > 0);
+
+  useEffect(() => {
+    call<RunRow[]>("/runs").then(setRuns, (e: Error) => {
+      setRuns([]);
+      setError(e.message);
+    });
+  }, []);
+
+  async function start(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      const { run_id } = await call<{ run_id: string }>("/runs", {
+        ticker,
+        asking_price: amount,
+        price_currency: amount === null ? null : currency,
+      });
+      router.push(`/run/?id=${encodeURIComponent(run_id)}`);
+    } catch (err) {
+      setError((err as Error).message);
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="relative">
+      <div className="grid-bg pointer-events-none absolute inset-x-0 top-0 h-[640px]" />
+      <div className="glow pointer-events-none absolute inset-x-0 top-0 h-[640px]" />
+
+      <section className="relative mx-auto max-w-2xl px-5 pt-20 pb-16 text-center sm:pt-28">
+        <h1 className="animate-rise text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-6xl">
+          What is this company really worth?
+        </h1>
+        <p className="mx-auto mt-5 max-w-lg animate-rise text-base text-soft text-pretty sm:text-lg" style={{ animationDelay: "60ms" }}>
+          Type a ticker. Get a fair value, the risks, a verdict on the price and a deal memo.
+        </p>
+
+        <form onSubmit={start} className="mt-10 animate-rise text-left" style={{ animationDelay: "120ms" }}>
+          <div className="card overflow-hidden shadow-[0_0_80px_-20px_rgb(50_145_255/0.35)] transition-colors focus-within:border-edge">
+            <label className="block px-5 pt-4">
+              <span className="text-xs text-soft">Ticker</span>
+              <input
+                value={ticker}
+                onChange={(e) => setTicker(e.target.value.toUpperCase())}
+                placeholder="TCS.NS"
+                autoFocus
+                required
+                maxLength={20}
+                spellCheck={false}
+                autoComplete="off"
+                className="mt-1 w-full bg-transparent pb-4 font-mono text-2xl tracking-tight outline-none placeholder:text-[#4a4a4a]"
+              />
+            </label>
+            <div className="flex flex-wrap items-end gap-x-4 gap-y-3 border-t border-line px-5 py-4">
+              <label className="min-w-40 flex-1">
+                <span className="text-xs text-soft">Asking price for all the shares (optional)</span>
+                <input
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
+                  inputMode="decimal"
+                  placeholder={currency === "INR" ? "900000" : "40000"}
+                  aria-invalid={badPrice}
+                  autoComplete="off"
+                  className="mt-1 w-full bg-transparent font-mono text-base outline-none placeholder:text-[#4a4a4a]"
+                />
+              </label>
+              <div className="flex rounded-lg border border-edge p-0.5 text-[13px]" role="group" aria-label="Price unit">
+                {(["INR", "USD"] as const).map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    aria-pressed={currency === c}
+                    onClick={() => setChosen(c)}
+                    className={`rounded-md px-2.5 py-1 transition-colors ${currency === c ? "bg-ink text-black" : "text-soft hover:text-ink"}`}
+                  >
+                    {c === "INR" ? "₹ crore" : "$ million"}
+                  </button>
+                ))}
+              </div>
+              <button className="btn btn-main" disabled={busy || !ticker.trim() || badPrice}>
+                {busy && <Spinner />}
+                {busy ? "Starting" : "Analyze"}
+              </button>
+            </div>
+          </div>
+          <div className="mt-3 flex min-h-6 flex-wrap items-center gap-2 px-1 text-[13px] text-dim">
+            {badPrice ? (
+              <span className="text-bad">Type the price as a number above zero.</span>
+            ) : amount ? (
+              <span>That is {money(amount, currency)} for the whole company.</span>
+            ) : (
+              <>
+                Try
+                {EXAMPLES.map((t) => (
+                  <button key={t} type="button" onClick={() => setTicker(t)} className="rounded border border-line px-2 py-0.5 font-mono text-xs text-soft hover:border-edge hover:text-ink">
+                    {t}
+                  </button>
+                ))}
+              </>
+            )}
+          </div>
+          {error && (
+            <div className="mt-3">
+              <ErrorNote>{error}</ErrorNote>
+            </div>
+          )}
+        </form>
+      </section>
+
+      <section className="relative mx-auto max-w-4xl px-5 pb-20">
+        <h2 className="mb-3 text-sm font-medium text-soft">Past runs</h2>
+        <div className="card divide-y divide-line overflow-hidden">
+          {runs === null && <div className="flex justify-center p-8 text-soft"><Spinner /></div>}
+          {runs?.length === 0 && <p className="p-8 text-center text-sm text-dim">Your runs will show up here.</p>}
+          {runs?.slice(0, all ? undefined : SHOWN).map((run) => (
+            <Link key={run.run_id} prefetch={false} href={`/run/?id=${encodeURIComponent(run.run_id)}`} className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-raised">
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium">{run.company_name ?? run.ticker}</p>
+                <p className="mt-0.5 font-mono text-xs text-dim">
+                  {run.ticker} · {runDate(run.run_id)}
+                </p>
+              </div>
+              <span className="hidden font-mono text-sm text-soft tabular-nums sm:block">{run.fair_mid !== null && money(run.fair_mid, run.currency)}</span>
+              <span className="flex w-40 justify-end">
+                {run.state === "complete" ? (
+                  <Badge tone={verdictTone(run.verdict)}>{run.verdict}</Badge>
+                ) : run.state === "running" ? (
+                  <Badge><Spinner className="size-3" /> Running</Badge>
+                ) : (
+                  <Badge tone={run.state === "failed" ? "bad" : "none"}>{run.state === "failed" ? "Failed" : "Not finished"}</Badge>
+                )}
+              </span>
+            </Link>
+          ))}
+          {runs && runs.length > SHOWN && !all && (
+            <button onClick={() => setAll(true)} className="w-full py-3 text-[13px] text-soft hover:bg-raised hover:text-ink">
+              Show all {runs.length}
+            </button>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/** Run ids start with their time: 20261226-165845-... */
+function runDate(id: string) {
+  const [, y, mo, d, h, mi] = id.match(/^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)/) ?? [];
+  if (!y) return "";
+  return new Date(+y, +mo - 1, +d, +h, +mi).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+}

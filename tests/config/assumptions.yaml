@@ -1,0 +1,45 @@
+# Starting assumptions to tune, not market facts. Fractions: 0.20 = 20%.
+
+validation:
+  ebitda_tolerance_pct_ebitda: 0.02
+  ebitda_tolerance_pct_revenue: 0.0025
+
+peers:
+  min_ev_ebitda: 2.0
+  max_ev_ebitda: 50.0
+  min_count: 6            # fewer lowers confidence
+  max_count: 10
+  manual_review_below: 4  # fewer ends in "Manual Review"
+  size_gap_flag: 10.0     # flag a peer 10x larger or smaller by revenue
+
+comps:
+  min_ebitda_margin: 0.02 # below this, use EV/Revenue
+  dlom_private: 0.20
+  dlom_public: 0.0
+
+wacc:
+  statutory_tax: 0.25     # peer betas and the tax shield on debt
+  default_beta: 1.0       # used only when no peer has a beta
+  private_premium: 0.03
+  debt_spread_min: 0.01
+  debt_spread_max: 0.08
+  debt_spread_default: 0.02 # no debt, or interest unknown
+
+dcf:
+  growth_min: -0.10
+  growth_max: 0.25
+  terminal_growth:
+    USD: 0.025
+    INR: 0.05
+  nwc_pct_of_revenue_change: 0.05
+  nwc_pct_max: 0.30       # reported figure is used only between 0 and this
+  max_reported_tax: 0.40
+  default_tax: 0.25
+  grid_wacc_step: 0.01
+  grid_growth_step: 0.005
+  min_wacc_minus_g: 0.03
+  terminal_value_warning: 0.75
+
+blend:
+  comps_weight: 0.60
+  max_midpoint_gap: 0.50  # gap / average of the two midpoints

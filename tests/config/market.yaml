@@ -1,0 +1,25 @@
+# Market rates by currency, as fractions (0.05 = 5%).
+#
+# risk-free rate = bond_yield - default_spread
+# Damodaran's equity risk premiums already include country risk, so using the
+# full government bond yield with them would count that risk twice.
+#
+# Refresh these by hand and update the dates.
+
+USD:
+  bond_yield: 0.0503
+  bond_yield_source: "US 10-year Treasury, https://tradingeconomics.com/united-states/government-bond-yield"
+  bond_yield_date: 2026-12-24
+  default_spread: 0.0023
+  equity_risk_premium: 0.0446
+  premium_source: "Damodaran, https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html"
+  premium_date: 2026-01-05
+
+INR:
+  bond_yield: 0.0727
+  bond_yield_source: "India 10-year government bond, https://in.investing.com/rates-bonds/india-10-year-bond-yield-historical-data"
+  bond_yield_date: 2026-12-23
+  default_spread: 0.0187
+  equity_risk_premium: 0.0708
+  premium_source: "Damodaran, https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html"
+  premium_date: 2026-01-05
