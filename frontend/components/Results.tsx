@@ -11,6 +11,8 @@ import ValueChart from "@/components/ValueChart";
 import { call, money, pct, verdictTone, type Overrides, type Run, type Valuation, type Verdict } from "@/lib/api";
 
 const NONE: Overrides = { growth: null, discount_rate: null, terminal_growth: null, ebit_margin: null, excluded_peers: [] };
+/** Further than this from the market value, the page shows a warning. The verdict doesn't use it. */
+const FAR = 0.3;
 const same = (a: Overrides, b: Overrides) =>
   JSON.stringify({ ...a, excluded_peers: [...a.excluded_peers].sort() }) === JSON.stringify({ ...b, excluded_peers: [...b.excluded_peers].sort() });
 
@@ -121,11 +123,16 @@ export default function Results({ run, send }: { run: Run; send: (action: string
             }
           />
           <Stat label="Risk" value={risks.risk_tier} note={risks.news_count || risks.qual_flags.length ? "From ratios and news headlines" : "From ratios only"} />
-          <Stat label="Confidence" value={valuation.confidence} note={`Based on ${valuation.peer_count} similar companies`} />
+          <Stat label="Confidence" value={valuation.confidence} note={`How well the data and the methods agree, not how accurate the value is. ${valuation.peer_count} similar companies`} />
         </dl>
       </section>
 
       <Section title="Fair value of all the shares" note={chartNote}>
+        {versusMarket !== null && Math.abs(versusMarket) > FAR && (
+          <p className="mb-6 rounded-lg border border-warn/30 bg-warn/10 px-4 py-3 text-sm text-warn">
+            Our value is far from the stock market&apos;s. The market may know something this model doesn&apos;t, so don&apos;t rely on the verdict alone.
+          </p>
+        )}
         <ValueChart valuation={valuation} price={deal.asking_price_equity} currency={deal.currency} />
       </Section>
 

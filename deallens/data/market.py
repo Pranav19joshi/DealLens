@@ -50,6 +50,9 @@ SUBUNITS = {"GBp": "GBP", "ILA": "ILS", "ZAc": "ZAR"}
 
 MIN_BETA_MONTHS = 24
 MAX_EBIT_GAP = 0.4
+MAX_PROFIT_EXCESS = 1.25
+MIN_ANALYSTS = 3
+MAX_BASE_GAP = 0.10
 
 
 @dataclass
@@ -59,6 +62,9 @@ class PeriodFigures:
     revenue: float
     operating_income: float
     da: float
+    # The newest year with sales, which forecasts start from, even if its profit isn't out yet.
+    year_end: date | None = None
+    year_revenue: float | None = None
     revenue_prior: float | None = None
     ebitda_prior: float | None = None
     gross_profit: float | None = None
@@ -91,6 +97,7 @@ class CompanyData:
     cash: float | None
     minority_interest: float | None
     figures: PeriodFigures
+    expected_growth: float | None = None
 
     @property
     def company_id(self) -> str:
@@ -158,6 +165,7 @@ def _raw(income: pd.DataFrame, cash: pd.DataFrame, column) -> dict[str, float | 
         "operating_income": _value(income, column, *OPERATING_INCOME),
         "da": da,
         "ebit": _value(income, column, "EBIT"),
+        "normalized_ebitda": _value(income, column, "Normalized EBITDA"),
         "gross_profit": _value(income, column, "Gross Profit"),
         "interest_expense": _value(income, column, "Interest Expense"),
         "tax": _value(income, column, "Tax Provision"),
@@ -178,14 +186,16 @@ def _complete(raw: dict) -> bool:
 
 
 def _trailing_year(income: pd.DataFrame, cash: pd.DataFrame, year_end) -> tuple[dict, date] | None:
-    """The sum of the last four quarters, only if all four are complete and in a row."""
-    columns = _columns(income)[:4]
-    if len(columns) < 4 or columns[0] <= year_end:
-        return None
-    if not 250 <= (columns[0] - columns[3]).days <= 290:
-        return None
-    quarters = [_raw(income, cash, c) for c in columns]
-    if not all(_complete(q) for q in quarters):
+    """The sum of the last four quarters, only if all four are complete and in a row.
+    Yahoo can publish a new quarter half filled in; then the four before it are used."""
+    newest = _columns(income)
+    for columns in (newest[:4], newest[1:5]):
+        if len(columns) < 4 or columns[0] <= year_end:
+            return None
+        quarters = [_raw(income, cash, c) for c in columns]
+        if 250 <= (columns[0] - columns[3]).days <= 290 and all(_complete(q) for q in quarters):
+            break
+    else:
         return None
     total = {
         k: None if any(q[k] is None for q in quarters) else sum(q[k] for q in quarters)
@@ -205,12 +215,46 @@ def _latest_year(years: list[tuple]) -> tuple[int, list[str]]:
     raise MarketDataError(f"no {missing.replace('_', ' ')} in the statements, so no EBITDA")
 
 
+def _real_profit(raw: dict, newest_margin: float | None) -> float | None:
+    """Yahoo leaves costs out of operating income for some companies, such as HCL.
+    It is replaced only when two other Yahoo figures both say it is far too high."""
+    if raw["normalized_ebitda"] is None or newest_margin is None:
+        return None
+    income, normal = raw["operating_income"], raw["normalized_ebitda"] - raw["da"]
+    limit = max(normal, newest_margin * raw["revenue"]) * MAX_PROFIT_EXCESS
+    return normal if normal > 0 and income > limit else None
+
+
+def expected_growth(
+    estimates: pd.DataFrame | None, period_end: date, year_end: date, year_revenue: float
+) -> float | None:
+    """Analysts' average sales growth forecast for the 12 months after period_end.
+    Mixes the current and next financial years, because period_end can fall inside one.
+    year_revenue is the last full year's reported sales, in the currency of the estimates."""
+    if estimates is None or not {"0y", "+1y"} <= set(estimates.index):
+        return None
+    this, following = estimates.loc["0y"], estimates.loc["+1y"]
+    if not min(this["numberOfAnalysts"], following["numberOfAnalysts"]) >= MIN_ANALYSTS:
+        return None
+    last, now, then = this["yearAgoRevenue"], this["avg"], following["avg"]
+    if not all(pd.notna(v) and v > 0 for v in (last, now, then)):
+        return None
+    # Yahoo's starting point is sometimes wrong, as for every Japanese company checked: part of a year,
+    # or another way of counting sales. The growth is then wrong too.
+    if abs(last / year_revenue - 1) > MAX_BASE_GAP:
+        return None
+    done = min(max((period_end - year_end).days / 365, 0), 1)
+    return float(((1 - done) * now + done * then) / ((1 - done) * last + done * now) - 1)
+
+
 def build_figures(
     annual_income: pd.DataFrame,
     quarterly_income: pd.DataFrame,
     annual_cash: pd.DataFrame,
     quarterly_cash: pd.DataFrame,
+    newest_margin: float | None = None,
 ) -> PeriodFigures:
+    """newest_margin is Yahoo's own operating margin, used to check the statements."""
     years = [
         (c, raw)
         for c in _columns(annual_income)
@@ -247,6 +291,13 @@ def build_figures(
             flags.append("Cash flow figures are scaled from the last full year")
         latest = total
 
+    if (profit := _real_profit(latest, newest_margin)) is not None:
+        latest = {**latest, "operating_income": profit}
+        flags.append("Yahoo's operating income leaves out costs; its normalized profit is used instead")
+        # Last year's figure has the same fault, so it is replaced the same way or left out.
+        normal = prior["normalized_ebitda"] if prior else None
+        ebitda_prior = normal * (revenue_prior / prior["revenue"]) if normal and revenue_prior else None
+
     income, ebit = latest["operating_income"], latest["ebit"]
     if ebit is not None and abs(income - ebit) > MAX_EBIT_GAP * max(abs(income), abs(ebit)):
         flags.append("Operating income and EBIT are far apart: one-off items or bad data")
@@ -260,6 +311,8 @@ def build_figures(
         revenue=latest["revenue"],
         operating_income=latest["operating_income"],
         da=latest["da"],
+        year_end=years[0][0].date(),
+        year_revenue=years[0][1]["revenue"],
         revenue_prior=revenue_prior,
         ebitda_prior=ebitda_prior,
         gross_profit=latest["gross_profit"],
@@ -382,7 +435,11 @@ class YahooSource:
             raise MarketDataError("market cap or currency is missing")
 
         figures = build_figures(
-            company.income_stmt, company.quarterly_income_stmt, company.cashflow, company.quarterly_cashflow
+            company.income_stmt,
+            company.quarterly_income_stmt,
+            company.cashflow,
+            company.quarterly_cashflow,
+            info.get("operatingMargins"),
         )
         price_currency = SUBUNITS.get(info["currency"], info["currency"])
         currency = statement_currency(
@@ -394,6 +451,13 @@ class YahooSource:
         beta = None
         if listing in INDEXES:
             beta = compute_beta(_monthly_closes(company), self._index(INDEXES[listing]))
+
+        try:
+            estimates = company.revenue_estimate
+            base = figures.year_revenue * get_rate(currency, estimates.loc["0y", "currency"])
+            forecast = expected_growth(estimates, figures.period_end, figures.year_end, base)
+        except Exception:  # forecasts are a bonus; yfinance raises many kinds of error
+            forecast = None
 
         return CompanyData(
             ticker=ticker,
@@ -407,6 +471,7 @@ class YahooSource:
             market_cap=float(info["marketCap"]),
             beta=beta,
             figures=figures,
+            expected_growth=forecast,
             **balance,
         )
 

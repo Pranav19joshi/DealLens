@@ -6,12 +6,12 @@ validation:
 
 peers:
   min_ev_ebitda: 2.0
-  max_ev_ebitda: 50.0
+  max_ev_ebitda: 100.0    # high, so fast growers keep their closest peers
   min_count: 6            # fewer lowers confidence
   max_count: 10
   manual_review_below: 4  # fewer ends in "Manual Review"
   size_gap_flag: 10.0     # flag a peer 10x larger or smaller by revenue
-  max_growth_gap: 0.10    # drop peers growing 10 points faster or slower, while 6 remain
+  max_growth_gap: 0.10    # expected growth if known; drop peers growing 10 points faster or slower, while 6 remain
 
 comps:
   min_ebitda_margin: 0.02 # below this, use EV/Revenue
@@ -26,10 +26,12 @@ wacc:
   debt_spread_min: 0.01
   debt_spread_max: 0.08
   debt_spread_default: 0.02 # no debt, or interest unknown
+  beta_pull: 0.333        # Blume's adjustment: a third of the way towards 1
 
 dcf:
+  years: 10               # growth fades to the terminal rate over this time
   growth_min: -0.10
-  growth_max: 0.25
+  growth_max: 0.25        # higher limits gave wild values for some fast growers
   terminal_growth:
     USD: 0.025
     INR: 0.05
@@ -41,7 +43,7 @@ dcf:
   grid_growth_step: 0.005
   min_wacc_minus_g: 0.03
   terminal_value_warning: 0.75
-  terminal_capex_to_da: 1.1 # CapEx moves to this multiple of D&A by year 5
+  terminal_capex_to_da: 1.1 # CapEx moves to this multiple of D&A by the last year
 
 blend:
   comps_weight: 0.60

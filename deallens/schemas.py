@@ -71,9 +71,11 @@ class WaccSettings(Model):
     debt_spread_min: float
     debt_spread_max: float
     debt_spread_default: float
+    beta_pull: float = Field(default=0, ge=0, le=1, description="How far each peer beta moves towards 1")
 
 
 class DcfSettings(Model):
+    years: int = Field(default=5, ge=2, le=15)
     growth_min: float
     growth_max: float
     terminal_growth: dict[str, float]
@@ -195,6 +197,9 @@ class Financials(Model):
     period_end: date
     revenue: float | None = None
     revenue_prior: float | None = None
+    expected_growth: float | None = Field(
+        default=None, description="Analysts' average sales growth forecast for the 12 months after period_end"
+    )
     gross_profit: float | None = None
     ebitda: float | None = None
     ebitda_prior: float | None = None
@@ -217,6 +222,10 @@ class Financials(Model):
     flags: list[str] = []
     confirmed: bool = False
 
+    @property
+    def past_growth(self) -> float | None:
+        return self.revenue / self.revenue_prior - 1 if self.revenue and (self.revenue_prior or 0) > 0 else None
+
 
 # --- peers.json --------------------------------------------------------------
 
@@ -227,6 +236,7 @@ class Peer(Model):
     ev_ebitda: float | None = None
     ev_revenue: float | None = None
     growth: float | None = None
+    expected_growth: float | None = None
     ebitda_margin: float | None = None
     beta: float | None = None
     debt_to_equity: float | None = Field(
@@ -373,6 +383,7 @@ class DcfResult(Model):
     tax_rate: float
     nwc_pct: float
     terminal_growth: float
+    growth_basis: Literal["past", "expected"] = "past"
     years: list[DcfYear]
     enterprise_value: float
     terminal_value_share: float

@@ -7,6 +7,7 @@ from deallens.schemas import (
     ExcludedPeer,
     Financials,
     Multiple,
+    Peer,
     PeerCandidate,
     PeerSet,
     PeerSettings,
@@ -28,11 +29,23 @@ def _problem(c: PeerCandidate, multiple: Multiple, settings: PeerSettings) -> st
     return None
 
 
-def _distance(c: PeerCandidate, growth: float | None, margin: float | None) -> tuple[int, float]:
+def _growth_pair(peer: Peer, fin: Financials) -> tuple[float, float] | None:
+    """Peer and target growth: expected when both have a forecast, otherwise last year's."""
+    if peer.expected_growth is not None and fin.expected_growth is not None:
+        return peer.expected_growth, fin.expected_growth
+    if peer.growth is not None and fin.past_growth is not None:
+        return peer.growth, fin.past_growth
+    return None
+
+
+def _distance(c: PeerCandidate, fin: Financials) -> tuple[int, float]:
     """How unlike the target a peer is. Peers with fewer comparable metrics rank last."""
-    pairs = [(c.peer.growth, growth), (c.peer.ebitda_margin, margin)]
-    gaps = [abs(a - b) for a, b in pairs if a is not None and b is not None]
-    return len(pairs) - len(gaps), sum(gaps)
+    gaps = []
+    if pair := _growth_pair(c.peer, fin):
+        gaps.append(abs(pair[0] - pair[1]))
+    if c.peer.ebitda_margin is not None and fin.ebitda is not None:
+        gaps.append(abs(c.peer.ebitda_margin - fin.ebitda / fin.revenue))
+    return 2 - len(gaps), sum(gaps)
 
 
 def filter_peers(
@@ -61,24 +74,24 @@ def filter_peers(
         else:
             by_company[c.company_id] = c
 
-    growth = fin.revenue / fin.revenue_prior - 1 if (fin.revenue_prior or 0) > 0 else None
-    margin = fin.ebitda / fin.revenue if fin.ebitda is not None else None
     unique = [c for c in valid if by_company[c.company_id] is c]
-    ranked = sorted(unique, key=lambda c: _distance(c, growth, margin))
+    ranked = sorted(unique, key=lambda c: _distance(c, fin))
     domestic = [c for c in ranked if c.peer.listing_country == fin.country]
     foreign = [c for c in ranked if c.peer.listing_country != fin.country]
 
     # Investors pay more for growth, so a much faster or slower grower distorts the multiple.
-    if growth is not None and settings.max_growth_gap is not None:
+    if settings.max_growth_gap is not None:
 
         def growth_gap(c: PeerCandidate) -> float:
-            return 0 if c.peer.growth is None else abs(c.peer.growth - growth)
+            pair = _growth_pair(c.peer, fin)
+            return abs(pair[0] - pair[1]) if pair else 0
 
         for c in sorted(domestic, key=growth_gap, reverse=True):
             if len(domestic) <= settings.min_count or growth_gap(c) <= settings.max_growth_gap:
                 break
             domestic.remove(c)
-            exclude(c, f"Revenue growth of {c.peer.growth:.0%} is far from the target's {growth:.0%}")
+            theirs, ours = _growth_pair(c.peer, fin)
+            exclude(c, f"Revenue growth of {theirs:.0%} is far from the target's {ours:.0%}")
 
     confidence = Confidence.HIGH
     chosen = domestic[: settings.max_count]

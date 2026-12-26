@@ -60,6 +60,8 @@ def memo_values(
     add_money("ebitda", fin.ebitda)
     if (fin.revenue_prior or 0) > 0:
         values["revenue_growth"] = f"{fin.revenue / fin.revenue_prior - 1:.1%}"
+    if fin.expected_growth is not None:
+        values["expected_revenue_growth"] = f"{fin.expected_growth:.1%}"
     if fin.ebitda is not None:
         values["ebitda_margin"] = f"{fin.ebitda / fin.revenue:.1%}"
     add_money("net_debt" if val.net_debt >= 0 else "net_cash", abs(val.net_debt))

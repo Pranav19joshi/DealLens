@@ -1,8 +1,6 @@
-"""Five-year discounted cash flow with a 3x3 sensitivity grid."""
+"""Discounted cash flow with a 3x3 sensitivity grid."""
 
 from deallens.schemas import DcfResult, DcfSettings, DcfYear, Financials, Range, WaccResult
-
-YEARS = 5
 
 
 def _tax_rate(fin: Financials, settings: DcfSettings) -> tuple[float, str | None]:
@@ -24,26 +22,33 @@ def _nwc_pct(fin: Financials, settings: DcfSettings) -> float:
 
 
 def project(
-    fin: Financials, start_growth: float, g: float, tax: float, nwc_pct: float, end_capex_to_da: float | None = None
+    fin: Financials,
+    start_growth: float,
+    g: float,
+    tax: float,
+    nwc_pct: float,
+    end_capex_to_da: float | None = None,
+    horizon: int = 5,
 ) -> list[DcfYear]:
-    """CapEx moves in a straight line to end_capex_to_da x D&A by the last year, if given."""
+    """Growth fades in a straight line to g by the last year.
+    CapEx moves in a straight line to end_capex_to_da x D&A by the last year, if given."""
     ebit_margin = fin.ebit / fin.revenue
     da_pct = fin.da / fin.revenue
     capex_pct = fin.capex / fin.revenue
     years = []
     previous = fin.revenue
-    for t in range(1, YEARS + 1):
-        growth = start_growth + (g - start_growth) * (t - 1) / (YEARS - 1)
+    for t in range(1, horizon + 1):
+        growth = start_growth + (g - start_growth) * (t - 1) / (horizon - 1)
         revenue = previous * (1 + growth)
         ebit = revenue * ebit_margin
         da = revenue * da_pct
         if end_capex_to_da is None:
             capex = revenue * capex_pct
-            if t == YEARS:
+            if t == horizon:
                 capex = max(capex, da)
         else:
             end_pct = da_pct * end_capex_to_da
-            capex = revenue * (capex_pct + (end_pct - capex_pct) * (t - 1) / (YEARS - 1))
+            capex = revenue * (capex_pct + (end_pct - capex_pct) * (t - 1) / (horizon - 1))
         nwc_change = nwc_pct * (revenue - previous)
         years.append(
             DcfYear(
@@ -96,10 +101,12 @@ def value_dcf(
         warnings.append(warning)
     nwc_pct = _nwc_pct(fin, settings)
 
+    # What analysts expect says more about future cash than what last year brought.
+    basis = "past" if fin.expected_growth is None else "expected"
+    growth = fin.past_growth if fin.expected_growth is None else fin.expected_growth
     if growth_override is not None:
         start_growth = growth_override
-    elif fin.revenue_prior is not None and fin.revenue_prior > 0:
-        growth = fin.revenue / fin.revenue_prior - 1
+    elif growth is not None:
         start_growth = min(max(growth, settings.growth_min), settings.growth_max)
     else:
         start_growth = g
@@ -108,11 +115,11 @@ def value_dcf(
     end_capex = settings.terminal_capex_to_da
     if end_capex is not None and fin.da > 0 and fin.capex > 2 * fin.da:
         warnings.append(
-            f"CapEx is {fin.capex / fin.da:.1f}x D&A; the DCF assumes it falls to {end_capex:g}x by year {YEARS}"
+            f"CapEx is {fin.capex / fin.da:.1f}x D&A; the DCF assumes it falls to {end_capex:g}x by year {settings.years}"
         )
-    years = project(fin, start_growth, g, tax, nwc_pct, end_capex)
+    years = project(fin, start_growth, g, tax, nwc_pct, end_capex, settings.years)
     if years[-1].fcff <= 0:
-        return None, warnings + ["DCF skipped: year 5 cash flow is not positive"]
+        return None, warnings + [f"DCF skipped: year {settings.years} cash flow is not positive"]
     enterprise_value, terminal = discount([y.fcff for y in years], wacc, g)
     if enterprise_value <= 0:
         return None, warnings + ["DCF skipped: enterprise value is not positive"]
@@ -128,7 +135,7 @@ def value_dcf(
         # The tolerance keeps float noise from blanking a cell exactly on the limit.
         if w - cell_g < settings.min_wacc_minus_g - 1e-12:
             return None
-        fcffs = [y.fcff for y in project(fin, start_growth, cell_g, tax, nwc_pct, end_capex)]
+        fcffs = [y.fcff for y in project(fin, start_growth, cell_g, tax, nwc_pct, end_capex, settings.years)]
         if fcffs[-1] <= 0:
             return None
         return discount(fcffs, w, cell_g)[0] - net_debt
@@ -149,6 +156,7 @@ def value_dcf(
             tax_rate=tax,
             nwc_pct=nwc_pct,
             terminal_growth=g,
+            growth_basis=basis,
             years=years,
             enterprise_value=enterprise_value,
             terminal_value_share=share,

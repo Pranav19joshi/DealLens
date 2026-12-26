@@ -58,6 +58,7 @@ def build_candidate(
         ev_ebitda=ev / f.ebitda if f.ebitda > 0 else None,
         ev_revenue=ev / f.revenue if f.revenue > 0 else None,
         growth=f.revenue / f.revenue_prior - 1 if f.revenue_prior else None,
+        expected_growth=company.expected_growth,
         ebitda_margin=f.ebitda / f.revenue if f.revenue > 0 else None,
         beta=company.beta,
         debt_to_equity=None if company.total_debt is None else company.total_debt / market_cap,

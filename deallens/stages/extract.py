@@ -29,6 +29,7 @@ def financials_from_market(company: CompanyData) -> Financials:
         period_end=f.period_end,
         revenue=scaled(f.revenue),
         revenue_prior=scaled(f.revenue_prior),
+        expected_growth=company.expected_growth,
         gross_profit=scaled(f.gross_profit),
         ebitda=scaled(f.ebitda),
         ebitda_prior=scaled(f.ebitda_prior),

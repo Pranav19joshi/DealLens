@@ -20,6 +20,7 @@ export type Valuation = {
     wacc: { wacc: number };
     terminal_growth: number;
     terminal_value_share: number;
+    growth_basis?: "past" | "expected";
     years: { year: number; growth: number; revenue: number; fcff: number }[];
     equity: Range;
   } | null;
@@ -43,6 +44,7 @@ export type Peer = {
   ev_ebitda: number | null;
   ev_revenue: number | null;
   growth: number | null;
+  expected_growth?: number | null;
   ebitda_margin: number | null;
   listing_country: string;
   why_similar: string;
@@ -64,6 +66,7 @@ export type Run = {
     revenue: number;
     ebitda: number | null;
     revenue_prior: number | null;
+    expected_growth?: number | null;
     period_type: string;
     period_end: string;
     flags: string[];

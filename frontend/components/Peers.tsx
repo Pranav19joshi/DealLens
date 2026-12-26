@@ -9,6 +9,7 @@ export default function Peers({ run, excluded, onChange }: { run: Run; excluded:
   const { selected, excluded: rejected, primary_multiple } = run.peers!;
   const fin = run.financials!;
   const byEbitda = primary_multiple === "ev_ebitda";
+  const expected = fin.expected_growth != null;
   const used = selected.filter((p) => !excluded.includes(p.ticker)).length;
   const toggle = (ticker: string) => onChange(excluded.includes(ticker) ? excluded.filter((t) => t !== ticker) : [...excluded, ticker]);
 
@@ -26,7 +27,7 @@ export default function Peers({ run, excluded, onChange }: { run: Run; excluded:
               <th className="pb-2.5 pl-6 text-right font-normal whitespace-nowrap" title={byEbitda ? "Company value divided by yearly EBITDA" : "Company value divided by yearly sales"}>
                 {byEbitda ? "Value / EBITDA" : "Value / sales"}
               </th>
-              <th className="hidden sm:table-cell pb-2.5 pl-6 text-right font-normal whitespace-nowrap">Growth</th>
+              <th className="hidden sm:table-cell pb-2.5 pl-6 text-right font-normal whitespace-nowrap" title={expected ? "Analysts' average forecast for the next 12 months" : "Sales growth last year"}>{expected ? "Expected growth" : "Growth"}</th>
               <th className="hidden sm:table-cell pb-2.5 pl-6 text-right font-normal whitespace-nowrap">EBITDA margin</th>
             </tr>
           </thead>
@@ -35,7 +36,7 @@ export default function Peers({ run, excluded, onChange }: { run: Run; excluded:
               <td />
               <td className="py-3">{run.deal!.company_name} <span className="text-dim">(this company)</span></td>
               <td className="pl-6 text-right font-mono tabular-nums">–</td>
-              <td className="hidden sm:table-cell pl-6 text-right font-mono tabular-nums">{pct(fin.revenue_prior ? fin.revenue / fin.revenue_prior - 1 : null)}</td>
+              <td className="hidden sm:table-cell pl-6 text-right font-mono tabular-nums">{pct(expected ? fin.expected_growth : fin.revenue_prior ? fin.revenue / fin.revenue_prior - 1 : null)}</td>
               <td className="hidden sm:table-cell pl-6 text-right font-mono tabular-nums">{pct(fin.ebitda === null ? null : fin.ebitda / fin.revenue)}</td>
             </tr>
             {selected.map((p) => {
@@ -50,7 +51,7 @@ export default function Peers({ run, excluded, onChange }: { run: Run; excluded:
                     {flags.map((f) => <p key={f} className="mt-0.5 text-xs text-dim">{f}</p>)}
                   </td>
                   <td className="py-3 pl-6 text-right align-top font-mono tabular-nums">{times(byEbitda ? p.ev_ebitda : p.ev_revenue)}</td>
-                  <td className="hidden sm:table-cell py-3 pl-6 text-right align-top font-mono tabular-nums">{pct(p.growth)}</td>
+                  <td className="hidden sm:table-cell py-3 pl-6 text-right align-top font-mono tabular-nums">{pct(expected ? p.expected_growth : p.growth)}</td>
                   <td className="hidden sm:table-cell py-3 pl-6 text-right align-top font-mono tabular-nums">{pct(p.ebitda_margin)}</td>
                 </tr>
               );

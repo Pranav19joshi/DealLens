@@ -30,9 +30,11 @@ def compute_wacc(
         warnings.append("No peer debt/equity; WACC assumes no debt")
     debt_to_equity = median(ratios) if ratios else 0.0
 
+    # Measured betas are noisy and tend to drift towards the market's 1 (Blume's adjustment).
     # A beta can only be unlevered with that peer's own debt/equity.
+    pull = settings.beta_pull
     unlevered = [
-        p.beta / (1 + (1 - tax) * p.debt_to_equity)
+        ((1 - pull) * p.beta + pull) / (1 + (1 - tax) * p.debt_to_equity)
         for p in peers
         if p.beta is not None and p.debt_to_equity is not None
     ]
