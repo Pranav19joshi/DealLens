@@ -129,7 +129,7 @@ export default function Results({ run, send, edit }: { run: Run; send: (action: 
             }
           />
           <Stat label="Risk" value={risks.risk_tier} note={risks.passage_count ? "From ratios and parts of the PDF" : risks.news_count || risks.qual_flags.length ? "From ratios and news headlines" : "From ratios only"} />
-          <Stat label="Confidence" value={valuation.confidence} note={`How well the data and the methods agree, not how accurate the value is. ${valuation.peer_count} similar companies`} />
+          <Stat label="Confidence" value={valuation.confidence} note={`${valuation.typical_error ? `In our test, half of such values missed the market price by more than ${pct(valuation.typical_error, 0)}.` : "How well the data and the methods agree."} ${valuation.peer_count} similar companies`} />
         </dl>
       </section>
 

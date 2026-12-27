@@ -15,7 +15,7 @@ import yfinance as yf
 
 from deallens.data.errors import MarketDataError
 from deallens.data.fx import get_rate
-from deallens.schemas import PeriodType
+from deallens.schemas import ODD_PROFIT, PeriodType
 
 # Yahoo exchange code -> country of listing
 EXCHANGES = {
@@ -300,7 +300,7 @@ def build_figures(
 
     income, ebit = latest["operating_income"], latest["ebit"]
     if ebit is not None and abs(income - ebit) > MAX_EBIT_GAP * max(abs(income), abs(ebit)):
-        flags.append("Operating income and EBIT are far apart: one-off items or bad data")
+        flags.append(ODD_PROFIT)
 
     pretax, tax = latest["pretax"], latest["tax"]
     capex, working_capital = latest["capex"], latest["working_capital"]

@@ -167,6 +167,8 @@ def render(
     if risks.news_count or risks.passage_count:
         checked += " and recent news" if risks.news_count else " and parts of the PDF"
     out += [f"- Risk: {risks.risk_tier} (only {checked} were checked)", f"- Confidence in the valuation: {val.confidence}"]
+    if val.typical_error:
+        out[-1] += f" (in our test, half of such values missed the market price by more than {val.typical_error:.0%})"
     out += [f"- Figures: {fin.period_type} to {fin.period_end}"]
     out += ["", "## Summary", "", prose(draft.summary), "", "## Valuation", "", prose(draft.valuation), ""]
     out += ["| Equity value | Low | Middle | High |", "|---|---|---|---|"]

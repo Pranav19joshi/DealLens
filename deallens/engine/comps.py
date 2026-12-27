@@ -1,5 +1,7 @@
 """Valuation from peer multiples."""
 
+from math import exp
+
 from deallens.schemas import CompsResult, CompsSettings, Financials, Multiple, Peer, Range
 
 
@@ -23,6 +25,24 @@ def choose_multiple(fin: Financials, settings: CompsSettings) -> Multiple:
     return "ev_ebitda"
 
 
+def growth_pair(peer: Peer, fin: Financials) -> tuple[float, float] | None:
+    """Peer and target growth: expected when both have a forecast, otherwise last year's."""
+    if peer.expected_growth is not None and fin.expected_growth is not None:
+        return peer.expected_growth, fin.expected_growth
+    if peer.growth is not None and fin.past_growth is not None:
+        return peer.growth, fin.past_growth
+    return None
+
+
+def _for_growth(multiple: float, peer: Peer, fin: Financials, settings: CompsSettings) -> float:
+    """The multiple this peer would have if it grew as fast as the target."""
+    pair = growth_pair(peer, fin)
+    if pair is None or not settings.growth_effect:
+        return multiple
+    limit = settings.max_growth_effect_gap
+    return multiple * exp(settings.growth_effect * min(max(pair[1] - pair[0], -limit), limit))
+
+
 def value_comps(
     fin: Financials,
     peers: list[Peer],
@@ -30,7 +50,9 @@ def value_comps(
     net_debt: float,
     settings: CompsSettings,
 ) -> CompsResult | None:
-    multiples = [m for p in peers if (m := getattr(p, multiple_used)) is not None]
+    multiples = [
+        _for_growth(m, p, fin, settings) for p in peers if (m := getattr(p, multiple_used)) is not None
+    ]
     if not multiples:
         return None
 

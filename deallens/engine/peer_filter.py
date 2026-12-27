@@ -1,6 +1,6 @@
 """Stage 3a: turn fetched candidates into the final peer set."""
 
-from deallens.engine.comps import choose_multiple
+from deallens.engine.comps import choose_multiple, growth_pair
 from deallens.schemas import (
     Assumptions,
     Confidence,
@@ -29,19 +29,10 @@ def _problem(c: PeerCandidate, multiple: Multiple, settings: PeerSettings) -> st
     return None
 
 
-def _growth_pair(peer: Peer, fin: Financials) -> tuple[float, float] | None:
-    """Peer and target growth: expected when both have a forecast, otherwise last year's."""
-    if peer.expected_growth is not None and fin.expected_growth is not None:
-        return peer.expected_growth, fin.expected_growth
-    if peer.growth is not None and fin.past_growth is not None:
-        return peer.growth, fin.past_growth
-    return None
-
-
 def _distance(c: PeerCandidate, fin: Financials) -> tuple[int, float]:
     """How unlike the target a peer is. Peers with fewer comparable metrics rank last."""
     gaps = []
-    if pair := _growth_pair(c.peer, fin):
+    if pair := growth_pair(c.peer, fin):
         gaps.append(abs(pair[0] - pair[1]))
     if c.peer.ebitda_margin is not None and fin.ebitda is not None:
         gaps.append(abs(c.peer.ebitda_margin - fin.ebitda / fin.revenue))
@@ -83,14 +74,14 @@ def filter_peers(
     if settings.max_growth_gap is not None:
 
         def growth_gap(c: PeerCandidate) -> float:
-            pair = _growth_pair(c.peer, fin)
+            pair = growth_pair(c.peer, fin)
             return abs(pair[0] - pair[1]) if pair else 0
 
         for c in sorted(domestic, key=growth_gap, reverse=True):
             if len(domestic) <= settings.min_count or growth_gap(c) <= settings.max_growth_gap:
                 break
             domestic.remove(c)
-            theirs, ours = _growth_pair(c.peer, fin)
+            theirs, ours = growth_pair(c.peer, fin)
             exclude(c, f"Revenue growth of {theirs:.0%} is far from the target's {ours:.0%}")
 
     confidence = Confidence.HIGH

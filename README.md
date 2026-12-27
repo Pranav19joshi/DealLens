@@ -16,7 +16,7 @@ One fixed pipeline runs seven stages in order:
 | Validate | Looks for figures that don't add up. For a PDF, you check and confirm the numbers | No |
 | Peers | AI suggests similar companies, code checks each one | Yes |
 | Risk | Debt and cash ratios in code; AI reads recent news, or passages of the PDF | Yes |
-| Valuation | Peer multiples (60%) and discounted cash flow (40%) | No |
+| Valuation | Peer multiples (70%) and discounted cash flow (30%) | No |
 | Verdict | Compares the asking price with the fair value and risk | No |
 | Memo | AI writes the text, code fills in the numbers | Yes |
 

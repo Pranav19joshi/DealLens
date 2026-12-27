@@ -26,6 +26,7 @@ export type Valuation = {
   } | null;
   blended: Range | null;
   confidence: "High" | "Medium" | "Low";
+  typical_error?: number | null;
   warnings: string[];
   overrides: Overrides;
 };

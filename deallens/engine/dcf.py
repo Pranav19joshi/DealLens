@@ -66,11 +66,12 @@ def project(
     return years
 
 
-def discount(fcffs: list[float], wacc: float, g: float) -> tuple[float, float]:
+def discount(fcffs: list[float], wacc: float, g: float, mid_year: bool = False) -> tuple[float, float]:
     """Returns enterprise value and the terminal value inside it, both today."""
+    earlier = (1 + wacc) ** 0.5 if mid_year else 1  # half a year less to wait for every payment
     explicit = sum(f / (1 + wacc) ** t for t, f in enumerate(fcffs, start=1))
     terminal = fcffs[-1] * (1 + g) / (wacc - g) / (1 + wacc) ** len(fcffs)
-    return explicit + terminal, terminal
+    return (explicit + terminal) * earlier, terminal * earlier
 
 
 def value_dcf(
@@ -120,7 +121,7 @@ def value_dcf(
     years = project(fin, start_growth, g, tax, nwc_pct, end_capex, settings.years)
     if years[-1].fcff <= 0:
         return None, warnings + [f"DCF skipped: year {settings.years} cash flow is not positive"]
-    enterprise_value, terminal = discount([y.fcff for y in years], wacc, g)
+    enterprise_value, terminal = discount([y.fcff for y in years], wacc, g, settings.mid_year)
     if enterprise_value <= 0:
         return None, warnings + ["DCF skipped: enterprise value is not positive"]
     share = terminal / enterprise_value
@@ -138,7 +139,7 @@ def value_dcf(
         fcffs = [y.fcff for y in project(fin, start_growth, cell_g, tax, nwc_pct, end_capex, settings.years)]
         if fcffs[-1] <= 0:
             return None
-        return discount(fcffs, w, cell_g)[0] - net_debt
+        return discount(fcffs, w, cell_g, settings.mid_year)[0] - net_debt
 
     grid = [[cell(w, cell_g) for cell_g in grid_growth] for w in grid_wacc]
     blanks = sum(v is None for row in grid for v in row)

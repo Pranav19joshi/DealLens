@@ -1,0 +1,216 @@
+{
+  "IN": {
+    "test": [
+      {
+        "ticker": "DBCORP.NS",
+        "name": "D. B. Corp Limited",
+        "sector": "Communication Services"
+      },
+      {
+        "ticker": "POWERGRID.NS",
+        "name": "Power Grid Corporation of India Limited",
+        "sector": "Utilities"
+      },
+      {
+        "ticker": "CMLL.NS",
+        "name": "Caliber Mining and Logistics Limited",
+        "sector": "Energy"
+      },
+      {
+        "ticker": "THANGAMAYL.NS",
+        "name": "Thangamayil Jewellery Limited",
+        "sector": "Consumer Cyclical"
+      },
+      {
+        "ticker": "JSWSTEEL.NS",
+        "name": "JSW Steel Limited",
+        "sector": "Basic Materials"
+      },
+      {
+        "ticker": "OFSS.NS",
+        "name": "Oracle Financial Services Software Limited",
+        "sector": "Technology"
+      },
+      {
+        "ticker": "PATANJALI.NS",
+        "name": "Patanjali Foods Limited",
+        "sector": "Consumer Defensive"
+      },
+      {
+        "ticker": "SUPRIYA.NS",
+        "name": "Supriya Lifescience Limited",
+        "sector": "Healthcare"
+      },
+      {
+        "ticker": "DOMS.NS",
+        "name": "DOMS Industries Limited",
+        "sector": "Industrials"
+      },
+      {
+        "ticker": "MPSLTD.NS",
+        "name": "MPS Limited",
+        "sector": "Communication Services"
+      },
+      {
+        "ticker": "CLEANMAX.NS",
+        "name": "Clean Max Enviro Energy Solutions Limited",
+        "sector": "Utilities"
+      },
+      {
+        "ticker": "GMRP&UI.NS",
+        "name": "GMR Power And Urban Infra Limited",
+        "sector": "Energy"
+      },
+      {
+        "ticker": "KITEX.NS",
+        "name": "Kitex Garments Limited",
+        "sector": "Consumer Cyclical"
+      },
+      {
+        "ticker": "PIIND.NS",
+        "name": "PI Industries Limited",
+        "sector": "Basic Materials"
+      },
+      {
+        "ticker": "PREMIERENE.NS",
+        "name": "Premier Energies Limited",
+        "sector": "Technology"
+      }
+    ],
+    "spare": [
+      {
+        "ticker": "DMART.NS",
+        "name": "Avenue Supermarts Limited",
+        "sector": "Consumer Defensive"
+      },
+      {
+        "ticker": "ANTHEM.NS",
+        "name": "Anthem Biosciences Limited",
+        "sector": "Healthcare"
+      },
+      {
+        "ticker": "VESUVIUS.NS",
+        "name": "Vesuvius India Limited",
+        "sector": "Industrials"
+      },
+      {
+        "ticker": "ROUTE.NS",
+        "name": "Route Mobile Limited",
+        "sector": "Communication Services"
+      },
+      {
+        "ticker": "ADANIPOWER.NS",
+        "name": "Adani Power Limited",
+        "sector": "Utilities"
+      }
+    ],
+    "drawn_from": 984
+  },
+  "US": {
+    "test": [
+      {
+        "ticker": "EXTR",
+        "name": "Extreme Networks, Inc.",
+        "sector": "Technology"
+      },
+      {
+        "ticker": "IMCR",
+        "name": "Immunocore Holdings plc",
+        "sector": "Healthcare"
+      },
+      {
+        "ticker": "NGL-PB",
+        "name": "NGL Energy Partners LP",
+        "sector": "Energy"
+      },
+      {
+        "ticker": "GFI",
+        "name": "Gold Fields Limited",
+        "sector": "Basic Materials"
+      },
+      {
+        "ticker": "VIV",
+        "name": "Telefônica Brasil S.A.",
+        "sector": "Communication Services"
+      },
+      {
+        "ticker": "PRKS",
+        "name": "United Parks & Resorts Inc.",
+        "sector": "Consumer Cyclical"
+      },
+      {
+        "ticker": "LOPE",
+        "name": "Grand Canyon Education, Inc.",
+        "sector": "Consumer Defensive"
+      },
+      {
+        "ticker": "ULCC",
+        "name": "Frontier Group Holdings, Inc.",
+        "sector": "Industrials"
+      },
+      {
+        "ticker": "PEG",
+        "name": "Public Service Enterprise Group Incorporated",
+        "sector": "Utilities"
+      },
+      {
+        "ticker": "INGM",
+        "name": "Ingram Micro Holding Corporation",
+        "sector": "Technology"
+      },
+      {
+        "ticker": "PRVA",
+        "name": "Privia Health Group, Inc.",
+        "sector": "Healthcare"
+      },
+      {
+        "ticker": "CRK",
+        "name": "Comstock Resources, Inc.",
+        "sector": "Energy"
+      },
+      {
+        "ticker": "WFG",
+        "name": "West Fraser Timber Co. Ltd.",
+        "sector": "Basic Materials"
+      },
+      {
+        "ticker": "GENI",
+        "name": "Genius Sports Limited",
+        "sector": "Communication Services"
+      },
+      {
+        "ticker": "ALSN",
+        "name": "Allison Transmission Holdings, Inc.",
+        "sector": "Consumer Cyclical"
+      }
+    ],
+    "spare": [
+      {
+        "ticker": "NWL",
+        "name": "Newell Brands Inc.",
+        "sector": "Consumer Defensive"
+      },
+      {
+        "ticker": "DY",
+        "name": "Dycom Industries, Inc.",
+        "sector": "Industrials"
+      },
+      {
+        "ticker": "AWR",
+        "name": "American States Water Company",
+        "sector": "Utilities"
+      },
+      {
+        "ticker": "FROG",
+        "name": "JFrog Ltd.",
+        "sector": "Technology"
+      },
+      {
+        "ticker": "GHRS",
+        "name": "GH Research PLC",
+        "sector": "Healthcare"
+      }
+    ],
+    "drawn_from": 1937
+  }
+}

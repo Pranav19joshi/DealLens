@@ -17,6 +17,7 @@ class Model(BaseModel):
 UnitScale = Literal["one", "thousand", "lakh", "million", "crore", "billion"]
 UNIT_SIZES: dict[str, float] = {"one": 1, "thousand": 1e3, "lakh": 1e5, "million": 1e6, "crore": 1e7, "billion": 1e9}
 PeriodType = Literal["TTM", "FY"]
+ODD_PROFIT = "Operating income and EBIT are far apart: one-off items or bad data"
 Multiple = Literal["ev_ebitda", "ev_revenue"]
 Severity = Literal["low", "medium", "high"]
 RiskTier = Literal["Low", "Medium", "High"]
@@ -63,6 +64,8 @@ class CompsSettings(Model):
     dlom_private: float = Field(ge=0, lt=1)
     dlom_public: float = Field(ge=0, lt=1)
     max_multiple_spread: float | None = None
+    growth_effect: float = Field(default=0, ge=0, description="How much higher a multiple is for each point of extra growth")
+    max_growth_effect_gap: float = 0.20
 
 
 class WaccSettings(Model):
@@ -89,12 +92,26 @@ class DcfSettings(Model):
     min_wacc_minus_g: float = Field(gt=0)
     terminal_value_warning: float
     terminal_capex_to_da: float | None = None
+    mid_year: bool = Field(default=False, description="Cash comes in during a year, not on its last day")
 
 
 class BlendSettings(Model):
     comps_weight: float = Field(ge=0, le=1)
     max_midpoint_gap: float
     medium_midpoint_gap: float | None = None
+
+
+class DoubtSettings(Model):
+    """Signs that a value is likely to be far off. None: High confidence, one: Medium, more: Low."""
+
+    debt_share: float = Field(description="Net debt over company value, above")
+    ebitda_margin: float = Field(description="below")
+    multiple_spread: float = Field(description="75th over 25th percentile, above")
+    growth_above: float
+    growth_below: float
+    typical_error: dict[Literal["High", "Medium", "Low"], float] = Field(
+        description="Half of the study companies missed the market by less than this"
+    )
 
 
 class Limits(Model):
@@ -127,6 +144,7 @@ class Assumptions(Model):
     wacc: WaccSettings
     dcf: DcfSettings
     blend: BlendSettings
+    doubts: DoubtSettings | None = None
     risk: RiskSettings = RiskSettings()
     verdict: VerdictSettings = VerdictSettings()
 
@@ -505,6 +523,7 @@ class Valuation(Model):
     ml_model: Range | None = None
     blended: Range | None
     confidence: Confidence
+    typical_error: float | None = Field(default=None, description="0.3 means half of the study companies with this confidence missed the market by less than 30%")
     warnings: list[str] = []
 
 

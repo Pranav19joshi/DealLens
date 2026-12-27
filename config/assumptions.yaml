@@ -17,7 +17,7 @@ comps:
   min_ebitda_margin: 0.02 # below this, use EV/Revenue
   dlom_private: 0.20
   dlom_public: 0.0
-  max_multiple_spread: 2.0 # 75th over 25th percentile; above this lowers confidence
+  growth_effect: 1.0      # a company growing 10 points faster than a peer gets a 10% higher multiple
 
 wacc:
   statutory_tax: 0.25     # peer betas and the tax shield on debt
@@ -43,12 +43,21 @@ dcf:
   grid_growth_step: 0.005
   min_wacc_minus_g: 0.03
   terminal_value_warning: 0.75
+  mid_year: true          # cash comes in during a year, not on its last day
   terminal_capex_to_da: 1.1 # CapEx moves to this multiple of D&A by the last year
 
 blend:
-  comps_weight: 0.60
-  max_midpoint_gap: 0.50  # gap / average of the two midpoints; above this, confidence is Low
-  medium_midpoint_gap: 0.25 # above this, confidence drops one level
+  comps_weight: 0.70      # the DCF missed the market by more
+  max_midpoint_gap: 0.50  # gap / average of the two midpoints; above this there is a warning
+
+# Signs that a value is likely to be far off. None: High confidence, one: Medium, more: Low.
+doubts:
+  debt_share: 0.20        # net debt over company value
+  ebitda_margin: 0.10
+  multiple_spread: 2.0    # 75th over 25th percentile of the peer multiples
+  growth_above: 0.20
+  growth_below: -0.02
+  typical_error: {High: 0.25, Medium: 0.35, Low: 0.50} # half of the study companies missed the market by less
 
 risk:
   net_debt_to_ebitda: {medium: 3.0, high: 5.0}  # above

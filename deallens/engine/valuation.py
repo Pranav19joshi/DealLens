@@ -5,9 +5,12 @@ from deallens.engine.comps import value_comps
 from deallens.engine.dcf import value_dcf
 from deallens.engine.wacc import compute_wacc
 from deallens.schemas import (
+    ODD_PROFIT,
     Assumptions,
     AssumptionsUsed,
+    CompsResult,
     Confidence,
+    DoubtSettings,
     Financials,
     MarketRates,
     Overrides,
@@ -43,6 +46,21 @@ def _describe(overrides: Overrides) -> str:
     if overrides.excluded_peers:
         changed.append("peers")
     return f"Changed by you: {', '.join(changed)}"
+
+
+def find_doubts(fin: Financials, comps: CompsResult, claims: float, settings: DoubtSettings) -> list[str]:
+    """What made values miss the market in our test. Whether comps and DCF agree did not."""
+    growth = fin.past_growth if fin.expected_growth is None else fin.expected_growth
+    checks = {
+        "High debt makes the value of the shares very sensitive to small mistakes": claims
+        > settings.debt_share * comps.enterprise_value.mid,
+        "EBITDA is thin compared with sales": fin.ebitda is None or fin.ebitda < settings.ebitda_margin * fin.revenue,
+        "Peer multiples are widely spread": comps.multiple.high > settings.multiple_spread * comps.multiple.low,
+        "Very fast growth is hard to value": growth is not None and growth > settings.growth_above,
+        "Shrinking sales are hard to value": growth is not None and growth < settings.growth_below,
+        "The profit figures disagree with each other": ODD_PROFIT in fin.flags,
+    }
+    return [text for text, applies in checks.items() if applies]
 
 
 def value_company(
@@ -93,8 +111,14 @@ def value_company(
     else:
         blended, disagree = blend(comps.equity, dcf.equity if dcf else None, assumptions.blend)
         if disagree:
-            confidence = Confidence.LOW
             warnings.append("Comps and DCF midpoints are far apart")
+        if assumptions.doubts:
+            doubts = find_doubts(fin, comps, claims, assumptions.doubts)
+            for _ in doubts:
+                confidence = confidence.lowered()
+            warnings += doubts
+        elif disagree:
+            confidence = Confidence.LOW
         else:
             doubts = []
             gap_limit, spread_limit = assumptions.blend.medium_midpoint_gap, assumptions.comps.max_multiple_spread
@@ -116,5 +140,6 @@ def value_company(
         dcf=dcf,
         blended=blended,
         confidence=confidence,
+        typical_error=assumptions.doubts.typical_error[confidence.value] if assumptions.doubts and blended else None,
         warnings=warnings,
     )
