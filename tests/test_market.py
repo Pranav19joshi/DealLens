@@ -11,8 +11,10 @@ from deallens.data.market import (
     YahooSource,
     build_figures,
     compute_beta,
+    equity_stakes,
     is_bank_or_insurer,
     latest_balance,
+    profit_growth,
     statement_currency,
 )
 
@@ -129,6 +131,20 @@ def test_statement_problems(annual_income, annual_cash):
         build_figures(EMPTY, EMPTY, EMPTY, EMPTY)
     with pytest.raises(MarketDataError, match="no operating income"):
         build_figures(annual_income.drop("Operating Income"), EMPTY, annual_cash, EMPTY)
+
+
+def test_stakes_come_from_the_newest_sheet_that_has_them():
+    quarterly = table(["2026-09-30"], Long_Term_Equity_Investment=[None])
+    annual = table(["2026-03-31"], Long_Term_Equity_Investment=[40])
+    assert equity_stakes(quarterly, annual) == 40 and equity_stakes(EMPTY, EMPTY) is None
+
+
+def test_profit_forecast_mixes_two_years():
+    rows = {"0y": dict(numberOfAnalysts=5, yearAgoEps=2.0, avg=2.2), "+1y": dict(numberOfAnalysts=5, yearAgoEps=2.2, avg=2.42)}
+    table = pd.DataFrame(rows).T
+    assert profit_growth(table, date(2026, 9, 30), date(2026, 3, 31)) == pytest.approx(0.10)
+    table.loc["0y", "yearAgoEps"] = -1
+    assert profit_growth(table, date(2026, 9, 30), date(2026, 3, 31)) is None
 
 
 def test_newest_balance_sheet_with_cash_wins():

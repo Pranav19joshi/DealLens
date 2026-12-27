@@ -14,14 +14,23 @@ from deallens.schemas import (
 )
 
 
-def _problem(c: PeerCandidate, multiple: Multiple, settings: PeerSettings) -> str | None:
+def _usable(ev_ebitda: float | None, settings: PeerSettings) -> bool:
+    return ev_ebitda is not None and settings.min_ev_ebitda <= ev_ebitda <= settings.max_ev_ebitda
+
+
+def _problem(c: PeerCandidate, multiple: Multiple, settings: PeerSettings, by_sales: bool) -> str | None:
     if c.fetch_error:
         return f"Could not fetch: {c.fetch_error}"
     if c.is_bank_or_insurer:
         return "Bank or insurer"
     if c.unrelated:
         return f"Different business: {c.unrelated}"
-    ev_ebitda = c.peer.ev_ebitda
+    ev_ebitda, ev_revenue = c.peer.ev_ebitda, c.peer.ev_revenue
+    if by_sales and settings.max_ev_revenue is not None and not _usable(ev_ebitda, settings):
+        # A company without real profit yet can still show what its kind of sales is worth.
+        if ev_revenue is None or not 0 < ev_revenue <= settings.max_ev_revenue:
+            return "EV/EBITDA and EV/Revenue are missing or out of range"
+        return None
     if ev_ebitda is None:
         return "EV/EBITDA is missing"
     if not settings.min_ev_ebitda <= ev_ebitda <= settings.max_ev_ebitda:
@@ -77,6 +86,8 @@ def filter_peers(
 ) -> PeerSet:
     settings = assumptions.peers
     multiple = choose_multiple(fin, assumptions.comps)
+    aim = settings.aim_count or settings.min_count
+    by_sales = multiple == "ev_revenue" or (fin.ebitda or 0) < assumptions.comps.sales_peers_below * fin.revenue
     excluded: list[ExcludedPeer] = []
     warnings: list[str] = []
 
@@ -85,7 +96,7 @@ def filter_peers(
 
     valid: list[PeerCandidate] = []
     for c in candidates:
-        if reason := _problem(c, multiple, settings):
+        if reason := _problem(c, multiple, settings, by_sales):
             exclude(c, reason)
         else:
             valid.append(c)
@@ -113,7 +124,7 @@ def filter_peers(
 
         # Neighbouring businesses go first, then the largest gaps.
         for c in sorted(domestic, key=lambda c: (c.peer.business == "same", -growth_gap(c))):
-            if len(domestic) <= settings.min_count:
+            if len(domestic) <= aim:
                 break
             if growth_gap(c) <= settings.max_growth_gap:
                 continue
@@ -127,14 +138,16 @@ def filter_peers(
         if c not in chosen:
             exclude(c, "Closer peers were available")
 
-    # Foreign peers only fill the gap up to the minimum.
-    needed = max(settings.min_count - len(chosen), 0)
+    # Foreign peers only fill the gap that is left.
+    enough = len(chosen) >= settings.min_count
+    needed = max(aim - len(chosen), 0)
     added = foreign[:needed]
     chosen += added
     for c in foreign[needed:]:
         exclude(c, "Enough closer or same-country peers")
     if added:
-        confidence = confidence.lowered()
+        if not enough:
+            confidence = confidence.lowered()
         warnings.append(
             f"{len(added)} of {len(chosen)} peers are listed outside {fin.country}; "
             "multiples can differ between markets"
@@ -153,7 +166,9 @@ def filter_peers(
         flags = list(c.peer.flags)
         if ratio and max(ratio, 1 / ratio) > settings.size_gap_flag:
             flags.append(f"Revenue is {ratio:{',.0f' if ratio >= 10 else '.2g'}}x the target's")
-        selected.append(c.peer.model_copy(update={"flags": flags, "similar_size": _similar_size(c, settings)}))
+        by_its_sales = multiple == "ev_ebitda" and not _usable(c.peer.ev_ebitda, settings)
+        update = {"flags": flags, "similar_size": _similar_size(c, settings), "by_sales": by_its_sales}
+        selected.append(c.peer.model_copy(update=update))
 
     return PeerSet(
         primary_multiple=multiple,

@@ -48,7 +48,7 @@ def build_candidate(
     # Market cap goes into the reporting currency, so both halves of the multiple match.
     fx = get_rate(company.price_currency, company.currency)
     market_cap = company.market_cap * fx
-    ev = market_cap + (company.total_debt or 0) - (company.cash or 0) + (company.minority_interest or 0)
+    ev = market_cap + (company.total_debt or 0) - (company.cash or 0) + (company.minority_interest or 0) - (company.stakes or 0)
     flags = list(f.flags)
     if company.total_debt is None:
         flags.append("Debt is missing; treated as zero")

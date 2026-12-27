@@ -15,7 +15,7 @@ import yfinance as yf
 
 from deallens.data.errors import MarketDataError
 from deallens.data.fx import get_rate
-from deallens.schemas import ODD_PROFIT, PeriodType
+from deallens.schemas import ODD_PROFIT, SALES_DROP, PeriodType
 
 # Yahoo exchange code -> country of listing
 EXCHANGES = {
@@ -99,6 +99,8 @@ class CompanyData:
     figures: PeriodFigures
     expected_growth: float | None = None
     lease_debt: float | None = None  # part of total_debt
+    stakes: float | None = None  # shares of other companies whose profit isn't in EBITDA, at book value
+    profit_growth: float | None = None  # forecast, like expected_growth
 
     def __post_init__(self) -> None:
         # Under US rules rent is taken out of profit, so counting the leases as debt too would subtract them twice.
@@ -106,6 +108,16 @@ class CompanyData:
         if self.home_country == "US" and self.lease_debt and self.total_debt is not None:
             self.leases_left_out = min(self.lease_debt, self.total_debt)
             self.total_debt, self.lease_debt = self.total_debt - self.leases_left_out, None
+        self._check_forecast()
+
+    def _check_forecast(self) -> None:
+        """Sales that fall while profit rises usually mean a part is being sold, not that the business shrinks."""
+        f, forecast = self.figures, self.expected_growth
+        if forecast is None or not f.revenue_prior or not forecast < 0 < (self.profit_growth or 0):
+            return
+        if (past := f.revenue / f.revenue_prior - 1) > forecast:
+            self.expected_growth = past
+            f.flags.append(SALES_DROP)
 
     @property
     def company_id(self) -> str:
@@ -255,6 +267,20 @@ def expected_growth(
     return float(((1 - done) * now + done * then) / ((1 - done) * last + done * now) - 1)
 
 
+def profit_growth(estimates: pd.DataFrame | None, period_end: date, year_end: date) -> float | None:
+    """Analysts' average growth forecast of profit per share for the 12 months after period_end."""
+    if estimates is None or not {"0y", "+1y"} <= set(estimates.index):
+        return None
+    this, following = estimates.loc["0y"], estimates.loc["+1y"]
+    if not min(this["numberOfAnalysts"], following["numberOfAnalysts"]) >= MIN_ANALYSTS:
+        return None
+    last, now, then = this["yearAgoEps"], this["avg"], following["avg"]
+    if not all(pd.notna(v) and v > 0 for v in (last, now, then)):
+        return None
+    done = min(max((period_end - year_end).days / 365, 0), 1)
+    return float(((1 - done) * now + done * then) / ((1 - done) * last + done * now) - 1)
+
+
 def build_figures(
     annual_income: pd.DataFrame,
     quarterly_income: pd.DataFrame,
@@ -360,6 +386,15 @@ def _leases(df: pd.DataFrame, column) -> float | None:
         return total
     parts = [_value(df, column, f"{term} Capital Lease Obligation") for term in ("Long Term", "Current")]
     return sum(p or 0 for p in parts) if any(p is not None for p in parts) else None
+
+
+def equity_stakes(quarterly: pd.DataFrame, annual: pd.DataFrame) -> float | None:
+    """The newest figure for associates and joint ventures. Many quarterly balance sheets leave it out."""
+    sheets = [(c, df) for df in (quarterly, annual) for c in _columns(df)]
+    for column, df in sorted(sheets, key=lambda s: s[0], reverse=True):
+        if (found := _value(df, column, "Long Term Equity Investment", "Investments In Other Ventures Under Equity Method")) is not None:
+            return max(found, 0)
+    return None
 
 
 def latest_balance(quarterly: pd.DataFrame, annual: pd.DataFrame) -> dict[str, float | None]:
@@ -476,6 +511,10 @@ class YahooSource:
             forecast = expected_growth(estimates, figures.period_end, figures.year_end, base)
         except Exception:  # forecasts are a bonus; yfinance raises many kinds of error
             forecast = None
+        try:
+            profit = profit_growth(company.earnings_estimate, figures.period_end, figures.year_end)
+        except Exception:
+            profit = None
 
         return CompanyData(
             ticker=ticker,
@@ -490,6 +529,8 @@ class YahooSource:
             beta=beta,
             figures=figures,
             expected_growth=forecast,
+            profit_growth=profit,
+            stakes=equity_stakes(company.quarterly_balance_sheet, company.balance_sheet),
             **balance,
         )
 

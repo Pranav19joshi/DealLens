@@ -12,7 +12,7 @@ from deallens.engine.learned import industry_level, main_industry, value_learned
 from deallens.engine.peer_filter import filter_peers
 from deallens.engine.valuation import value_company
 from deallens.engine.verdict import decide
-from deallens.schemas import LEASES_OUT, ODD_PROFIT, LearnedModel, PdfDraft, PdfFigures
+from deallens.schemas import LEASES_OUT, ODD_PROFIT, SALES_DROP, LearnedModel, PdfDraft, PdfFigures
 from deallens.stages.extract import financials_from_market
 from deallens.stages.read_pdf import draft_financials
 
@@ -108,7 +108,7 @@ def test_close_businesses_only_fill_up_to_the_minimum(make_fin, make_candidate):
 
 
 def test_a_neighbouring_business_is_dropped_for_growth_first(make_fin, make_candidate):
-    same = [(f"S{i}", "same", 1, 0.40) for i in range(6)]
+    same = [(f"S{i}", "same", 1, 0.40) for i in range(10)]
     assert "C" not in pick(make_fin, make_candidate, *same, ("C", "close", 1, 0.30))
 
 
@@ -216,3 +216,73 @@ def test_dcf_uses_the_peers_multiple_after_a_cut(run):
 
 def test_thin_profit_keeps_the_old_formula(run):
     assert run(ebitda=9, ebit=4, da=5, capex=1).dcf.exit_multiple is None
+
+
+# --- stakes, sales forecasts, more peers and peers without profit ---
+
+
+def test_stakes_in_other_companies_are_added_to_the_shares(run):
+    without, with_stakes = run(), run(stakes=100)
+    assert with_stakes.comps.equity.mid - without.comps.equity.mid == pytest.approx(100)
+    assert with_stakes.dcf.equity.mid - without.dcf.equity.mid == pytest.approx(100)
+    assert with_stakes.stakes == 100 and without.stakes == 0
+
+
+@pytest.mark.parametrize(
+    "sales, profit, used",
+    [
+        (-0.03, 0.05, 0.10),  # a part is being sold: last year's growth
+        (-0.03, -0.05, -0.03),
+        (-0.03, None, -0.03),
+        (0.04, 0.05, 0.04),
+        (None, 0.05, None),
+    ],
+)
+def test_falling_sales_with_rising_profit_are_not_a_shrinking_business(sales, profit, used):
+    figures = PeriodFigures("FY", date(2026, 3, 31), revenue=5500, revenue_prior=5000, operating_income=700, da=100)
+    company = CompanyData("X", "X Inc", "", "", "US", "US", "USD", "USD", 9e9, 1, 0, 50, None, figures, expected_growth=sales, profit_growth=profit)
+    assert company.expected_growth == (None if used is None else pytest.approx(used))
+    assert (SALES_DROP in figures.flags) is (sales != used and used is not None)
+
+
+def test_a_forecast_above_last_year_is_kept():
+    figures = PeriodFigures("FY", date(2026, 3, 31), revenue=4500, revenue_prior=5000, operating_income=700, da=100)
+    company = CompanyData("X", "X Inc", "", "", "US", "US", "USD", "USD", 9e9, 1, 0, 50, None, figures, expected_growth=-0.03, profit_growth=0.05)
+    assert company.expected_growth == -0.03
+
+
+def filtered(make_fin, candidates, **changes):
+    a = load_assumptions()
+    a.learned = None
+    fin = make_fin(is_private=False, **changes)
+    return fin, a, filter_peers(fin, candidates, a)
+
+
+@pytest.mark.parametrize("ebitda, by_sales", [(-20, False), (20, True), (90, None)])
+def test_peers_without_profit_count_only_for_a_target_with_little_profit(make_fin, make_candidate, inr, ebitda, by_sales):
+    normal = [make_candidate(f"P{i}") for i in range(4)]
+    loss = make_candidate("LOSS", ev_ebitda=None, ev_revenue=3, ebitda_margin=-0.1)
+    tiny = make_candidate("TINY", ev_ebitda=170, ev_revenue=3, ebitda_margin=0.02)
+    fin, a, peers = filtered(make_fin, [*normal, loss, tiny], ebitda=ebitda, ebit=ebitda - 18)
+    found = {p.ticker: p.by_sales for p in peers.selected}
+    if by_sales is None:
+        assert "LOSS" not in found and "TINY" not in found
+        return
+    assert found["LOSS"] is found["TINY"] is by_sales and found["P0"] is False
+    comps = value_company(fin, peers, a, inr).comps
+    assert comps.multiple_used == ("ev_ebitda" if by_sales else "ev_revenue")
+    if by_sales:  # 3 times sales of 500 is 75 times EBITDA of 20, and the others cost 12 times
+        assert comps.multiple.high > 40 and comps.multiple.mid == pytest.approx(12, rel=0.05)
+
+
+def test_an_absurd_sales_multiple_is_left_out(make_fin, make_candidate):
+    odd = make_candidate("ODD", ev_ebitda=None, ev_revenue=31)
+    _, _, peers = filtered(make_fin, [odd, *(make_candidate(f"P{i}") for i in range(4))], ebitda=-20)
+    assert [e.ticker for e in peers.excluded] == ["ODD"]
+
+
+def test_foreign_peers_fill_up_to_ten_without_lowering_confidence(make_fin, make_candidate):
+    home = [make_candidate(f"P{i}") for i in range(6)]
+    _, _, peers = filtered(make_fin, [*home, *(make_candidate(f"US{i}", "US") for i in range(6))])
+    assert len(peers.selected) == 10 and peers.confidence == "High"
+    assert "4 of 10 peers are listed outside IN" in peers.warnings[0]

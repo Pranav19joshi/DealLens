@@ -57,11 +57,17 @@ def value_comps(
     net_debt: float,
     settings: CompsSettings,
 ) -> CompsResult | None:
-    multiples = [
-        _for_growth(m, p, fin, settings) * (_margin_cut(p, settings) if multiple_used == "ev_revenue" and fin.ebitda is not None else 1)
-        for p in peers
-        if (m := getattr(p, multiple_used)) is not None
-    ]
+    def multiple_of(p: Peer) -> float | None:
+        if multiple_used == "ev_revenue":
+            if p.ev_revenue is None:
+                return None
+            return _for_growth(p.ev_revenue, p, fin, settings) * (_margin_cut(p, settings) if fin.ebitda is not None else 1)
+        if not p.by_sales:
+            return None if p.ev_ebitda is None else _for_growth(p.ev_ebitda, p, fin, settings)
+        # What the target would cost for its sales, written as a multiple of its EBITDA.
+        return _for_growth(p.ev_revenue, p, fin, settings) * fin.revenue / fin.ebitda
+
+    multiples = [m for p in peers if (m := multiple_of(p)) is not None]
     if not multiples:
         return None
 

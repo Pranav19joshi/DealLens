@@ -14,7 +14,7 @@ export default function Peers({ run, excluded, onChange }: { run: Run; excluded:
   // Runs saved before peers had kinds show no labels.
   const kind = (p: (typeof selected)[number]) => [p.business && (p.business === "same" ? "Same business" : "Close business"), p.similar_size && "Similar size"].filter((k) => !!k) as string[];
   const multiple = (p: (typeof selected)[number]) => (byEbitda ? p.ev_ebitda : p.ev_revenue);
-  const top = Math.max(...selected.map((p) => multiple(p) ?? 0), 0.01);
+  const top = Math.max(...selected.map((p) => (p.by_sales ? 0 : multiple(p) ?? 0)), 0.01);
   const toggle = (ticker: string) => onChange(excluded.includes(ticker) ? excluded.filter((t) => t !== ticker) : [...excluded, ticker]);
 
   return (
@@ -65,9 +65,11 @@ export default function Peers({ run, excluded, onChange }: { run: Run; excluded:
                   <td className="py-4 pl-6 align-top">
                     <div className="flex items-center justify-end gap-3">
                       <span className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-raised lg:block" aria-hidden>
-                        <span className="block h-full rounded-full bg-info" style={{ width: `${((multiple(p) ?? 0) / top) * 100}%` }} />
+                        <span className="block h-full rounded-full bg-info" style={{ width: `${p.by_sales ? 0 : ((multiple(p) ?? 0) / top) * 100}%` }} />
                       </span>
-                      <span className="w-12 text-right font-mono tabular-nums">{times(multiple(p))}</span>
+                      {p.by_sales
+                        ? <span className="text-right font-mono whitespace-nowrap tabular-nums" title="It has little or no profit, so its value is compared with its sales">{times(p.ev_revenue)} sales</span>
+                        : <span className="w-12 text-right font-mono tabular-nums">{times(multiple(p))}</span>}
                     </div>
                   </td>
                   <td className="hidden sm:table-cell py-4 pl-6 text-right align-top font-mono tabular-nums">{pct(expected ? p.expected_growth : p.growth)}</td>

@@ -19,6 +19,7 @@ UNIT_SIZES: dict[str, float] = {"one": 1, "thousand": 1e3, "lakh": 1e5, "million
 PeriodType = Literal["TTM", "FY"]
 LEASES_OUT = "Leases aren't counted as debt, because US profit already has the rent taken out"
 ODD_PROFIT = "Operating income and EBIT are far apart: one-off items or bad data"
+SALES_DROP = "Analysts expect lower sales but higher profit, so last year's sales growth is used instead of their forecast"
 Multiple = Literal["ev_ebitda", "ev_revenue"]
 Severity = Literal["low", "medium", "high"]
 RiskTier = Literal["Low", "Medium", "High"]
@@ -64,9 +65,11 @@ class PeerSettings(Model):
     max_ev_ebitda: float
     min_count: int
     max_count: int
+    aim_count: int | None = Field(default=None, description="Fill up to this many with foreign peers and different growth; none means min_count")
     manual_review_below: int
     size_gap_flag: float
     max_growth_gap: float | None = None
+    max_ev_revenue: float | None = Field(default=None, description="Lets peers without a usable EV/EBITDA in, up to this EV/Revenue")
     mix: PeerMix | None = None
 
 
@@ -77,6 +80,7 @@ class CompsSettings(Model):
     max_multiple_spread: float | None = None
     growth_effect: float = Field(default=0, ge=0, description="How much higher a multiple is for each point of extra growth")
     max_growth_effect_gap: float = 0.20
+    sales_peers_below: float = Field(default=0, ge=0, description="EBITDA margin under which peers without a usable EV/EBITDA count by their sales")
     thin_margin_effect: float = Field(default=0, ge=0, description="How far a sales multiple falls for a much thinner margin than the peer's; 1 is fully")
     max_debt_share: float | None = Field(default=None, description="Net debt over company value; above this there is no fair value")
 
@@ -278,6 +282,9 @@ class Financials(Model):
     minority_interest: float | None = Field(
         default=None, description="Share of subsidiaries owned by outsiders"
     )
+    stakes: float | None = Field(
+        default=None, ge=0, description="Shares of other companies whose profit isn't in EBITDA, at book value"
+    )
     sources: list[Source] = []
     flags: list[str] = []
     confirmed: bool = False
@@ -392,6 +399,7 @@ class Peer(Model):
     industry: str = ""
     business: Business = "same"
     similar_size: bool = False
+    by_sales: bool = Field(default=False, description="Has no usable EV/EBITDA, so its EV/Revenue counts")
     fx_rate: float = Field(default=1.0, gt=0)
     flags: list[str] = []
 
@@ -581,6 +589,7 @@ class Valuation(Model):
     overrides: Overrides = Overrides()
     net_debt: float
     minority_interest: float = 0
+    stakes: float = 0
     peer_count: int
     comps: CompsResult | None
     dcf: DcfResult | None

@@ -89,11 +89,14 @@ def value_company(
 
     # Both belong to someone other than the shareholders being bought out.
     minority = fin.minority_interest or 0
-    claims = net_debt + minority
+    # Associates' profit isn't in EBITDA, so what they are worth comes on top.
+    stakes = fin.stakes or 0
+    claims = net_debt + minority - stakes
 
+    # The learned prices were fitted without stakes, so they already hold the usual amount.
     comps = value_comps(fin, peers.selected, peers.primary_multiple, claims, assumptions.comps)
     wacc, wacc_warnings = compute_wacc(fin, peers.selected, market, assumptions.wacc)
-    learned = value_learned(fin, peers.selected, claims, assumptions.learned, assumptions.comps)
+    learned = value_learned(fin, peers.selected, net_debt + minority, assumptions.learned, assumptions.comps)
     dcf_fin, dcf_settings = fin, assumptions.dcf
     if overrides.discount_rate is not None:
         wacc = wacc.model_copy(update={"wacc": overrides.discount_rate})
@@ -168,6 +171,7 @@ def value_company(
         overrides=overrides,
         net_debt=net_debt,
         minority_interest=minority,
+        stakes=stakes,
         peer_count=len(peers.selected),
         comps=comps,
         dcf=dcf,

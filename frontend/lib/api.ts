@@ -46,6 +46,7 @@ export type Peer = {
   name: string;
   ev_ebitda: number | null;
   ev_revenue: number | null;
+  by_sales?: boolean;
   growth: number | null;
   expected_growth?: number | null;
   ebitda_margin: number | null;

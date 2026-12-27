@@ -51,9 +51,9 @@ def report(folder, valuation) -> str:
     out.append(f"  Confidence: {valuation.confidence}")
     out.append(f"\n  Peers ({len(peers.selected)}, {peers.primary_multiple})")
     for p in peers.selected:
-        multiple = getattr(p, peers.primary_multiple)
+        multiple = p.ev_revenue if p.by_sales else getattr(p, peers.primary_multiple)
         odd = "  (operating income and EBIT far apart)" if any("bad data" in f for f in p.flags) else ""
-        out.append(f"    {p.ticker:<16}{multiple:>7.1f}x  {p.name}{odd}")
+        out.append(f"    {p.ticker:<16}{multiple:>7.1f}x  {p.name}{" (of sales)" * p.by_sales}{odd}")
     out += [f"  Warning: {w}" for w in valuation.warnings]
     out += [f"  Note: {f}" for f in fin.flags]
     out.append(f"\n  Risk: {risks.risk_tier}")

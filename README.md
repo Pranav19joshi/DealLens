@@ -84,7 +84,7 @@ Blue stages use AI. Extract uses it only for PDFs.
 
 | Method | Share | Idea |
 |---|---|---|
-| Similar companies | 42% | What investors pay for similar listed companies, for each unit of profit (EBITDA) |
+| Similar companies | 42% | What investors pay for similar listed companies, for each unit of profit (EBITDA), or of sales if there is little profit |
 | Learned prices | 40% | How 768 listed companies are priced, given their growth, margins and other figures |
 | Future cash (DCF) | 18% | What the next 10 years of cash, and everything after, is worth today |
 
@@ -186,6 +186,7 @@ Tested on Dec 27, 2026 on 30 companies drawn at random (15 Indian, 15 US), none 
 - **US companies did much better than Indian ones:** a middle miss of 23% against 66%. Some of the Indian companies cost over 100 times their yearly profit, which no method here can explain. In the test before, India did better than the US.
 - **The range held the market price for 13 of 29 companies.** It is built to do that half of the time.
 - **Confidence only warns about bad values.** Over the last three tests, High and Medium were both within 25% for 43% of companies, and Low for 25%.
+- **Changed since this test:** up to 10 similar companies instead of about 6, loss-making companies can be compared by sales, and stakes in other companies are counted. On 100 companies from the earlier tests, the average miss fell by about 2%, which could be chance. Companies with little or no profit gained the most, but only 9 were checked.
 - **Earlier tests, on other companies and with older rules:** middle miss 44%, 31% and 38%. Thirty companies is a small sample, so expect the number to move.
 
 **Finding risks:** an AI wrote 16 serious problems and 8 harmless sentences, which were hidden in 4 real reports. With Claude, DealLens found 13 of the 16 and never called a harmless one a risk. The first version found 2, because it read too little of each report. Groq's free plan still reads only a few passages, so it misses far more.
@@ -209,6 +210,8 @@ Repeat the risk test, with your own reports in `pdf/`:
 ## Known limits
 
 - Values for heavy debt, thin profit and very expensive stocks are often far off. See above.
+- Investors pay extra for some famous brands, and this doesn't capture it: Coca-Cola comes out at about half its market price.
+- Stakes in other companies count at their value in the books, which can be far below what they would sell for. They aren't read from PDFs.
 - Results depend on which similar companies the AI picks, and those can change between runs.
 - Company reports are read only for US-listed companies, and only when Yahoo has them. For Indian companies, upload the annual report as a PDF.
 - A long report is read in part: the passages most likely to describe a problem, chosen by code.

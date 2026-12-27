@@ -45,5 +45,6 @@ def financials_from_market(company: CompanyData) -> Financials:
         total_debt=scaled(company.total_debt),
         cash=scaled(company.cash),
         minority_interest=scaled(company.minority_interest),
+        stakes=scaled(company.stakes),
         flags=list(f.flags) + [LEASES_OUT] * bool(company.leases_left_out),
     )

@@ -8,10 +8,12 @@ peers:
   min_ev_ebitda: 2.0
   max_ev_ebitda: 100.0    # high, so fast growers keep their closest peers
   min_count: 6            # fewer lowers confidence
+  aim_count: 10           # fill up to this many, with foreign peers or different growth if needed
+  max_ev_revenue: 30.0    # peers without real profit count by their sales, if the target has little profit too
   max_count: 10
   manual_review_below: 4  # fewer ends in "Manual Review"
   size_gap_flag: 10.0     # flag a peer 10x larger or smaller by revenue
-  max_growth_gap: 0.10    # expected growth if known; drop peers growing 10 points faster or slower, while 6 remain
+  max_growth_gap: 0.10    # expected growth if known; drop peers growing 10 points faster or slower, while aim_count remain
   mix:                    # up to this many of each kind, then more of the same business up to max_count
     same_business: 5
     similar_size: 3
@@ -20,6 +22,7 @@ peers:
 
 comps:
   min_ebitda_margin: 0.02 # below this, use EV/Revenue
+  sales_peers_below: 0.05 # EBITDA margin under which peers without real profit are let in
   dlom_private: 0.20
   dlom_public: 0.0
   thin_margin_effect: 0.5 # when EBITDA is too thin, a peer with 4 times the margin has its sales multiple halved
