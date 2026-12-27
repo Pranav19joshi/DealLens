@@ -9,6 +9,11 @@ def midpoint_gap(comps: Range, dcf: Range) -> float:
     return abs(comps.mid - dcf.mid) / average if average > 0 else float("inf")
 
 
+def mix(first: Range, second: Range, share: float) -> Range:
+    """share is how much of the first one to use."""
+    return Range(**{k: share * getattr(first, k) + (1 - share) * getattr(second, k) for k in ("low", "mid", "high")})
+
+
 def blend(comps: Range, dcf: Range | None, settings: BlendSettings) -> tuple[Range, bool]:
     """Returns the blended range, and whether the two midpoints disagree too much."""
     if dcf is None:

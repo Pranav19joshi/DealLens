@@ -20,6 +20,7 @@ def financials_from_market(company: CompanyData) -> Financials:
     return Financials(
         company_name=company.name,
         business_summary=company.summary,
+        industry=company.industry,
         is_private=False,
         # Where the shares trade decides which market prices them.
         country=company.listing_country,

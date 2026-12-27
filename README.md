@@ -31,6 +31,10 @@ Upload an annual report, yearly results or a pitch document with yearly figures,
 
 Parts of the text are sent to the AI provider, so don't use confidential files with a free plan. Scanned PDFs without text don't work.
 
+## Private companies without a PDF
+
+On the Company PDF tab, choose **No PDF? Type the figures**. Only sales are required, but profit, last year's sales, debt and cash make the value much better. With sales alone, the confidence is always Low.
+
 ## The website
 
 - Live progress that survives a page refresh
@@ -95,35 +99,28 @@ Run the tests, which need no internet or API key:
 | `frontend/` | Next.js, React, TypeScript and Tailwind |
 | `config/` | Valuation settings and market rates |
 | `prompts/` | Instructions given to the AI |
-| `evals/` | The accuracy test and its results |
+| `evals/` | The accuracy test, its results and the script that learns prices from listed companies |
 | `tests/` | Tests, including an Excel sheet the engine is checked against |
 
 ## How accurate is it?
 
-This test was run before the latest changes listed below it, which have no fair score yet.
+Tested on Dec 27, 2026 on 30 companies drawn at random (15 Indian, 15 US), none of them used while building DealLens. The rules were fixed first and scored once. The yardstick is the stock market price, which isn't always right either.
 
-Tested on Dec 27, 2026 on 30 companies drawn at random (15 Indian, 15 US), none of them used while building DealLens. The rules were fixed first and each company counted once. The yardstick is the stock market price, which isn't always right either.
+| Method | Companies valued | Middle miss | Within 25% of the market |
+|---|---|---|---|
+| **DealLens** | 26 of 30 | 31% | 10 |
+| Only similar companies | 29 of 30 | 38% | 11 |
+| Only future cash (DCF) | 23 of 30 | 76% | 4 |
+| Just the industry's usual multiple | 26 of 30 | 40% | 6 |
 
-| Method | Middle miss | Within 25% of the market |
-|---|---|---|
-| **DealLens** | 44% | 12 of 30 |
-| DealLens before the last changes | 44% | 13 of 30 |
-| Random companies from the same industry instead of the AI's picks | 47% | 9 of 30 |
-| Just the industry's middle multiple | 41% | 10 of 27 |
-
-- **It doesn't clearly beat simply using the industry's middle multiple.** With 30 companies, small differences between the rows are mostly chance.
-- **India went better than the US:** a middle miss of 18% against 73%.
-- **The confidence rating works.** High or Medium: 9 of 11 were within 25%. Low: 3 of 19. Don't rely on a Low value.
-- **Worst cases:** companies with heavy debt or almost no profit. Two came out below zero.
+- **The typical miss is smaller than a simple industry average's, but the average miss is the same.** With 30 companies, that isn't a proven win.
+- **The range held the market price for 13 of 26 companies.** That is what it is built to do: half of the time.
+- **Trust the confidence rating.** High or Medium: 8 of 14 were within 25%. Low: 2 of 12.
+- **DealLens declined to value 4 of the 30**, because of too much debt, too little profit or no usable similar companies.
+- **An earlier test on 30 other companies** had a middle miss of 44%. They were different companies, so the two can't be compared directly.
 - **PDF reading:** 21 of 24 figures from 4 real reports matched Yahoo within 1%. One of the others was a row the AI had skipped.
 
-Not tested yet: how many real risks the AI finds.
-
-Changed since that test:
-
-- US companies' leases no longer count as debt, because the rent is already taken out of their profit.
-- When debt is over 70% of the business's value, DealLens says it can't value the shares.
-- Similar companies are picked as a mix of the same business, similar yearly sales and close businesses. The AI checks each one against its real description.
+Not tested: private companies, which have no market price to compare with, and how many real risks the AI finds.
 
 Show the full results:
 
@@ -144,6 +141,6 @@ Show the full results:
 ## Planned
 
 - Better values for companies with heavy debt or little profit
-- A machine learning model for valuation multiples
+- A better DCF, which misses by the most
 
 DealLens is a learning project, not investment advice.

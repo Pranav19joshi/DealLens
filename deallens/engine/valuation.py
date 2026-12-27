@@ -1,8 +1,9 @@
 """Stage 4: financials and peers in, valuation out. Never receives the asking price."""
 
-from deallens.engine.blend import blend, midpoint_gap
+from deallens.engine.blend import blend, midpoint_gap, mix
 from deallens.engine.comps import value_comps
 from deallens.engine.dcf import value_dcf
+from deallens.engine.learned import value_learned
 from deallens.engine.wacc import compute_wacc
 from deallens.schemas import (
     ODD_PROFIT,
@@ -16,6 +17,7 @@ from deallens.schemas import (
     Overrides,
     PeerSet,
     PeerSettings,
+    Range,
     Valuation,
 )
 
@@ -54,7 +56,7 @@ def find_doubts(fin: Financials, comps: CompsResult, claims: float, settings: Do
     checks = {
         "High debt makes the value of the shares very sensitive to small mistakes": claims
         > settings.debt_share * comps.enterprise_value.mid,
-        "EBITDA is thin compared with sales": fin.ebitda is None or fin.ebitda < settings.ebitda_margin * fin.revenue,
+        "EBITDA is thin compared with sales": fin.ebitda is not None and fin.ebitda < settings.ebitda_margin * fin.revenue,
         "Peer multiples are widely spread": comps.multiple.high > settings.multiple_spread * comps.multiple.low,
         "Very fast growth is hard to value": growth is not None and growth > settings.growth_above,
         "Shrinking sales are hard to value": growth is not None and growth < settings.growth_below,
@@ -91,6 +93,7 @@ def value_company(
 
     comps = value_comps(fin, peers.selected, peers.primary_multiple, claims, assumptions.comps)
     wacc, wacc_warnings = compute_wacc(fin, peers.selected, market, assumptions.wacc)
+    learned = value_learned(fin, peers.selected, claims, assumptions.learned, assumptions.comps)
     dcf_fin, dcf_settings = fin, assumptions.dcf
     if overrides.discount_rate is not None:
         wacc = wacc.model_copy(update={"wacc": overrides.discount_rate})
@@ -112,11 +115,22 @@ def value_company(
         blended, disagree = blend(comps.equity, dcf.equity if dcf else None, assumptions.blend)
         if disagree:
             warnings.append("Comps and DCF midpoints are far apart")
+        if learned and (share := assumptions.blend.learned_weight):
+            blended = mix(learned, blended, share)
+        if fin.ebitda is None:
+            confidence = Confidence.LOW
+            warnings.append("Profit isn't known, so the value comes from sales alone and can be far off")
         if assumptions.doubts:
             doubts = find_doubts(fin, comps, claims, assumptions.doubts)
+            far = assumptions.doubts.learned_gap
+            if learned and far and blended.mid > 0 and not blended.mid / far < learned.mid < blended.mid * far:
+                doubts.append("Prices learned from many listed companies give a very different value")
             for _ in doubts:
                 confidence = confidence.lowered()
             warnings += doubts
+            if fin.is_private and confidence is Confidence.HIGH:
+                confidence = Confidence.MEDIUM
+                warnings.append("The accuracy test only covered listed companies, so confidence is never High for a private one")
         elif disagree:
             confidence = Confidence.LOW
         else:
@@ -135,6 +149,13 @@ def value_company(
         blended, confidence = None, Confidence.LOW
         warnings.append("Debt is too large next to the value of the business, so what is left for the shares can't be valued reliably")
 
+    typical = assumptions.doubts.typical_error[confidence.value] if assumptions.doubts and blended else None
+    if typical and blended.mid > 0:
+        # The range should hold the market price about half of the time, as it did in the test.
+        blended = Range(
+            low=min(blended.low, blended.mid / (1 + typical)), mid=blended.mid, high=max(blended.high, blended.mid * (1 + typical))
+        )
+
     return Valuation(
         assumptions=AssumptionsUsed(settings=assumptions, market=market),
         overrides=overrides,
@@ -143,8 +164,9 @@ def value_company(
         peer_count=len(peers.selected),
         comps=comps,
         dcf=dcf,
+        ml_model=learned,
         blended=blended,
         confidence=confidence,
-        typical_error=assumptions.doubts.typical_error[confidence.value] if assumptions.doubts and blended else None,
+        typical_error=typical,
         warnings=warnings,
     )

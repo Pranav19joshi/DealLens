@@ -54,6 +54,7 @@ dcf:
   terminal_capex_to_da: 1.1 # CapEx moves to this multiple of D&A by the last year
 
 blend:
+  learned_weight: 0.0     # tested: mixing in the learned value made no difference, so it is a second opinion
   comps_weight: 0.70      # the DCF missed the market by more
   max_midpoint_gap: 0.50  # gap / average of the two midpoints; above this there is a warning
 
@@ -64,7 +65,8 @@ doubts:
   multiple_spread: 2.0    # 75th over 25th percentile of the peer multiples
   growth_above: 0.20
   growth_below: -0.02
-  typical_error: {High: 0.25, Medium: 0.30, Low: 0.50} # half of the 183 tested companies missed the market by less
+  learned_gap: 1.65       # the second opinion from config/pricing_model.json is this many times higher or lower
+  typical_error: {High: 0.27, Medium: 0.33, Low: 0.65} # half of the 183 older test companies missed the market by less
 
 risk:
   net_debt_to_ebitda: {medium: 3.0, high: 5.0}  # above

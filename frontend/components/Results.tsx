@@ -69,10 +69,13 @@ export default function Results({ run, send, edit }: { run: Run; send: (action: 
   const versusMarket = fair && market ? fair.mid / market.market_cap - 1 : null;
 
   const share = valuation.assumptions.settings.blend.comps_weight;
+  const learned = valuation.ml_model ? valuation.assumptions.settings.blend.learned_weight ?? 0 : 0;
   const chartNote =
     (valuation.comps && valuation.dcf
-      ? `The mix is ${pct(share, 0)} similar companies and ${pct(1 - share, 0)} future cash.`
-      : "Only one method could be used.") +
+      ? `The mix is ${learned ? `${pct(learned, 0)} prices learned from many listed companies, ` : ""}${pct(share * (1 - learned), 0)} similar companies and ${pct((1 - share) * (1 - learned), 0)} future cash.`
+      : learned
+        ? `The mix is ${pct(learned, 0)} prices learned from many listed companies and ${pct(1 - learned, 0)} similar companies.`
+        : "Only one method could be used.") +
     (versusMarket === null
       ? ""
       : ` It is ${pct(Math.abs(versusMarket), 0)} ${versusMarket > 0 ? "above" : "below"} the stock market's value of ${money(market!.market_cap, deal.currency)}.`);
@@ -84,13 +87,13 @@ export default function Results({ run, send, edit }: { run: Run; send: (action: 
         <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-0">
             <p className="font-mono text-sm text-dim">
-              {deal.ticker ?? "PDF"} · {run.financials?.period_type === "TTM" ? "12 months" : run.financials?.period_type} to {run.financials?.period_end}
+              {deal.ticker ?? (run.request.typed ? "Private" : "PDF")} · {run.financials?.period_type === "TTM" ? "12 months" : run.financials?.period_type} to {run.financials?.period_end}
             </p>
             <h1 className="mt-1 text-3xl font-semibold tracking-[-0.035em] text-balance sm:text-4xl">{deal.company_name}</h1>
           </div>
           {run.extraction && (
             <div className="flex gap-2">
-              <a className="btn" href={documentUrl(run.run_id)} target="_blank" rel="noopener noreferrer">Open PDF</a>
+              {!run.request.typed && <a className="btn" href={documentUrl(run.run_id)} target="_blank" rel="noopener noreferrer">Open PDF</a>}
               {edit && <button className="btn" onClick={edit}>Change figures</button>}
             </div>
           )}

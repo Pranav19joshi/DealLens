@@ -13,7 +13,7 @@ export type Overrides = {
 };
 
 export type Valuation = {
-  assumptions: { settings: { blend: { comps_weight: number } } };
+  assumptions: { settings: { blend: { comps_weight: number; learned_weight?: number } } };
   peer_count: number;
   comps: { multiple: Range; equity: Range } | null;
   dcf: {
@@ -27,6 +27,7 @@ export type Valuation = {
   blended: Range | null;
   confidence: "High" | "Medium" | "Low";
   typical_error?: number | null;
+  ml_model?: Range | null;
   warnings: string[];
   overrides: Overrides;
 };
@@ -79,7 +80,7 @@ export type Checked = {
 export type Run = {
   run_id: string;
   state: RunState;
-  request: { ticker: string | null; pdf_name?: string | null; asking_price: number | null; price_currency: Currency | null };
+  request: { ticker: string | null; pdf_name?: string | null; typed?: boolean; asking_price: number | null; price_currency: Currency | null };
   status: {
     stages: Record<string, { state: StageState; error: string | null; seconds: number | null; tokens: number | null }>;
     provider: string | null;

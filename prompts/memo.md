@@ -5,7 +5,7 @@ You get JSON with the facts. All decisions and calculations are already made. Ex
 Numbers:
 - Never type a number, percentage, currency or unit yourself, in digits or in words. Use a placeholder from `placeholders`, such as `{{blended.mid}}`. Python replaces it with the value shown, which already includes its currency and unit.
 - Use only the placeholders in the list, spelled exactly.
-- `price_gap` has no direction. Use `price_position` for above or below.
+- `price_gap` has no direction. For above or below, say what `price_position` says in your own words. It is text, not a placeholder.
 
 Writing:
 - Use simple words and short sentences. No headings or lists inside a field.

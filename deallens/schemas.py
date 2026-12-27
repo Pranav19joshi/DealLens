@@ -110,6 +110,7 @@ class DcfSettings(Model):
 
 class BlendSettings(Model):
     comps_weight: float = Field(ge=0, le=1)
+    learned_weight: float = Field(default=0, ge=0, le=1, description="Share of the learned value; the rest is split as before")
     max_midpoint_gap: float
     medium_midpoint_gap: float | None = None
 
@@ -122,6 +123,7 @@ class DoubtSettings(Model):
     multiple_spread: float = Field(description="75th over 25th percentile, above")
     growth_above: float
     growth_below: float
+    learned_gap: float | None = Field(default=None, description="The learned value is more than this many times larger or smaller")
     typical_error: dict[Literal["High", "Medium", "Low"], float] = Field(
         description="Half of the tested companies missed the market by less than this"
     )
@@ -150,6 +152,21 @@ class VerdictSettings(Model):
     offer_cut: dict[Literal["Low", "Medium", "High"], float] = {"Low": 0.0, "Medium": 0.10, "High": 0.20}
 
 
+class LearnedModel(Model):
+    """config/pricing_model.json: how industry, growth, profit and debt go with EV/EBITDA (as logs)."""
+
+    fitted: date
+    companies: int
+    average: float
+    countries: dict[str, float]
+    industries: dict[str, tuple[float, int]] = Field(description="Sum and count, by industry and by country|industry")
+    shrink: float
+    weights: list[float]
+    means: list[float]
+    spreads: list[float]
+    half_range: float = Field(description="Half of unseen companies were closer than this")
+
+
 class Assumptions(Model):
     validation: ValidationSettings
     peers: PeerSettings
@@ -160,6 +177,8 @@ class Assumptions(Model):
     doubts: DoubtSettings | None = None
     risk: RiskSettings = RiskSettings()
     verdict: VerdictSettings = VerdictSettings()
+    # Too long to save with every run; the run keeps its result.
+    learned: LearnedModel | None = Field(default=None, exclude=True)
 
 
 # --- config/market.yaml ------------------------------------------------------
@@ -187,6 +206,7 @@ class RunRequest(Model):
 
     ticker: str | None = None
     pdf_name: str | None = Field(default=None, description="The uploaded file's name; the file is document.pdf")
+    typed: bool = Field(default=False, description="No PDF: the user types the figures")
     asking_price: float | None = Field(default=None, gt=0, description="For all the shares")
     price_currency: Literal["INR", "USD"] | None = Field(
         default=None, description="INR means crore, USD means million; none means the run's own unit"
@@ -224,6 +244,7 @@ class Source(Model):
 class Financials(Model):
     company_name: str
     business_summary: str
+    industry: str = ""
     is_private: bool
     country: str
     currency: str
@@ -364,6 +385,7 @@ class Peer(Model):
     listing_country: str
     period_type: PeriodType
     why_similar: str = ""
+    industry: str = ""
     business: Business = "same"
     similar_size: bool = False
     fx_rate: float = Field(default=1.0, gt=0)

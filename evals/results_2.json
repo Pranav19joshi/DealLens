@@ -1,0 +1,1298 @@
+{
+ "version": "b8032fcea88d",
+ "companies": {
+  "ATGL.NS": {
+   "ticker": "ATGL.NS",
+   "name": "Adani Total Gas Limited",
+   "country": "IN",
+   "industry": "Utilities - Regulated Gas",
+   "market": 53890.6918912,
+   "now": {
+    "comps": 4208.602283561253,
+    "dcf": 10959.80154797092,
+    "learned": 13972.303454860836,
+    "blended": 6233.962062884153,
+    "low": 3778.158825990396,
+    "high": 10286.037403758852,
+    "peers": [
+     "MGL.NS",
+     "IRMENERGY.NS",
+     "IGL.NS",
+     "IOC.NS",
+     "BPCL.NS",
+     "HINDPETRO.NS"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 4208.602283561253,
+    "dcf": 10959.80154797092,
+    "learned": null,
+    "blended": 6233.962062884153,
+    "low": 4687.189520965529,
+    "high": 9860.396147645279,
+    "peers": [
+     "MGL.NS",
+     "IRMENERGY.NS",
+     "IGL.NS",
+     "IOC.NS",
+     "BPCL.NS",
+     "HINDPETRO.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 8783.970447756215,
+   "hard": false
+  },
+  "FUSIONCX.NS": {
+   "ticker": "FUSIONCX.NS",
+   "name": "Fusion CX Limited",
+   "country": "IN",
+   "industry": "Specialty Business Services",
+   "market": 4103.442432,
+   "now": {
+    "comps": 3985.9869022345774,
+    "dcf": 7338.074883007222,
+    "learned": 7371.315661779093,
+    "blended": 4991.61329646637,
+    "low": 3753.0927041100526,
+    "high": 6638.845684300273,
+    "peers": [
+     "FSL.NS",
+     "ONEPOINT.NS",
+     "SAGILITY.NS",
+     "ECLERX.NS",
+     "DATAMATICS.NS",
+     "ALLDIGI.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 3985.9869022345774,
+    "dcf": 7338.074883007222,
+    "learned": null,
+    "blended": 4991.61329646637,
+    "low": 3753.0927041100526,
+    "high": 6638.845684300273,
+    "peers": [
+     "FSL.NS",
+     "ONEPOINT.NS",
+     "SAGILITY.NS",
+     "ECLERX.NS",
+     "DATAMATICS.NS",
+     "ALLDIGI.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 4657.6302055420765,
+   "hard": false
+  },
+  "PRABHA.NS": {
+   "ticker": "PRABHA.NS",
+   "name": "Prabha Energy Limited",
+   "country": "IN",
+   "industry": "Oil & Gas E&P",
+   "market": 2545.6242688,
+   "now": {
+    "comps": -49.80798517510815,
+    "dcf": null,
+    "learned": null,
+    "blended": null,
+    "low": null,
+    "high": null,
+    "peers": [
+     "ANTELOPUS.NS",
+     "HINDOILEXP.NS",
+     "ASIANENE.NS",
+     "DEEPINDS.NS",
+     "AAKASH.NS",
+     "JINDRILL.NS"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": -49.80798517510815,
+    "dcf": null,
+    "learned": null,
+    "blended": null,
+    "low": null,
+    "high": null,
+    "peers": [
+     "ANTELOPUS.NS",
+     "HINDOILEXP.NS",
+     "ASIANENE.NS",
+     "DEEPINDS.NS",
+     "AAKASH.NS",
+     "JINDRILL.NS"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": null,
+   "hard": true
+  },
+  "WEBELSOLAR.NS": {
+   "ticker": "WEBELSOLAR.NS",
+   "name": "Websol Energy System Limited",
+   "country": "IN",
+   "industry": "Solar",
+   "market": 2782.9876736,
+   "now": {
+    "comps": 5556.561949410909,
+    "dcf": 17373.52966581091,
+    "learned": 10398.385038799373,
+    "blended": 9101.65226433091,
+    "low": 6843.347567166098,
+    "high": 12805.297400653386,
+    "peers": [
+     "EMMVEE.NS",
+     "PREMIERENE.NS",
+     "WAAREEENER.NS",
+     "INA.NS",
+     "SAATVIKGL.NS",
+     "VIKRAMSOLR.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 5556.561949410909,
+    "dcf": 17373.52966581091,
+    "learned": null,
+    "blended": 9101.65226433091,
+    "low": 6843.347567166098,
+    "high": 12805.297400653386,
+    "peers": [
+     "EMMVEE.NS",
+     "PREMIERENE.NS",
+     "WAAREEENER.NS",
+     "INA.NS",
+     "SAATVIKGL.NS",
+     "VIKRAMSOLR.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 6756.853627652955,
+   "hard": false
+  },
+  "GUJALKALI.NS": {
+   "ticker": "GUJALKALI.NS",
+   "name": "Gujarat Alkalies and Chemicals Limited",
+   "country": "IN",
+   "industry": "Chemicals",
+   "market": 4149.18656,
+   "now": {
+    "comps": 4358.976407104358,
+    "dcf": 2008.6601006012654,
+    "learned": 8964.306683865796,
+    "blended": 3653.8815151534304,
+    "low": 2304.725662358033,
+    "high": 4859.662415154063,
+    "peers": [
+     "PRIMO.NS",
+     "TGVSL.BO",
+     "DCW.NS",
+     "DCMSHRIRAM.NS",
+     "GNFC.NS",
+     "NPL.BO"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 4358.976407104358,
+    "dcf": 2008.6601006012654,
+    "learned": null,
+    "blended": 3653.8815151534304,
+    "low": 2304.725662358033,
+    "high": 4640.429524244857,
+    "peers": [
+     "PRIMO.NS",
+     "TGVSL.BO",
+     "DCW.NS",
+     "DCMSHRIRAM.NS",
+     "GNFC.NS",
+     "NPL.BO"
+    ],
+    "confidence": "High"
+   },
+   "industry_multiple": 9956.147551876487,
+   "hard": false
+  },
+  "RENUKA.NS": {
+   "ticker": "RENUKA.NS",
+   "name": "Shree Renuka Sugars Limited",
+   "country": "IN",
+   "industry": "Confectioners",
+   "market": 3912.1637376,
+   "now": {
+    "comps": -2241.9217284631295,
+    "dcf": -3946.8938932853825,
+    "learned": -1781.2750624013343,
+    "blended": null,
+    "low": null,
+    "high": null,
+    "peers": [
+     "MAGADSUGAR.NS",
+     "BAJAJHIND.NS",
+     "DALMIASUG.NS",
+     "AVADHSUGAR.NS",
+     "DWARKESH.NS",
+     "DHAMPURSUG.NS"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": -2241.9217284631295,
+    "dcf": -3946.8938932853825,
+    "learned": null,
+    "blended": null,
+    "low": null,
+    "high": null,
+    "peers": [
+     "MAGADSUGAR.NS",
+     "BAJAJHIND.NS",
+     "DALMIASUG.NS",
+     "AVADHSUGAR.NS",
+     "DWARKESH.NS",
+     "DHAMPURSUG.NS"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 2162.402547697404,
+   "hard": true
+  },
+  "AUTOAXLES.NS": {
+   "ticker": "AUTOAXLES.NS",
+   "name": "Automotive Axles Limited",
+   "country": "IN",
+   "industry": "Auto Parts",
+   "market": 2596.237312,
+   "now": {
+    "comps": 3699.8325341810396,
+    "dcf": 3017.5525975397036,
+    "learned": 4278.719866090115,
+    "blended": 3495.1485531886387,
+    "low": 2627.9312429989764,
+    "high": 5283.045974434048,
+    "peers": [
+     "GNA.NS",
+     "RKFORGE.NS",
+     "ZFCVINDIA.NS",
+     "MMFL.NS",
+     "HITECHGEAR.NS",
+     "RML.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 3699.8325341810396,
+    "dcf": 3017.5525975397036,
+    "learned": null,
+    "blended": 3495.1485531886387,
+    "low": 2627.9312429989764,
+    "high": 5283.045974434048,
+    "peers": [
+     "GNA.NS",
+     "RKFORGE.NS",
+     "ZFCVINDIA.NS",
+     "MMFL.NS",
+     "HITECHGEAR.NS",
+     "RML.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 4543.38046669575,
+   "hard": false
+  },
+  "TATACOMM.NS": {
+   "ticker": "TATACOMM.NS",
+   "name": "Tata Communications Limited",
+   "country": "IN",
+   "industry": "Telecom Services",
+   "market": 49104.3979264,
+   "now": {
+    "comps": 53475.63224632491,
+    "dcf": 8792.916179805414,
+    "learned": 38658.07735025754,
+    "blended": 40070.81742636906,
+    "low": 23063.190030986018,
+    "high": 87690.28993620099,
+    "peers": [
+     "RAILTEL.NS",
+     "TANLA.NS",
+     "BBOX.NS",
+     "NELCO.NS",
+     "IDEA.NS",
+     "BHARTIARTL.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 53475.63224632491,
+    "dcf": 8792.916179805414,
+    "learned": null,
+    "blended": 40070.81742636906,
+    "low": 23063.190030986018,
+    "high": 87690.28993620099,
+    "peers": [
+     "RAILTEL.NS",
+     "TANLA.NS",
+     "BBOX.NS",
+     "NELCO.NS",
+     "IDEA.NS",
+     "BHARTIARTL.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 30269.9087586256,
+   "hard": true
+  },
+  "AGARWALEYE.NS": {
+   "ticker": "AGARWALEYE.NS",
+   "name": "Dr. Agarwal's Health Care Limited",
+   "country": "IN",
+   "industry": "Medical Instruments & Supplies",
+   "market": 19345.9011584,
+   "now": {
+    "comps": 18055.735289216216,
+    "dcf": 4552.388152586143,
+    "learned": 12260.485662415524,
+    "blended": 14004.731148227193,
+    "low": 10529.873043779844,
+    "high": 18626.292427142165,
+    "peers": [
+     "RAINBOW.NS",
+     "NEPHROPLUS.NS",
+     "NH.NS",
+     "LENSKART.NS",
+     "JLHL.NS",
+     "KIMS.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 18055.735289216216,
+    "dcf": 4552.388152586143,
+    "learned": null,
+    "blended": 14004.731148227193,
+    "low": 10529.873043779844,
+    "high": 18626.292427142165,
+    "peers": [
+     "RAINBOW.NS",
+     "NEPHROPLUS.NS",
+     "NH.NS",
+     "LENSKART.NS",
+     "JLHL.NS",
+     "KIMS.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 11937.629209786575,
+   "hard": false
+  },
+  "RTNPOWER.NS": {
+   "ticker": "RTNPOWER.NS",
+   "name": "RattanIndia Power Limited",
+   "country": "IN",
+   "industry": "Utilities - Independent Power Producers",
+   "market": 3367.056384,
+   "now": {
+    "comps": 1603.9397703248346,
+    "dcf": -641.7633657468082,
+    "learned": 2629.4901939187844,
+    "blended": 930.2288295033418,
+    "low": -99.13382567216954,
+    "high": 1924.3516806182301,
+    "peers": [
+     "RPOWER.NS",
+     "NTPC.NS",
+     "JPPOWER.NS",
+     "ADANIPOWER.NS",
+     "TATAPOWER.NS",
+     "TORNTPOWER.NS"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 1603.9397703248346,
+    "dcf": -641.7633657468082,
+    "learned": null,
+    "blended": 930.2288295033418,
+    "low": -99.13382567216954,
+    "high": 1924.3516806182301,
+    "peers": [
+     "RPOWER.NS",
+     "NTPC.NS",
+     "JPPOWER.NS",
+     "ADANIPOWER.NS",
+     "TATAPOWER.NS",
+     "TORNTPOWER.NS"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 3628.467279956117,
+   "hard": true
+  },
+  "KSHINTL.NS": {
+   "ticker": "KSHINTL.NS",
+   "name": "KSH International Limited",
+   "country": "IN",
+   "industry": "Electrical Equipment & Parts",
+   "market": 7904.4165632,
+   "now": {
+    "comps": 4937.207685717494,
+    "dcf": 1819.1153504720473,
+    "learned": 11839.375822907607,
+    "blended": 4001.7799851438604,
+    "low": 2425.321203117491,
+    "high": 6602.93697548737,
+    "peers": [
+     "RAMRAT.NS",
+     "PRECWIRE.NS",
+     "VIDYAWIRES.NS",
+     "BHAGYANGR.NS",
+     "RRKABEL.NS",
+     "UNIVCABLES.NS"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 4937.207685717494,
+    "dcf": 1819.1153504720473,
+    "learned": null,
+    "blended": 4001.7799851438604,
+    "low": 2425.321203117491,
+    "high": 6602.93697548737,
+    "peers": [
+     "RAMRAT.NS",
+     "PRECWIRE.NS",
+     "VIDYAWIRES.NS",
+     "BHAGYANGR.NS",
+     "RRKABEL.NS",
+     "UNIVCABLES.NS"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 8564.968871672694,
+   "hard": true
+  },
+  "SASKEN.NS": {
+   "ticker": "SASKEN.NS",
+   "name": "Sasken Technologies Limited",
+   "country": "IN",
+   "industry": "Information Technology Services",
+   "market": 3296.5535744,
+   "now": {
+    "comps": 3030.3527508299753,
+    "dcf": 1582.257473970475,
+    "learned": 3059.151952269683,
+    "blended": 2595.9241677721247,
+    "low": 1951.822682535432,
+    "high": 3452.579143136926,
+    "peers": [
+     "ONWARDTEC.NS",
+     "LTTS.NS",
+     "KPITTECH.NS",
+     "TATATECH.NS",
+     "CYIENT.NS",
+     "TATAELXSI.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 3030.3527508299753,
+    "dcf": 1582.257473970475,
+    "learned": null,
+    "blended": 2595.9241677721247,
+    "low": 1951.822682535432,
+    "high": 3452.579143136926,
+    "peers": [
+     "ONWARDTEC.NS",
+     "LTTS.NS",
+     "KPITTECH.NS",
+     "TATATECH.NS",
+     "CYIENT.NS",
+     "TATAELXSI.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 1898.9474914779446,
+   "hard": false
+  },
+  "GANDHAR.NS": {
+   "ticker": "GANDHAR.NS",
+   "name": "Gandhar Oil Refinery (India) Limited",
+   "country": "IN",
+   "industry": "Oil & Gas Refining & Marketing",
+   "market": 2339.5426304,
+   "now": {
+    "comps": 5226.061828372001,
+    "dcf": 6808.459091895782,
+    "learned": 6781.707925021994,
+    "blended": 5700.781007429136,
+    "low": 4464.28642692291,
+    "high": 7239.991879435002,
+    "peers": [
+     "PANAMAPET.NS",
+     "SOTL.NS",
+     "VEEDOL.NS",
+     "BALMLAWRIE.NS",
+     "GULFOILLUB.NS",
+     "GULFPETRO.NS"
+    ],
+    "confidence": "High"
+   },
+   "before": {
+    "comps": 5226.061828372001,
+    "dcf": 6808.459091895782,
+    "learned": null,
+    "blended": 5700.781007429136,
+    "low": 4464.28642692291,
+    "high": 7239.991879435002,
+    "peers": [
+     "PANAMAPET.NS",
+     "SOTL.NS",
+     "VEEDOL.NS",
+     "BALMLAWRIE.NS",
+     "GULFOILLUB.NS",
+     "GULFPETRO.NS"
+    ],
+    "confidence": "High"
+   },
+   "industry_multiple": 5187.8123007065915,
+   "hard": false
+  },
+  "AVANTIFEED.NS": {
+   "ticker": "AVANTIFEED.NS",
+   "name": "Avanti Feeds Limited",
+   "country": "IN",
+   "industry": "Packaged Foods",
+   "market": 10763.4049024,
+   "now": {
+    "comps": 7271.596760674462,
+    "dcf": 8709.600202226778,
+    "learned": 11048.99696573153,
+    "blended": 7702.997793140157,
+    "low": 4668.483510994035,
+    "high": 12709.946358681258,
+    "peers": [
+     "GODREJAGRO.NS",
+     "APEX.NS",
+     "KSE.BO",
+     "MUKKA.NS",
+     "COASTCORP.NS",
+     "001313.SZ"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 7271.596760674462,
+    "dcf": 8709.600202226778,
+    "learned": null,
+    "blended": 7702.997793140157,
+    "low": 4668.483510994035,
+    "high": 12709.946358681258,
+    "peers": [
+     "GODREJAGRO.NS",
+     "APEX.NS",
+     "KSE.BO",
+     "MUKKA.NS",
+     "COASTCORP.NS",
+     "001313.SZ"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 12411.408335569731,
+   "hard": true
+  },
+  "DEEPAKNTR.NS": {
+   "ticker": "DEEPAKNTR.NS",
+   "name": "Deepak Nitrite Limited",
+   "country": "IN",
+   "industry": "Chemicals",
+   "market": 21473.7207296,
+   "now": {
+    "comps": 24930.74259087137,
+    "dcf": 15930.807559688918,
+    "learned": 30089.868392893546,
+    "blended": 22230.762081516634,
+    "low": 16984.411574155372,
+    "high": 28233.067843526125,
+    "peers": [
+     "AARTIIND.NS",
+     "ATUL.NS",
+     "JUBLINGREA.NS",
+     "ALKYLAMINE.NS",
+     "SRF.NS",
+     "GNFC.NS"
+    ],
+    "confidence": "High"
+   },
+   "before": {
+    "comps": 24930.74259087137,
+    "dcf": 15930.807559688918,
+    "learned": null,
+    "blended": 22230.762081516634,
+    "low": 16984.411574155372,
+    "high": 28233.067843526125,
+    "peers": [
+     "AARTIIND.NS",
+     "ATUL.NS",
+     "JUBLINGREA.NS",
+     "ALKYLAMINE.NS",
+     "SRF.NS",
+     "GNFC.NS"
+    ],
+    "confidence": "High"
+   },
+   "industry_multiple": 28403.45067931639,
+   "hard": false
+  },
+  "STZ": {
+   "ticker": "STZ",
+   "name": "Constellation Brands, Inc.",
+   "country": "US",
+   "industry": "Beverages - Brewers",
+   "market": 22657.431552,
+   "now": {
+    "comps": 23066.717919573264,
+    "dcf": 44674.53047535295,
+    "learned": 22799.18700086993,
+    "blended": 29549.06168630717,
+    "low": 17908.522234125558,
+    "high": 48755.951782406824,
+    "peers": [
+     "TAP",
+     "SAM",
+     "BF-B",
+     "MNST",
+     "ABI.BR",
+     "CARL-B.CO"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 23066.717919573264,
+    "dcf": 44674.53047535295,
+    "learned": null,
+    "blended": 29549.06168630717,
+    "low": 17908.522234125558,
+    "high": 48755.951782406824,
+    "peers": [
+     "TAP",
+     "SAM",
+     "BF-B",
+     "MNST",
+     "ABI.BR",
+     "CARL-B.CO"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 29996.07725200513,
+   "hard": true
+  },
+  "GOOG": {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "country": "US",
+   "industry": "Internet Content & Information",
+   "market": 3555424.731136,
+   "now": {
+    "comps": 3705037.959872331,
+    "dcf": 3784425.3216917957,
+    "learned": 4147999.902859852,
+    "blended": 3728854.16841817,
+    "low": 2259911.6172231333,
+    "high": 6152609.37788998,
+    "peers": [
+     "META",
+     "RDDT",
+     "BIDU",
+     "PINS",
+     "MSFT",
+     "APP"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 3705037.959872331,
+    "dcf": 3784425.3216917957,
+    "learned": null,
+    "blended": 3728854.16841817,
+    "low": 2259911.6172231333,
+    "high": 6152609.37788998,
+    "peers": [
+     "META",
+     "RDDT",
+     "BIDU",
+     "PINS",
+     "MSFT",
+     "APP"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 2991130.9658406773,
+   "hard": false
+  },
+  "DNOW": {
+   "ticker": "DNOW",
+   "name": "DNOW Inc.",
+   "country": "US",
+   "industry": "Industrial Distribution",
+   "market": 2442.703616,
+   "now": {
+    "comps": null,
+    "dcf": null,
+    "learned": null,
+    "blended": null,
+    "low": null,
+    "high": null,
+    "peers": [],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": null,
+    "dcf": null,
+    "learned": null,
+    "blended": null,
+    "low": null,
+    "high": null,
+    "peers": [],
+    "confidence": "Low"
+   },
+   "industry_multiple": null,
+   "hard": true
+  },
+  "QTWO": {
+   "ticker": "QTWO",
+   "name": "Q2 Holdings, Inc.",
+   "country": "US",
+   "industry": "Software - Application",
+   "market": 3782.88384,
+   "now": {
+    "comps": 2548.7270073174122,
+    "dcf": 2555.157289650375,
+    "learned": 2621.7303076741537,
+    "blended": 2550.656092017301,
+    "low": 2008.3906236356702,
+    "high": 3239.333236861972,
+    "peers": [
+     "ACIW",
+     "NCNO",
+     "OSPN",
+     "MITK",
+     "JKHY",
+     "FIS"
+    ],
+    "confidence": "High"
+   },
+   "before": {
+    "comps": 2548.7270073174122,
+    "dcf": 2555.157289650375,
+    "learned": null,
+    "blended": 2550.656092017301,
+    "low": 2008.3906236356702,
+    "high": 3239.333236861972,
+    "peers": [
+     "ACIW",
+     "NCNO",
+     "OSPN",
+     "MITK",
+     "JKHY",
+     "FIS"
+    ],
+    "confidence": "High"
+   },
+   "industry_multiple": 2817.874719308079,
+   "hard": false
+  },
+  "DKNG": {
+   "ticker": "DKNG",
+   "name": "DraftKings Inc.",
+   "country": "US",
+   "industry": "Gambling",
+   "market": 8819.75296,
+   "now": {
+    "comps": 3553.4210564159785,
+    "dcf": null,
+    "learned": null,
+    "blended": 3553.4210564159785,
+    "low": 2153.588519039987,
+    "high": 5863.1447430863645,
+    "peers": [
+     "CDRO",
+     "FLUT",
+     "RSI",
+     "SGHC",
+     "BALY",
+     "PENN"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 3553.4210564159785,
+    "dcf": null,
+    "learned": null,
+    "blended": 3553.4210564159785,
+    "low": 2153.588519039987,
+    "high": 5863.1447430863645,
+    "peers": [
+     "CDRO",
+     "FLUT",
+     "RSI",
+     "SGHC",
+     "BALY",
+     "PENN"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": null,
+   "hard": true
+  },
+  "BTU": {
+   "ticker": "BTU",
+   "name": "Peabody Energy Corporation",
+   "country": "US",
+   "industry": "Thermal Coal",
+   "market": 2064.986112,
+   "now": {
+    "comps": 2192.160841674835,
+    "dcf": null,
+    "learned": 2297.5914094187,
+    "blended": 2192.160841674835,
+    "low": 1328.5823282877789,
+    "high": 3617.0653887634776,
+    "peers": [
+     "AMR",
+     "CNR",
+     "ARLP",
+     "HNRG",
+     "SXC",
+     "NRP"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 2192.160841674835,
+    "dcf": null,
+    "learned": null,
+    "blended": 2192.160841674835,
+    "low": 1328.5823282877789,
+    "high": 3617.0653887634776,
+    "peers": [
+     "AMR",
+     "CNR",
+     "ARLP",
+     "HNRG",
+     "SXC",
+     "NRP"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 2973.8845954790518,
+   "hard": true
+  },
+  "STLD": {
+   "ticker": "STLD",
+   "name": "Steel Dynamics, Inc.",
+   "country": "US",
+   "industry": "Steel",
+   "market": 31680.366592,
+   "now": {
+    "comps": 30225.414881024237,
+    "dcf": 51174.232920381946,
+    "learned": 35644.27875134904,
+    "blended": 36510.06029283155,
+    "low": 27451.17315250492,
+    "high": 53011.18431419372,
+    "peers": [
+     "NUE",
+     "CMC",
+     "TX",
+     "MTUS",
+     "MT",
+     "CLF",
+     "RS",
+     "KALU"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 30225.414881024237,
+    "dcf": 51174.232920381946,
+    "learned": null,
+    "blended": 36510.06029283155,
+    "low": 27451.17315250492,
+    "high": 53011.18431419372,
+    "peers": [
+     "NUE",
+     "CMC",
+     "TX",
+     "MTUS",
+     "MT",
+     "CLF",
+     "RS",
+     "KALU"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 31821.138806375882,
+   "hard": false
+  },
+  "POST": {
+   "ticker": "POST",
+   "name": "Post Holdings, Inc.",
+   "country": "US",
+   "industry": "Packaged Foods",
+   "market": 3180.849664,
+   "now": {
+    "comps": 5133.817354642653,
+    "dcf": null,
+    "learned": 6401.99416118284,
+    "blended": 5133.817354642653,
+    "low": 3111.404457359184,
+    "high": 8470.798635160378,
+    "peers": [
+     "GIS",
+     "CPB",
+     "CAG",
+     "KHC",
+     "LW",
+     "BRBR"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 5133.817354642653,
+    "dcf": null,
+    "learned": null,
+    "blended": 5133.817354642653,
+    "low": 3111.404457359184,
+    "high": 8470.798635160378,
+    "peers": [
+     "GIS",
+     "CPB",
+     "CAG",
+     "KHC",
+     "LW",
+     "BRBR"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 7786.624159462568,
+   "hard": true
+  },
+  "DJT": {
+   "ticker": "DJT",
+   "name": "Trump Media & Technology Group Corp.",
+   "country": "US",
+   "industry": "Internet Content & Information",
+   "market": 1085.483648,
+   "now": {
+    "comps": -242.7562307923536,
+    "dcf": null,
+    "learned": null,
+    "blended": null,
+    "low": null,
+    "high": null,
+    "peers": [
+     "RDDT",
+     "NMAX",
+     "GAIA",
+     "PINS",
+     "GRND",
+     "CURI"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": -242.7562307923536,
+    "dcf": null,
+    "learned": null,
+    "blended": null,
+    "low": null,
+    "high": null,
+    "peers": [
+     "RDDT",
+     "NMAX",
+     "GAIA",
+     "PINS",
+     "GRND",
+     "CURI"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": null,
+   "hard": true
+  },
+  "WSE": {
+   "ticker": "WSE",
+   "name": "Wise Group plc",
+   "country": "US",
+   "industry": "Information Technology Services",
+   "market": 11989.684224,
+   "now": {
+    "comps": 24234.215070735016,
+    "dcf": 38023.31866678607,
+    "learned": 23430.935251153343,
+    "blended": 28370.946149550335,
+    "low": 17194.512817909294,
+    "high": 46812.06114675805,
+    "peers": [
+     "RELY",
+     "WU",
+     "FLYW",
+     "BILL",
+     "PYPL",
+     "EEFT"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 24234.215070735016,
+    "dcf": 38023.31866678607,
+    "learned": null,
+    "blended": 28370.946149550335,
+    "low": 17194.512817909294,
+    "high": 46812.06114675805,
+    "peers": [
+     "RELY",
+     "WU",
+     "FLYW",
+     "BILL",
+     "PYPL",
+     "EEFT"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 22311.117824226516,
+   "hard": false
+  },
+  "DASH": {
+   "ticker": "DASH",
+   "name": "DoorDash, Inc.",
+   "country": "US",
+   "industry": "Internet Retail",
+   "market": 77316.120576,
+   "now": {
+    "comps": 41808.765483910975,
+    "dcf": 33386.894407977714,
+    "learned": 44380.69819742861,
+    "blended": 39282.204161131,
+    "low": 23807.396461291515,
+    "high": 64815.636865866145,
+    "peers": [
+     "CART",
+     "GRAB",
+     "TOST",
+     "UBER",
+     "DHER.DE"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 41808.765483910975,
+    "dcf": 33386.894407977714,
+    "learned": null,
+    "blended": 39282.204161131,
+    "low": 23807.396461291515,
+    "high": 64815.636865866145,
+    "peers": [
+     "CART",
+     "GRAB",
+     "TOST",
+     "UBER",
+     "DHER.DE"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 39797.72816268781,
+   "hard": false
+  },
+  "AIT": {
+   "ticker": "AIT",
+   "name": "Applied Industrial Technologies, Inc.",
+   "country": "US",
+   "industry": "Industrial Distribution",
+   "market": 10739.421184,
+   "now": {
+    "comps": 8364.51488074112,
+    "dcf": 8733.08276549053,
+    "learned": 7195.732753450338,
+    "blended": 8475.085246165943,
+    "low": 6673.2954694220025,
+    "high": 11672.24720272424,
+    "peers": [
+     "MSM",
+     "DXPE",
+     "GWW",
+     "FAST",
+     "CNM",
+     "GIC"
+    ],
+    "confidence": "High"
+   },
+   "before": {
+    "comps": 8364.51488074112,
+    "dcf": 8733.08276549053,
+    "learned": null,
+    "blended": 8475.085246165943,
+    "low": 6673.2954694220025,
+    "high": 11672.24720272424,
+    "peers": [
+     "MSM",
+     "DXPE",
+     "GWW",
+     "FAST",
+     "CNM",
+     "GIC"
+    ],
+    "confidence": "High"
+   },
+   "industry_multiple": 7507.85569786402,
+   "hard": false
+  },
+  "TALO": {
+   "ticker": "TALO",
+   "name": "Talos Energy Inc.",
+   "country": "US",
+   "industry": "Oil & Gas E&P",
+   "market": 2277.978624,
+   "now": {
+    "comps": 4368.900030678844,
+    "dcf": null,
+    "learned": 6388.246464562154,
+    "blended": 4368.900030678844,
+    "low": 3284.8872411119123,
+    "high": 5810.637040802862,
+    "peers": [
+     "SM",
+     "MUR",
+     "MTDR",
+     "GPOR",
+     "KOS",
+     "EGY",
+     "NOG",
+     "WTI",
+     "TDW",
+     "TTI"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 4368.900030678844,
+    "dcf": null,
+    "learned": null,
+    "blended": 4368.900030678844,
+    "low": 3284.8872411119123,
+    "high": 5810.637040802862,
+    "peers": [
+     "SM",
+     "MUR",
+     "MTDR",
+     "GPOR",
+     "KOS",
+     "EGY",
+     "NOG",
+     "WTI",
+     "TDW",
+     "TTI"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 8264.6821543894,
+   "hard": true
+  },
+  "HALO": {
+   "ticker": "HALO",
+   "name": "Halozyme Therapeutics, Inc.",
+   "country": "US",
+   "industry": "Biotechnology",
+   "market": 11774.952448,
+   "now": {
+    "comps": 43593.406781017875,
+    "dcf": 26102.10583345908,
+    "learned": 9351.01599760443,
+    "blended": 38346.016496750235,
+    "low": 23240.009998030448,
+    "high": 63270.92721963789,
+    "peers": [
+     "INVA",
+     "LGND",
+     "WST",
+     "RPRX",
+     "CAMX.ST",
+     "196170.KQ"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 43593.406781017875,
+    "dcf": 26102.10583345908,
+    "learned": null,
+    "blended": 38346.016496750235,
+    "low": 28831.591350940023,
+    "high": 51420.32239192682,
+    "peers": [
+     "INVA",
+     "LGND",
+     "WST",
+     "RPRX",
+     "CAMX.ST",
+     "196170.KQ"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 8552.074788077301,
+   "hard": false
+  },
+  "TFPM": {
+   "ticker": "TFPM",
+   "name": "Triple Flag Precious Metals Corp.",
+   "country": "US",
+   "industry": "Other Precious Metals & Mining",
+   "market": 6333.055488,
+   "now": {
+    "comps": 4112.3732151601835,
+    "dcf": 8161.697109423585,
+    "learned": 3991.9586788709903,
+    "blended": 5327.170383439205,
+    "low": 3873.5932615168304,
+    "high": 7298.320322056643,
+    "peers": [
+     "RGLD",
+     "GROY",
+     "VOXR",
+     "ELE",
+     "HL",
+     "SSRM"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 4112.3732151601835,
+    "dcf": 8161.697109423585,
+    "learned": null,
+    "blended": 5327.170383439205,
+    "low": 3873.5932615168304,
+    "high": 7298.320322056643,
+    "peers": [
+     "RGLD",
+     "GROY",
+     "VOXR",
+     "ELE",
+     "HL",
+     "SSRM"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 3442.1769377874275,
+   "hard": false
+  }
+ },
+ "left_out": {
+  "DRD": "reports in ZAR",
+  "RVMD": "Revenue is zero or negative",
+  "CIG": "reports in BRL",
+  "GSK": "reports in GBP",
+  "FTS": "reports in CAD"
+ }
+}

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import yaml
 
-from deallens.schemas import Assumptions, MarketRates
+from deallens.schemas import Assumptions, LearnedModel, MarketRates
 
 CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
 
@@ -14,7 +14,11 @@ def _read(name: str, config_dir: Path) -> dict:
 
 
 def load_assumptions(config_dir: Path = CONFIG_DIR) -> Assumptions:
-    return Assumptions.model_validate(_read("assumptions.yaml", config_dir))
+    assumptions = Assumptions.model_validate(_read("assumptions.yaml", config_dir))
+    model = config_dir / "pricing_model.json"
+    if model.exists():
+        assumptions.learned = LearnedModel.model_validate_json(model.read_text(encoding="utf-8"))
+    return assumptions
 
 
 def load_market(currency: str, config_dir: Path = CONFIG_DIR) -> MarketRates:

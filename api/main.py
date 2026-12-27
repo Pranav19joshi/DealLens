@@ -33,6 +33,7 @@ from deallens.pipeline import (
     execute,
     recalculate,
     revalue,
+    start_typed,
 )
 from deallens.schemas import Deal, Extraction, Financials, Overrides, PdfDraft, RunRequest, StageStatus, Valuation, Verdict
 from deallens.stages.read_pdf import draft_financials
@@ -187,10 +188,17 @@ def create_app(
         launch(run, llm)
         return {"run_id": run.id}
 
+    @app.post("/api/runs/typed", status_code=201)
+    async def start_without_pdf():
+        """A form for a private company with no PDF. Nothing runs until it is confirmed."""
+        run = Run.create(RunRequest(typed=True), runs_dir)
+        start_typed(run)
+        return {"run_id": run.id}
+
     @app.get("/api/runs/{run_id}/document")
     async def document(run_id: str):
         run = find(run_id)
-        if not run.from_pdf:
+        if not run.has(PDF_FILE):
             raise HTTPException(404, "This run has no PDF")
         return FileResponse(run.folder / PDF_FILE, media_type="application/pdf", content_disposition_type="inline")
 
@@ -236,7 +244,7 @@ def create_app(
                 {
                     "run_id": run.id,
                     "ticker": request.ticker,
-                    "company_name": deal.company_name if deal else request.pdf_name,
+                    "company_name": deal.company_name if deal else request.pdf_name or "Private company",
                     "state": state_of(run, active(run.id)),
                     "verdict": verdict.verdict if verdict else None,
                     "fair_mid": valuation.blended.mid if valuation and valuation.blended else None,

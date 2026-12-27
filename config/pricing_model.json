@@ -1,0 +1,1157 @@
+{
+ "fitted": "2026-12-27",
+ "companies": 521,
+ "average": 2.601075767506108,
+ "countries": {
+  "US": 2.4934399466975576,
+  "IN": 2.8307846070220406,
+  "GB": 2.2251372120657913,
+  "IT": 2.4393463877062307,
+  "DE": 2.6290039482958147,
+  "CH": 2.7386860623906473,
+  "FR": 2.3747857023927397,
+  "CA": 2.4122503425039645,
+  "JP": 2.029117937471315,
+  "SE": 2.6460534369845323,
+  "HK": 2.13286110294842,
+  "KR": 1.8301237675316862,
+  "NL": 2.7970385965491826,
+  "FI": 2.473908219896283
+ },
+ "industries": {
+  "Software - Infrastructure": [
+   29.892371776741065,
+   11
+  ],
+  "IN|Software - Infrastructure": [
+   4.927653836581748,
+   2
+  ],
+  "Packaging & Containers": [
+   12.182486443561695,
+   5
+  ],
+  "US|Packaging & Containers": [
+   8.115795717904929,
+   3
+  ],
+  "Engineering & Construction": [
+   28.042460337949905,
+   11
+  ],
+  "IN|Engineering & Construction": [
+   11.285980291736125,
+   5
+  ],
+  "Tools & Accessories": [
+   5.6747213121817115,
+   2
+  ],
+  "IN|Tools & Accessories": [
+   3.4327593443216853,
+   1
+  ],
+  "Specialty Industrial Machinery": [
+   60.39450437598659,
+   20
+  ],
+  "IN|Specialty Industrial Machinery": [
+   31.343005159466443,
+   10
+  ],
+  "Oil & Gas Midstream": [
+   7.564763033746911,
+   3
+  ],
+  "US|Oil & Gas Midstream": [
+   7.564763033746911,
+   3
+  ],
+  "Telecom Services": [
+   4.225926114592713,
+   3
+  ],
+  "US|Telecom Services": [
+   4.225926114592713,
+   3
+  ],
+  "Drug Manufacturers - Specialty & Generic": [
+   72.25079785025981,
+   25
+  ],
+  "IN|Drug Manufacturers - Specialty & Generic": [
+   62.97407282362454,
+   21
+  ],
+  "Oil & Gas Equipment & Services": [
+   4.040973394784445,
+   2
+  ],
+  "US|Oil & Gas Equipment & Services": [
+   4.040973394784445,
+   2
+  ],
+  "Furnishings, Fixtures & Appliances": [
+   23.18011828539143,
+   8
+  ],
+  "IN|Furnishings, Fixtures & Appliances": [
+   20.83198842701428,
+   7
+  ],
+  "Gambling": [
+   5.061714488953907,
+   2
+  ],
+  "US|Gambling": [
+   5.061714488953907,
+   2
+  ],
+  "US|Specialty Industrial Machinery": [
+   26.4154232826984,
+   9
+  ],
+  "Conglomerates": [
+   16.684137624795664,
+   6
+  ],
+  "IN|Conglomerates": [
+   13.879019566549346,
+   5
+  ],
+  "Semiconductor Equipment & Materials": [
+   6.139802437242688,
+   2
+  ],
+  "US|Semiconductor Equipment & Materials": [
+   2.7548753535642807,
+   1
+  ],
+  "Entertainment": [
+   9.09423583366146,
+   4
+  ],
+  "US|Entertainment": [
+   9.09423583366146,
+   4
+  ],
+  "Scientific & Technical Instruments": [
+   5.837515452855515,
+   2
+  ],
+  "US|Scientific & Technical Instruments": [
+   5.837515452855515,
+   2
+  ],
+  "Textile Manufacturing": [
+   21.245860159276855,
+   8
+  ],
+  "IN|Textile Manufacturing": [
+   21.245860159276855,
+   8
+  ],
+  "Medical Instruments & Supplies": [
+   9.434146334438935,
+   3
+  ],
+  "US|Medical Instruments & Supplies": [
+   9.434146334438935,
+   3
+  ],
+  "Information Technology Services": [
+   56.46480427523802,
+   23
+  ],
+  "IN|Information Technology Services": [
+   37.008104815233224,
+   14
+  ],
+  "Software - Application": [
+   51.83623830063349,
+   18
+  ],
+  "US|Software - Application": [
+   33.826494025944974,
+   12
+  ],
+  "Integrated Freight & Logistics": [
+   10.455521838689803,
+   4
+  ],
+  "IN|Integrated Freight & Logistics": [
+   6.334154406974608,
+   2
+  ],
+  "Advertising Agencies": [
+   6.545656372104897,
+   2
+  ],
+  "US|Advertising Agencies": [
+   3.173966909167979,
+   1
+  ],
+  "Utilities - Regulated Electric": [
+   46.68370233443812,
+   19
+  ],
+  "IN|Utilities - Regulated Electric": [
+   4.335536573481657,
+   2
+  ],
+  "Medical Care Facilities": [
+   7.660712085851624,
+   3
+  ],
+  "US|Medical Care Facilities": [
+   7.660712085851624,
+   3
+  ],
+  "Packaged Foods": [
+   32.43034594649198,
+   12
+  ],
+  "IN|Packaged Foods": [
+   16.27999044164172,
+   5
+  ],
+  "US|Utilities - Regulated Electric": [
+   42.34816576095646,
+   17
+  ],
+  "Auto Parts": [
+   59.63988366448129,
+   26
+  ],
+  "IN|Auto Parts": [
+   41.06724675190027,
+   15
+  ],
+  "Specialty Chemicals": [
+   38.258008288444955,
+   12
+  ],
+  "IN|Specialty Chemicals": [
+   38.258008288444955,
+   12
+  ],
+  "Residential Construction": [
+   2.1397592185430843,
+   1
+  ],
+  "US|Residential Construction": [
+   2.1397592185430843,
+   1
+  ],
+  "Footwear & Accessories": [
+   18.196030874552125,
+   8
+  ],
+  "IN|Footwear & Accessories": [
+   2.49361974486853,
+   1
+  ],
+  "US|Packaged Foods": [
+   13.383262558702189,
+   6
+  ],
+  "Lodging": [
+   12.383159718334957,
+   4
+  ],
+  "IN|Lodging": [
+   9.800951408312274,
+   3
+  ],
+  "IN|Software - Application": [
+   15.101207616489672,
+   5
+  ],
+  "Gold": [
+   15.212015924093915,
+   7
+  ],
+  "US|Gold": [
+   15.212015924093915,
+   7
+  ],
+  "Airlines": [
+   10.468366119584996,
+   5
+  ],
+  "US|Airlines": [
+   10.468366119584996,
+   5
+  ],
+  "Diagnostics & Research": [
+   7.1933455172686624,
+   2
+  ],
+  "IN|Diagnostics & Research": [
+   7.1933455172686624,
+   2
+  ],
+  "US|Conglomerates": [
+   2.8051180582463173,
+   1
+  ],
+  "IN|Advertising Agencies": [
+   3.3716894629369176,
+   1
+  ],
+  "Farm Products": [
+   5.123272048703377,
+   2
+  ],
+  "IN|Farm Products": [
+   2.670854238660061,
+   1
+  ],
+  "US|Software - Infrastructure": [
+   24.964717940159318,
+   9
+  ],
+  "Personal Services": [
+   2.539028072018527,
+   1
+  ],
+  "US|Personal Services": [
+   2.539028072018527,
+   1
+  ],
+  "Household & Personal Products": [
+   43.31909855339117,
+   15
+  ],
+  "IN|Household & Personal Products": [
+   25.74406928017239,
+   8
+  ],
+  "Specialty Business Services": [
+   2.5218267501514116,
+   1
+  ],
+  "US|Specialty Business Services": [
+   2.5218267501514116,
+   1
+  ],
+  "Restaurants": [
+   7.0625336415121485,
+   2
+  ],
+  "US|Restaurants": [
+   4.406004838566917,
+   1
+  ],
+  "Other Industrial Metals & Mining": [
+   3.5758346178647202,
+   2
+  ],
+  "IN|Other Industrial Metals & Mining": [
+   3.5758346178647202,
+   2
+  ],
+  "Rental & Leasing Services": [
+   2.323158489457817,
+   1
+  ],
+  "US|Rental & Leasing Services": [
+   2.323158489457817,
+   1
+  ],
+  "US|Footwear & Accessories": [
+   10.96890331731942,
+   5
+  ],
+  "Travel Services": [
+   19.996935780435383,
+   8
+  ],
+  "US|Travel Services": [
+   14.968385123121324,
+   6
+  ],
+  "Electrical Equipment & Parts": [
+   27.30121728772457,
+   8
+  ],
+  "IN|Electrical Equipment & Parts": [
+   21.683836238515624,
+   6
+  ],
+  "Steel": [
+   13.46660412878512,
+   6
+  ],
+  "IN|Steel": [
+   13.46660412878512,
+   6
+  ],
+  "Utilities - Independent Power Producers": [
+   10.573368250872136,
+   4
+  ],
+  "IN|Utilities - Independent Power Producers": [
+   10.573368250872136,
+   4
+  ],
+  "Oil & Gas E&P": [
+   10.977252271579987,
+   6
+  ],
+  "US|Oil & Gas E&P": [
+   10.977252271579987,
+   6
+  ],
+  "Apparel Retail": [
+   8.523231593442441,
+   5
+  ],
+  "US|Apparel Retail": [
+   7.228080381220465,
+   4
+  ],
+  "Staffing & Employment Services": [
+   2.633060152275242,
+   1
+  ],
+  "IN|Staffing & Employment Services": [
+   2.633060152275242,
+   1
+  ],
+  "Metal Fabrication": [
+   4.692752190249238,
+   2
+  ],
+  "US|Metal Fabrication": [
+   2.204685153230577,
+   1
+  ],
+  "Consumer Electronics": [
+   10.319664147565856,
+   4
+  ],
+  "IN|Consumer Electronics": [
+   3.694782589235989,
+   1
+  ],
+  "Building Materials": [
+   8.18776701233234,
+   3
+  ],
+  "US|Building Materials": [
+   3.1793429310115666,
+   1
+  ],
+  "Building Products & Equipment": [
+   19.71804260650697,
+   7
+  ],
+  "IN|Building Products & Equipment": [
+   5.6840279383894945,
+   2
+  ],
+  "IN|Building Materials": [
+   5.008424081320774,
+   2
+  ],
+  "Drug Manufacturers - General": [
+   27.229896551910343,
+   10
+  ],
+  "US|Drug Manufacturers - General": [
+   22.216721716681565,
+   8
+  ],
+  "Medical Devices": [
+   19.56649549704654,
+   7
+  ],
+  "US|Medical Devices": [
+   19.56649549704654,
+   7
+  ],
+  "US|Electrical Equipment & Parts": [
+   5.617381049208943,
+   2
+  ],
+  "Recreational Vehicles": [
+   2.126816146509462,
+   1
+  ],
+  "US|Recreational Vehicles": [
+   2.126816146509462,
+   1
+  ],
+  "Semiconductors": [
+   44.10521014771269,
+   15
+  ],
+  "US|Semiconductors": [
+   37.502911256984426,
+   12
+  ],
+  "Utilities - Renewable": [
+   14.434170836125658,
+   5
+  ],
+  "US|Utilities - Renewable": [
+   2.826754442857503,
+   1
+  ],
+  "Agricultural Inputs": [
+   9.425789210984982,
+   4
+  ],
+  "IN|Agricultural Inputs": [
+   9.425789210984982,
+   4
+  ],
+  "Oil & Gas Refining & Marketing": [
+   4.499031745998161,
+   3
+  ],
+  "IN|Oil & Gas Refining & Marketing": [
+   3.725812948354751,
+   2
+  ],
+  "Utilities - Diversified": [
+   2.2984572845251283,
+   1
+  ],
+  "US|Utilities - Diversified": [
+   2.2984572845251283,
+   1
+  ],
+  "IN|Metal Fabrication": [
+   2.488067037018661,
+   1
+  ],
+  "Waste Management": [
+   2.7264781707514496,
+   1
+  ],
+  "US|Waste Management": [
+   2.7264781707514496,
+   1
+  ],
+  "Thermal Coal": [
+   4.76334037126847,
+   2
+  ],
+  "IN|Thermal Coal": [
+   4.76334037126847,
+   2
+  ],
+  "US|Auto Parts": [
+   12.083374936635536,
+   7
+  ],
+  "Communication Equipment": [
+   16.423861154421566,
+   5
+  ],
+  "IN|Communication Equipment": [
+   7.055474236431143,
+   2
+  ],
+  "IN|Restaurants": [
+   2.6565288029452314,
+   1
+  ],
+  "US|Farm Products": [
+   2.452417810043316,
+   1
+  ],
+  "US|Integrated Freight & Logistics": [
+   4.121367431715195,
+   2
+  ],
+  "Specialty Retail": [
+   4.726554397442969,
+   2
+  ],
+  "US|Specialty Retail": [
+   4.726554397442969,
+   2
+  ],
+  "Oil & Gas Integrated": [
+   3.616361831706307,
+   2
+  ],
+  "IN|Oil & Gas Integrated": [
+   1.9787557668796634,
+   1
+  ],
+  "Aerospace & Defense": [
+   9.382393219078914,
+   3
+  ],
+  "US|Aerospace & Defense": [
+   2.9547589757739963,
+   1
+  ],
+  "Railroads": [
+   5.7631155895629576,
+   2
+  ],
+  "US|Railroads": [
+   5.7631155895629576,
+   2
+  ],
+  "Farm & Heavy Construction Machinery": [
+   36.257452024206785,
+   14
+  ],
+  "IN|Farm & Heavy Construction Machinery": [
+   8.265378212386516,
+   3
+  ],
+  "US|Oil & Gas Refining & Marketing": [
+   0.7732187976434095,
+   1
+  ],
+  "Security & Protection Services": [
+   1.7653005403362025,
+   1
+  ],
+  "IN|Security & Protection Services": [
+   1.7653005403362025,
+   1
+  ],
+  "Biotechnology": [
+   4.780342423228852,
+   2
+  ],
+  "US|Biotechnology": [
+   1.623513509248173,
+   1
+  ],
+  "Beverages - Wineries & Distilleries": [
+   3.797695306414158,
+   1
+  ],
+  "IN|Beverages - Wineries & Distilleries": [
+   3.797695306414158,
+   1
+  ],
+  "IN|Packaging & Containers": [
+   1.9742851485899564,
+   1
+  ],
+  "Discount Stores": [
+   2.3139677226007223,
+   1
+  ],
+  "US|Discount Stores": [
+   2.3139677226007223,
+   1
+  ],
+  "IN|Aerospace & Defense": [
+   6.427634243304918,
+   2
+  ],
+  "Education & Training Services": [
+   11.957107985136973,
+   6
+  ],
+  "US|Education & Training Services": [
+   5.893957906465211,
+   4
+  ],
+  "Internet Retail": [
+   6.137439799753908,
+   2
+  ],
+  "US|Internet Retail": [
+   6.137439799753908,
+   2
+  ],
+  "Internet Content & Information": [
+   10.786285556877862,
+   4
+  ],
+  "US|Internet Content & Information": [
+   8.583095059368341,
+   3
+  ],
+  "US|Drug Manufacturers - Specialty & Generic": [
+   4.124293401599194,
+   2
+  ],
+  "Auto & Truck Dealerships": [
+   5.678932321572633,
+   2
+  ],
+  "IN|Auto & Truck Dealerships": [
+   3.5873275725871667,
+   1
+  ],
+  "Confectioners": [
+   7.822377721713399,
+   3
+  ],
+  "US|Confectioners": [
+   5.557756491355763,
+   2
+  ],
+  "Marine Shipping": [
+   12.560151578148613,
+   5
+  ],
+  "US|Marine Shipping": [
+   3.922621228808154,
+   2
+  ],
+  "Tobacco": [
+   5.267256877986209,
+   2
+  ],
+  "US|Tobacco": [
+   2.6159621593006097,
+   1
+  ],
+  "Luxury Goods": [
+   17.726390470514243,
+   7
+  ],
+  "IN|Luxury Goods": [
+   11.464194515386387,
+   4
+  ],
+  "Industrial Distribution": [
+   2.510832978287199,
+   1
+  ],
+  "US|Industrial Distribution": [
+   2.510832978287199,
+   1
+  ],
+  "IN|Education & Training Services": [
+   6.0631500786717645,
+   2
+  ],
+  "Utilities - Regulated Gas": [
+   3.601522059195981,
+   2
+  ],
+  "IN|Utilities - Regulated Gas": [
+   3.601522059195981,
+   2
+  ],
+  "Beverages - Non-Alcoholic": [
+   27.365662452992346,
+   10
+  ],
+  "IN|Beverages - Non-Alcoholic": [
+   3.166497496929662,
+   1
+  ],
+  "Utilities - Regulated Water": [
+   2.1138456549844187,
+   1
+  ],
+  "US|Utilities - Regulated Water": [
+   2.1138456549844187,
+   1
+  ],
+  "US|Lodging": [
+   2.582208310022683,
+   1
+  ],
+  "Grocery Stores": [
+   3.6563553640140967,
+   2
+  ],
+  "US|Grocery Stores": [
+   3.6563553640140967,
+   2
+  ],
+  "Business Equipment & Supplies": [
+   2.440360016260112,
+   1
+  ],
+  "IN|Business Equipment & Supplies": [
+   2.440360016260112,
+   1
+  ],
+  "US|Auto & Truck Dealerships": [
+   2.0916047489854663,
+   1
+  ],
+  "IN|Travel Services": [
+   5.028550657314058,
+   2
+  ],
+  "US|Information Technology Services": [
+   17.259806272225227,
+   8
+  ],
+  "IN|Marine Shipping": [
+   8.637530349340459,
+   3
+  ],
+  "IN|Confectioners": [
+   2.2646212303576365,
+   1
+  ],
+  "US|Building Products & Equipment": [
+   14.034014668117477,
+   5
+  ],
+  "Auto Manufacturers": [
+   31.662729216297937,
+   13
+  ],
+  "IN|Auto Manufacturers": [
+   23.703285113034873,
+   8
+  ],
+  "Solar": [
+   2.229378362587943,
+   1
+  ],
+  "IN|Solar": [
+   2.229378362587943,
+   1
+  ],
+  "Electronic Components": [
+   3.5047473116539654,
+   1
+  ],
+  "IN|Electronic Components": [
+   3.5047473116539654,
+   1
+  ],
+  "KR|Auto Manufacturers": [
+   3.306743296464446,
+   2
+  ],
+  "KR|Semiconductors": [
+   1.2230371914411204,
+   1
+  ],
+  "KR|Consumer Electronics": [
+   1.13238663275876,
+   1
+  ],
+  "HK|Internet Content & Information": [
+   2.2031904975095196,
+   1
+  ],
+  "KR|Auto Parts": [
+   1.1755957170708389,
+   1
+  ],
+  "Leisure": [
+   6.866369521091048,
+   4
+  ],
+  "HK|Leisure": [
+   3.0149621546345173,
+   2
+  ],
+  "JP|Beverages - Non-Alcoholic": [
+   1.8399351682151155,
+   1
+  ],
+  "JP|Auto Parts": [
+   3.359508010568038,
+   2
+  ],
+  "JP|Farm & Heavy Construction Machinery": [
+   4.134399929558881,
+   2
+  ],
+  "JP|Consumer Electronics": [
+   2.1105010373204744,
+   1
+  ],
+  "JP|Auto Manufacturers": [
+   4.652700806798615,
+   3
+  ],
+  "JP|Footwear & Accessories": [
+   2.4782609321476463,
+   1
+  ],
+  "US|Consumer Electronics": [
+   3.381993888250631,
+   1
+  ],
+  "DE|Footwear & Accessories": [
+   2.2552468802165286,
+   1
+  ],
+  "US|Farm & Heavy Construction Machinery": [
+   18.420656496694264,
+   7
+  ],
+  "NL|Semiconductor Equipment & Materials": [
+   3.384927083678407,
+   1
+  ],
+  "FR|Information Technology Services": [
+   2.1968931877795748,
+   1
+  ],
+  "US|Beverages - Non-Alcoholic": [
+   22.359229787847568,
+   8
+  ],
+  "US|Household & Personal Products": [
+   15.165870912126822,
+   6
+  ],
+  "Apparel Manufacturing": [
+   15.794116838385113,
+   7
+  ],
+  "US|Apparel Manufacturing": [
+   7.886992689545986,
+   4
+  ],
+  "US|Communication Equipment": [
+   9.36838691799042,
+   3
+  ],
+  "SE|Farm & Heavy Construction Machinery": [
+   5.437017385567121,
+   2
+  ],
+  "CA|Apparel Manufacturing": [
+   1.8020333851704113,
+   1
+  ],
+  "GB|Drug Manufacturers - Specialty & Generic": [
+   1.9743291857588643,
+   1
+  ],
+  "DE|Semiconductors": [
+   2.80701284884119,
+   1
+  ],
+  "IN|Tobacco": [
+   2.651294718685599,
+   1
+  ],
+  "GB|Apparel Retail": [
+   1.2951512122219753,
+   1
+  ],
+  "CH|Packaged Foods": [
+   2.7670929461480793,
+   1
+  ],
+  "CH|Drug Manufacturers - General": [
+   2.6836936864002436,
+   1
+  ],
+  "IT|Auto Parts": [
+   1.9541582483066005,
+   1
+  ],
+  "FR|Drug Manufacturers - General": [
+   2.3294811488285334,
+   1
+  ],
+  "SE|Specialty Industrial Machinery": [
+   2.6360759338217497,
+   1
+  ],
+  "DE|Software - Application": [
+   2.9085366581988463,
+   1
+  ],
+  "CH|Drug Manufacturers - Specialty & Generic": [
+   3.178102439277239,
+   1
+  ],
+  "FR|Semiconductors": [
+   2.5722488504459524,
+   1
+  ],
+  "GB|Household & Personal Products": [
+   2.4091583610919542,
+   1
+  ],
+  "HK|Luxury Goods": [
+   1.90864776597658,
+   1
+  ],
+  "IN|Apparel Manufacturing": [
+   6.105090763668713,
+   2
+  ],
+  "US|Engineering & Construction": [
+   16.75648004621378,
+   6
+  ],
+  "IN|Utilities - Renewable": [
+   11.607416393268155,
+   4
+  ],
+  "Computer Hardware": [
+   6.641107495754548,
+   2
+  ],
+  "US|Computer Hardware": [
+   6.641107495754548,
+   2
+  ],
+  "Electronics & Computer Distribution": [
+   8.656727197953888,
+   4
+  ],
+  "US|Electronics & Computer Distribution": [
+   8.656727197953888,
+   4
+  ],
+  "Resorts & Casinos": [
+   10.809952404459164,
+   5
+  ],
+  "US|Resorts & Casinos": [
+   10.809952404459164,
+   5
+  ],
+  "IN|Biotechnology": [
+   3.1568289139806796,
+   1
+  ],
+  "FR|Leisure": [
+   1.7216494271767957,
+   1
+  ],
+  "US|Luxury Goods": [
+   4.353548189151274,
+   2
+  ],
+  "Lumber & Wood Production": [
+   4.868241367335053,
+   2
+  ],
+  "CA|Lumber & Wood Production": [
+   4.868241367335053,
+   2
+  ],
+  "US|Leisure": [
+   2.129757939279735,
+   1
+  ],
+  "Health Information Services": [
+   4.187390173402361,
+   2
+  ],
+  "US|Health Information Services": [
+   4.187390173402361,
+   2
+  ],
+  "Infrastructure Operations": [
+   2.5877154385730328,
+   1
+  ],
+  "IN|Infrastructure Operations": [
+   2.5877154385730328,
+   1
+  ],
+  "Publishing": [
+   5.261092421166687,
+   3
+  ],
+  "IN|Publishing": [
+   3.1669979982972656,
+   2
+  ],
+  "Paper & Paper Products": [
+   2.0864072995958938,
+   1
+  ],
+  "IN|Paper & Paper Products": [
+   2.0864072995958938,
+   1
+  ],
+  "Electronic Gaming & Multimedia": [
+   3.055571976546298,
+   1
+  ],
+  "US|Electronic Gaming & Multimedia": [
+   3.055571976546298,
+   1
+  ],
+  "GB|Publishing": [
+   2.0940944228694214,
+   1
+  ],
+  "REIT - Specialty": [
+   5.9211607447996375,
+   2
+  ],
+  "US|REIT - Specialty": [
+   5.9211607447996375,
+   2
+  ],
+  "FI|Packaging & Containers": [
+   2.0924055770668097,
+   1
+  ],
+  "US|Oil & Gas Integrated": [
+   1.6376060648266435,
+   1
+  ],
+  "Broadcasting": [
+   2.0317827617674844,
+   1
+  ],
+  "IN|Broadcasting": [
+   2.0317827617674844,
+   1
+  ],
+  "US|Tools & Accessories": [
+   2.2419619678600267,
+   1
+  ],
+  "US|Furnishings, Fixtures & Appliances": [
+   2.34812985837715,
+   1
+  ]
+ },
+ "shrink": 3.0,
+ "weights": [
+  0.13601388215871874,
+  0.040140976021167216,
+  -0.07075256229275344,
+  0.0506178352551306,
+  0.03813164121280343,
+  0.05741758708235347,
+  0.11854500754950549,
+  0.1419277118688161,
+  0.12388726857094859,
+  0.2173346630041966
+ ],
+ "means": [
+  0.11519899667550142,
+  0.10164125498809495,
+  0.2236578783463258,
+  0.2884489481608339,
+  1.544723896907597,
+  1.164146970816936,
+  0.4805179040272922,
+  0.4126679462571977,
+  0.5067178502879078,
+  2.63716736310478
+ ],
+ "spreads": [
+  0.11376516951968207,
+  0.12305741849615355,
+  0.14434021105379424,
+  0.19862023684640726,
+  1.3721489509403748,
+  2.446283876871406,
+  0.3695972134996809,
+  0.49231403938308554,
+  0.49995486945065376,
+  0.34272863940353454
+ ],
+ "half_range": 0.37626657238873595
+}

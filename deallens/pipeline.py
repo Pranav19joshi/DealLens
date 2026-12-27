@@ -26,6 +26,7 @@ from deallens.schemas import (
     MarketCheck,
     Overrides,
     PdfDraft,
+    PdfFigures,
     PdfPages,
     PeerSet,
     Risks,
@@ -80,7 +81,7 @@ class Run:
 
     @classmethod
     def create(cls, request: RunRequest, runs_dir: Path = RUNS_DIR) -> "Run":
-        name = request.ticker or Path(request.pdf_name or "PDF").stem.upper()[:30]
+        name = request.ticker or ("PRIVATE" if request.typed else None) or Path(request.pdf_name or "PDF").stem.upper()[:30]
         safe = re.sub(r"[^A-Z0-9.\-]", "_", name).rstrip(".")
         run_id = f"{datetime.now():%Y%m%d-%H%M%S-%f}-{safe}"
         folder = runs_dir / run_id
@@ -105,7 +106,8 @@ class Run:
 
     @property
     def from_pdf(self) -> bool:
-        return self.has(PDF_FILE)
+        """Or from figures the user typed. Both are confirmed first and have no news."""
+        return self.has(PDF_FILE) or self.has("extraction.json")
 
     @property
     def waiting(self) -> bool:
@@ -191,7 +193,10 @@ def judge(run: Run, valuation: Valuation) -> Verdict:
 
 def revalue(run: Run, overrides: Overrides) -> tuple[Valuation, Verdict]:
     """Values a finished run again with the settings it was saved with. No LLM, and nothing is saved."""
-    used = run.load("valuation.json", Valuation).assumptions
+    saved = run.load("valuation.json", Valuation)
+    used = saved.assumptions
+    if saved.ml_model:  # older runs were made without it
+        used.settings.learned = load_assumptions().learned
     fin, peers = run.load("financials.json", Financials), run.load("peers.json", PeerSet)
     valuation = value_company(fin, peers, used.settings, used.market, overrides)
     return valuation, judge(run, valuation)
@@ -208,6 +213,20 @@ def recalculate(run: Run, overrides: Overrides) -> None:
 def whole_price(request: RunRequest) -> float | None:
     """The typed price in whole rupees or dollars."""
     return None if request.asking_price is None else request.asking_price * unit_for(request.price_currency or "USD")[1]
+
+
+def start_typed(run: Run) -> None:
+    """An empty form, waiting for the user's figures."""
+    empty = PdfDraft(
+        company_name="", business_summary="", country="IN", is_private=True, currency="INR", unit="crore",
+        period_end=None, figures=PdfFigures(),
+    )  # fmt: skip
+    run.save("pages.json", PdfPages(pages=[]))
+    run.save("extraction.json", Extraction(draft=empty, sources=[], warnings=[], price_mentions=[]))
+    run.status.stages["extract"] = StageStatus(state="done")
+    run.status.stages["validate"] = StageStatus(state="needs_confirmation")
+    run.save_status()
+    run.event("needs_confirmation", stage="validate")
 
 
 async def read_document(run: Run, provider: LLMProvider) -> None:

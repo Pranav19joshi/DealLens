@@ -68,7 +68,7 @@ async def find_document_risks(fin: Financials, pages: list[str], provider: LLMPr
         qual, protections = check_answer(answer, whole, sources, fin.company_name)
         notes.append(f"Written risks come from {len(passages)} passage{'s' * (len(passages) > 1)} of the PDF picked by keywords, not the whole document")
     else:
-        notes.append("Written risks not checked: the PDF has no passages about risks")
+        notes.append("Written risks not checked: there is no text about risks to read")
     notes.append("Recent news was not checked")
     return Risks(
         risk_tier=risk_tier(quant, qual),

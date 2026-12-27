@@ -67,6 +67,7 @@ def build_candidate(
         period_type=f.period_type,
         why_similar=idea.why_similar,
         business=idea.business,
+        industry=company.industry,
         fx_rate=fx,
         flags=flags,
     )

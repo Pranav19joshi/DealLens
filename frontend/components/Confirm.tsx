@@ -54,6 +54,7 @@ function parse(text: string): number | null {
 
 export default function Confirm({ run, confirm, cancel }: { run: Run; confirm: (body: unknown) => Promise<void>; cancel?: () => void }) {
   const { draft: read, sources, warnings, price_mentions } = run.extraction!;
+  const typed = run.request.typed;
   const [about, setAbout] = useState<Omit<Draft, "figures">>(() => {
     const { figures: _, ...rest } = read;
     return rest;
@@ -112,12 +113,14 @@ export default function Confirm({ run, confirm, cancel }: { run: Run; confirm: (
         <Link href="/" className="text-[13px] text-soft hover:text-ink">← All runs</Link>
         <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">Check the numbers</h1>
+            <h1 className="text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">{typed ? "Tell us about the company" : "Check the numbers"}</h1>
             <p className="mt-2 max-w-xl text-sm text-soft">
-              AI copied these from your PDF. Compare them with the page they came from and fix anything wrong. The valuation uses exactly what you confirm.
+              {typed
+                ? "Only sales are required. Profit, last year's sales, debt and cash make the value much better, so fill in what you know and leave the rest empty."
+                : "AI copied these from your PDF. Compare them with the page they came from and fix anything wrong. The valuation uses exactly what you confirm."}
             </p>
           </div>
-          <a className="btn" href={documentUrl(run.run_id)} target="_blank" rel="noopener noreferrer">Open PDF</a>
+          {!typed && <a className="btn" href={documentUrl(run.run_id)} target="_blank" rel="noopener noreferrer">Open PDF</a>}
         </div>
       </header>
 
@@ -152,7 +155,7 @@ export default function Confirm({ run, confirm, cancel }: { run: Run; confirm: (
         </div>
       </Section>
 
-      <Section title="The figures" note="Type them as the PDF prints them. One wrong unit makes everything 100 times too big or small.">
+      <Section title="The figures" note={`${typed ? "For a full year." : "Type them as the PDF prints them."} One wrong unit makes everything 100 times too big or small.`}>
         <div className="mb-6 grid gap-4 sm:grid-cols-2">
           <Field label="Currency">
             <select className={FIELD} value={about.currency ?? ""} onChange={(e) => edit({ currency: (e.target.value || null) as Currency | null })}>
@@ -161,7 +164,7 @@ export default function Confirm({ run, confirm, cancel }: { run: Run; confirm: (
               <option value="USD">US dollars ($)</option>
             </select>
           </Field>
-          <Field label="The PDF's amounts are in">
+          <Field label={typed ? "Amounts are in" : "The PDF's amounts are in"}>
             <select className={FIELD} value={about.unit ?? ""} onChange={(e) => edit({ unit: (e.target.value || null) as Unit | null })}>
               <option value="">Choose</option>
               {UNITS.map(([value, name]) => <option key={value} value={value}>{name}</option>)}
@@ -198,7 +201,7 @@ export default function Confirm({ run, confirm, cancel }: { run: Run; confirm: (
                           onChange={(e) => setText({ ...text, [name]: e.target.value })}
                           inputMode="decimal"
                           autoComplete="off"
-                          placeholder="Not found"
+                          placeholder={typed ? "Not known" : "Not found"}
                           aria-label={`${row.label}, ${i ? "year before" : "newest year"}`}
                           aria-invalid={Number.isNaN(figures[name])}
                           className={`${FIELD} text-right font-mono tabular-nums placeholder:text-[#4a4a4a] aria-invalid:border-bad`}

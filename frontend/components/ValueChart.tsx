@@ -19,6 +19,7 @@ export default function ValueChart({ valuation, price, currency }: { valuation: 
     [
       ["Similar companies", valuation.comps?.equity, false],
       ["Future cash (DCF)", valuation.dcf?.equity, false],
+      ["Learned from many", valuation.ml_model, false],
       ["Mix", valuation.blended, true],
     ] as [string, Range | null | undefined, boolean][]
   ).filter((r): r is [string, Range, boolean] => !!r[1]);

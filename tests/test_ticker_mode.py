@@ -276,10 +276,10 @@ def test_bad_memo_is_sent_back_with_the_reason(tmp_path, source, bad, reason):
 
 
 def test_memo_with_stray_numbers_twice_loses_only_those_sentences(tmp_path, source):
-    bad = memo_answer(valuation="It is worth 45 crore. The value is {{blended.mid}}.", risks="Half of sales, 50%, come from one buyer.")
+    bad = memo_answer(valuation="It is worth 45 crore. The price is {{price_position}}. The value is {{blended.mid}}.", risks="Half of sales, 50%, come from one buyer.")
     folder, _ = run(tmp_path, source, FakeLLM(ideas(*PEERS), bad, bad))
     memo = (folder / "deal_memo.md").read_text(encoding="utf-8")
-    assert "45 crore" not in memo and "50%" not in memo
+    assert "45 crore" not in memo and "price_position" not in memo and "50%" not in memo
     assert "The value is INR" in memo and "The risks found are listed below." in memo
 
 

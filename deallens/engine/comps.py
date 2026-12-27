@@ -58,7 +58,7 @@ def value_comps(
     settings: CompsSettings,
 ) -> CompsResult | None:
     multiples = [
-        _for_growth(m, p, fin, settings) * (_margin_cut(p, settings) if multiple_used == "ev_revenue" else 1)
+        _for_growth(m, p, fin, settings) * (_margin_cut(p, settings) if multiple_used == "ev_revenue" and fin.ebitda is not None else 1)
         for p in peers
         if (m := getattr(p, multiple_used)) is not None
     ]

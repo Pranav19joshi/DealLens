@@ -376,3 +376,19 @@ def test_one_quote_counts_as_one_risk():
     answer = RiskIdeas.model_validate({"flags": [flag, {**flag, "summary": "Losing it would hurt", "quote": flag["quote"] + "."}]})
     flags, _ = check_answer(answer, {"P1": ABOUT}, {"P1": "x"}, "Quiet Pumps")
     assert [f.summary for f in flags] == ["One big customer"]
+
+
+def test_private_company_without_a_pdf(client, app):
+    run_id = client.post("/api/runs/typed", json={}).json()["run_id"]
+    waiting = client.get(f"/api/runs/{run_id}").json()
+    assert waiting["state"] == "needs_confirmation" and waiting["request"]["typed"]
+    draft = {
+        **waiting["extraction"]["draft"], "company_name": "Corner Pumps", "business_summary": "Makes pumps.", "period_end": "2026-03-31",
+        "figures": {"revenue": 60},
+    }  # fmt: skip
+    app.scripts.append([ideas(*PEERS), memo_answer(summary="Corner Pumps makes pumps.")])
+    assert client.post(f"/api/runs/{run_id}/confirm", json={"draft": draft}).status_code == 202
+    run = wait(client, run_id)
+    assert run["state"] == "complete", run["status"]
+    assert run["valuation"]["comps"]["multiple_used"] == "ev_revenue" and run["valuation"]["confidence"] == "Low"
+    assert client.get(f"/api/runs/{run_id}/document").status_code == 404

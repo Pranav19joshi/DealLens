@@ -8,10 +8,11 @@ import pytest
 from deallens.config import load_assumptions
 from deallens.data.market import CompanyData, PeriodFigures
 from deallens.engine.dcf import discount
+from deallens.engine.learned import industry_level, main_industry, value_learned
 from deallens.engine.peer_filter import filter_peers
 from deallens.engine.valuation import value_company
 from deallens.engine.verdict import decide
-from deallens.schemas import LEASES_OUT, ODD_PROFIT, PdfDraft, PdfFigures
+from deallens.schemas import LEASES_OUT, ODD_PROFIT, LearnedModel, PdfDraft, PdfFigures
 from deallens.stages.extract import financials_from_market
 from deallens.stages.read_pdf import draft_financials
 
@@ -20,7 +21,7 @@ from deallens.stages.read_pdf import draft_financials
 def run(make_fin, make_candidate, inr):
     def _run(growth_effect=1.0, peer=None, **changes):
         a = load_assumptions()
-        a.comps.growth_effect = growth_effect
+        a.comps.growth_effect, a.learned = growth_effect, None
         fin = make_fin(is_private=False, **changes)
         return value_company(fin, filter_peers(fin, [make_candidate(f"P{i}", **(peer or {})) for i in range(6)], a), a, inr)
 
@@ -109,3 +110,73 @@ def test_close_businesses_only_fill_up_to_the_minimum(make_fin, make_candidate):
 def test_a_neighbouring_business_is_dropped_for_growth_first(make_fin, make_candidate):
     same = [(f"S{i}", "same", 1, 0.40) for i in range(6)]
     assert "C" not in pick(make_fin, make_candidate, *same, ("C", "close", 1, 0.30))
+
+
+# --- learned pricing ---
+
+
+def model(**changes):
+    base = dict(
+        fitted=date(2026, 12, 27), companies=100, average=2.0, countries={"IN": 2.2}, industries={"Pumps": (9.0, 3), "IN|Pumps": (3.2, 1)},
+        shrink=3, weights=[0.1] + [0.0] * 8 + [0.5], means=[0.1] + [0.0] * 8 + [2.0], spreads=[0.1] + [1.0] * 9, half_range=0.3,
+    )  # fmt: skip
+    return LearnedModel(**{**base, **changes})
+
+
+def test_small_industries_stay_near_the_country_average():
+    level = industry_level(model(), "Pumps", "IN")
+    assert level == pytest.approx((3.2 + 3 * (9 + 3 * 2.2) / 6) / 4)
+    assert industry_level(model(), "Unknown", "XX") == 2.0
+
+
+def test_learned_value_uses_growth_and_industry(make_fin):
+    fin = make_fin(is_private=False, industry="Pumps", expected_growth=0.2)
+    value = value_learned(fin, [], 50, model(), load_assumptions().comps)
+    log_multiple = 2.0 + 0.1 + 0.5 * (industry_level(model(), "Pumps", "IN") - 2)
+    assert value.mid == pytest.approx(exp(log_multiple) * 90 - 50)
+    assert value.low < value.mid < value.high
+
+
+def test_private_company_takes_its_industry_from_the_same_business(make_fin, make_candidate):
+    peers = [make_candidate(t, industry=i, business=b).peer for t, i, b in [("A", "Pumps", "same"), ("B", "Steel", "close"), ("C", "Steel", "close")]]
+    assert main_industry(make_fin(), peers) == "Pumps"
+
+
+def test_learned_value_is_mixed_in(make_fin, make_candidate, inr):
+    a = load_assumptions()
+    a.learned, a.blend.learned_weight = model(), 0.5
+    fin = make_fin(is_private=False, industry="Pumps")
+    peers = filter_peers(fin, [make_candidate(f"P{i}") for i in range(6)], a)
+    mixed = value_company(fin, peers, a, inr)
+    a.blend.learned_weight = 0
+    plain = value_company(fin, peers, a, inr)
+    assert mixed.blended.mid == pytest.approx((mixed.ml_model.mid + plain.blended.mid) / 2)
+
+
+def test_sales_alone_give_a_low_confidence_value(run):
+    result = run(growth_effect=0, ebitda=None, ebit=None, da=None)
+    assert result.comps.multiple.mid == 2 and result.confidence == "Low" and result.ml_model is None
+    assert any("sales alone" in w for w in result.warnings)
+
+
+def test_range_is_at_least_as_wide_as_the_typical_miss(run):
+    result = run()
+    assert result.blended.high >= result.blended.mid * (1 + result.typical_error)
+    assert result.blended.low <= result.blended.mid / (1 + result.typical_error)
+
+
+def test_a_very_different_second_opinion_lowers_confidence(make_fin, make_candidate, inr):
+    a, fin = load_assumptions(), make_fin(is_private=False, industry="Pumps")
+    peers = filter_peers(fin, [make_candidate(f"P{i}") for i in range(6)], a)
+    a.learned = None
+    before = value_company(fin, peers, a, inr)
+    a.learned = model(average=4.0)
+    after = value_company(fin, peers, a, inr)
+    assert (before.confidence, after.confidence) == ("High", "Medium") and before.blended.mid == after.blended.mid
+
+
+def test_private_companies_never_get_high_confidence(make_fin, make_candidate, inr):
+    a, fin = load_assumptions(), make_fin(is_private=True)
+    a.learned = None
+    result = value_company(fin, filter_peers(fin, [make_candidate(f"P{i}") for i in range(6)], a), a, inr)
+    assert result.confidence == "Medium"

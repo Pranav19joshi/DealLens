@@ -3,7 +3,7 @@
 import json
 import re
 
-from deallens.engine.text_checks import fill, placeholder_problems, stray_numbers
+from deallens.engine.text_checks import PLACEHOLDER, fill, placeholder_problems, stray_numbers
 from deallens.llm.base import AnswerError, LLMError, LLMProvider, ask, load_prompt
 from deallens.schemas import Deal, Financials, MemoDraft, PeerSet, QuantFlag, Range, Risks, Valuation, Verdict
 
@@ -196,12 +196,12 @@ def render(
     return "\n".join(out) + "\n"
 
 
-def without_stray_numbers(draft: MemoDraft, names: list[str]) -> MemoDraft:
-    """Drops the sentences in which the LLM typed a number itself. The rest of the memo is still good."""
+def without_bad_sentences(draft: MemoDraft, values: dict[str, str], names: list[str]) -> MemoDraft:
+    """Drops the sentences with a number the LLM typed itself or a placeholder it made up. The rest is still good."""
 
     def keep(text: str) -> str:
         sentences = re.split(r"(?<=[.!?])\s+", text.strip())
-        return " ".join(s for s in sentences if not stray_numbers(s, names))
+        return " ".join(s for s in sentences if not stray_numbers(s, names) and not set(PLACEHOLDER.findall(s)) - set(values))
 
     return MemoDraft(
         summary=keep(draft.summary),
@@ -234,11 +234,11 @@ async def write_memo(
     except LLMError as failed:
         if not last:
             raise
-        draft = without_stray_numbers(last[-1], names)
+        draft = without_bad_sentences(last[-1], values, names)
         if not draft.summary or not draft.next_steps:
             raise
         try:
             check_draft(draft, values, names, verdict.verdict)
-        except AnswerError:  # something other than a number is wrong
+        except AnswerError:  # something else is wrong
             raise failed from None
     return render(draft, values, deal, fin, peers, val, risks, verdict)

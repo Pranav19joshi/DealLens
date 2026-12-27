@@ -57,6 +57,18 @@ export default function Home() {
     }
   }
 
+  async function typeFigures() {
+    setBusy(true);
+    setError("");
+    try {
+      const { run_id } = await call<{ run_id: string }>("/runs/typed", {});
+      router.push(`/run/?id=${encodeURIComponent(run_id)}`);
+    } catch (err) {
+      setError((err as Error).message);
+      setBusy(false);
+    }
+  }
+
   function choose(picked: File | undefined) {
     if (!picked) return;
     const ok = picked.type === "application/pdf" || /\.pdf$/i.test(picked.name);
@@ -170,7 +182,7 @@ export default function Home() {
             ) : amount ? (
               <span>That is {money(amount, currency)} for the whole company.</span>
             ) : mode === "pdf" ? (
-              <span>Parts of the text are sent to the AI shown above. Don&apos;t use confidential files with a free AI plan.</span>
+              <span>Parts of the text are sent to the AI shown above. Don&apos;t use confidential files with a free AI plan. <button type="button" onClick={typeFigures} disabled={busy} className="text-ink underline underline-offset-4">No PDF? Type the figures</button></span>
             ) : (
               <>
                 Try
