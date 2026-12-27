@@ -12,11 +12,18 @@ peers:
   manual_review_below: 4  # fewer ends in "Manual Review"
   size_gap_flag: 10.0     # flag a peer 10x larger or smaller by revenue
   max_growth_gap: 0.10    # expected growth if known; drop peers growing 10 points faster or slower, while 6 remain
+  mix:                    # up to this many of each kind, then more of the same business up to max_count
+    same_business: 5
+    similar_size: 3
+    close_business: 2
+    size_range: 5.0       # yearly sales at most 5 times larger or smaller; not market value, which would leak the answer
 
 comps:
   min_ebitda_margin: 0.02 # below this, use EV/Revenue
   dlom_private: 0.20
   dlom_public: 0.0
+  thin_margin_effect: 0.5 # when EBITDA is too thin, a peer with 4 times the margin has its sales multiple halved
+  max_debt_share: 0.70    # net debt over company value; above this there is no fair value
   growth_effect: 1.0      # a company growing 10 points faster than a peer gets a 10% higher multiple
 
 wacc:
@@ -57,7 +64,7 @@ doubts:
   multiple_spread: 2.0    # 75th over 25th percentile of the peer multiples
   growth_above: 0.20
   growth_below: -0.02
-  typical_error: {High: 0.25, Medium: 0.35, Low: 0.65} # half of the 188 tested companies missed the market by less
+  typical_error: {High: 0.25, Medium: 0.30, Low: 0.50} # half of the 183 tested companies missed the market by less
 
 risk:
   net_debt_to_ebitda: {medium: 3.0, high: 5.0}  # above

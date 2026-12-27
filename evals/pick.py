@@ -10,8 +10,10 @@ from pathlib import Path
 import yfinance as yf
 from yfinance import EquityQuery as Q
 
-FILE = Path(__file__).parent / "companies.json"
-SEED = 20261227
+FOLDER = Path(__file__).parent
+ROUND = 2  # raise this for every new fair test; a company is never drawn twice
+FILE = FOLDER / f"companies_{ROUND}.json"
+SEED = 20261226 + ROUND
 SECTORS = [
     "Basic Materials", "Communication Services", "Consumer Cyclical", "Consumer Defensive", "Energy",
     "Healthcare", "Industrials", "Technology", "Utilities",
@@ -29,7 +31,7 @@ def listed(region: str, sector: str, smallest: float, exchanges: set[str]) -> li
         found += page["quotes"]
         offset += 250
         if offset >= page["total"] or not page["quotes"]:
-            return [q for q in found if q.get("exchange") in exchanges and q.get("quoteType") == "EQUITY"]
+            return [q for q in found if q.get("exchange") in exchanges and q.get("quoteType") == "EQUITY" and "-P" not in q["symbol"]]
 
 
 def main(used: set[str]) -> None:
@@ -50,5 +52,8 @@ def main(used: set[str]) -> None:
 if __name__ == "__main__":
     if FILE.exists():
         raise SystemExit(f"{FILE.name} already exists. The companies are drawn only once.")
-    seen = Path(__file__).parent / "used_before.txt"
-    main(set(seen.read_text(encoding="utf-8").split()) if seen.exists() else set())
+    seen = set((FOLDER / "used_before.txt").read_text(encoding="utf-8").split())
+    for earlier in FOLDER.glob("companies_*.json"):
+        for lists in json.loads(earlier.read_text(encoding="utf-8")).values():
+            seen |= {c["ticker"] for c in lists["test"] + lists["spare"]}
+    main(seen)

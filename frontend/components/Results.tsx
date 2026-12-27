@@ -117,7 +117,7 @@ export default function Results({ run, send, edit }: { run: Run; send: (action: 
           )}
         </div>
         <dl className="grid grid-cols-2 gap-px bg-line">
-          <Stat label="Fair value" value={fair ? money(fair.mid, deal.currency) : "–"} note={fair ? `${money(fair.low, deal.currency)} to ${money(fair.high, deal.currency)}` : "Not enough data"} />
+          <Stat label="Fair value" value={fair ? money(fair.mid, deal.currency) : "–"} note={fair ? `${money(fair.low, deal.currency)} to ${money(fair.high, deal.currency)}` : "Can't be valued reliably"} />
           <Stat
             label="Asking price"
             value={money(deal.asking_price_equity, deal.currency)}

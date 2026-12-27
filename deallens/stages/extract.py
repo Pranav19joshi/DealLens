@@ -1,7 +1,7 @@
 """Stage 1 for tickers: Yahoo data to financials.json."""
 
 from deallens.data.market import CompanyData
-from deallens.schemas import Financials, UnitScale
+from deallens.schemas import LEASES_OUT, Financials, UnitScale
 
 UNITS: dict[str, tuple[UnitScale, float]] = {"INR": ("crore", 1e7), "USD": ("million", 1e6)}
 
@@ -44,5 +44,5 @@ def financials_from_market(company: CompanyData) -> Financials:
         total_debt=scaled(company.total_debt),
         cash=scaled(company.cash),
         minority_interest=scaled(company.minority_interest),
-        flags=list(f.flags),
+        flags=list(f.flags) + [LEASES_OUT] * bool(company.leases_left_out),
     )

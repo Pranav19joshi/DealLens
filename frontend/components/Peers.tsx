@@ -11,6 +11,8 @@ export default function Peers({ run, excluded, onChange }: { run: Run; excluded:
   const byEbitda = primary_multiple === "ev_ebitda";
   const expected = fin.expected_growth != null;
   const used = selected.filter((p) => !excluded.includes(p.ticker)).length;
+  // Runs saved before peers had kinds show no labels.
+  const kind = (p: (typeof selected)[number]) => [p.business && (p.business === "same" ? "Same business" : "Close business"), p.similar_size && "similar size"].filter(Boolean).join(", ");
   const toggle = (ticker: string) => onChange(excluded.includes(ticker) ? excluded.filter((t) => t !== ticker) : [...excluded, ticker]);
 
   return (
@@ -47,6 +49,7 @@ export default function Peers({ run, excluded, onChange }: { run: Run; excluded:
                   <td className="py-3 align-top"><input type="checkbox" checked={on} onChange={() => toggle(p.ticker)} aria-label={`Use ${p.name}`} className="mt-0.5" /></td>
                   <td className="py-3 pr-4">
                     <p className="font-medium">{p.name} <span className="ml-1 font-mono text-xs font-normal text-dim">{p.ticker}</span></p>
+                    {kind(p) && <p className="mt-0.5 text-xs text-dim">{kind(p)}</p>}
                     <p className="mt-0.5 text-[13px] text-soft">{p.why_similar}</p>
                     {flags.map((f) => <p key={f} className="mt-0.5 text-xs text-dim">{f}</p>)}
                   </td>

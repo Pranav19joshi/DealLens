@@ -43,7 +43,7 @@ Changing sliders or companies recalculates straight away and uses no AI tokens.
 
 ## Setup
 
-You need Python 3.12 or newer, Node.js, and a free API key from [Groq](https://console.groq.com/keys) or [Google AI Studio](https://aistudio.google.com/apikey). The commands are for Windows PowerShell.
+You need Python 3.12 or newer, Node.js, and one AI: a free API key from [Groq](https://console.groq.com/keys) or [Google AI Studio](https://aistudio.google.com/apikey), or [Claude Code](https://code.claude.com/docs/en/setup) signed in to your own account. The commands are for Windows PowerShell.
 
 ```powershell
 git clone https://github.com/Pranav19joshi/DealLens.git
@@ -54,7 +54,7 @@ python -m venv .venv
 copy .env.example .env
 ```
 
-Put your key in `.env`, then build the website:
+Put your key in `.env`, or set `LLM_PROVIDER=claude` there, which needs no key. Then build the website:
 
 ```powershell
 npm.cmd --prefix frontend ci
@@ -89,7 +89,7 @@ Run the tests, which need no internet or API key:
 |---|---|
 | `deallens/engine/` | The valuation math; no AI, network or web code |
 | `deallens/stages/` | Extract, peers, risk and memo |
-| `deallens/llm/` | Groq and Gemini, behind one interface |
+| `deallens/llm/` | Groq, Gemini and Claude, behind one interface |
 | `deallens/data/` | Yahoo Finance prices, news, exchange rates and PDF reading |
 | `api/` | FastAPI server |
 | `frontend/` | Next.js, React, TypeScript and Tailwind |
@@ -99,6 +99,8 @@ Run the tests, which need no internet or API key:
 | `tests/` | Tests, including an Excel sheet the engine is checked against |
 
 ## How accurate is it?
+
+This test was run before the latest changes listed below it, which have no fair score yet.
 
 Tested on Dec 27, 2026 on 30 companies drawn at random (15 Indian, 15 US), none of them used while building DealLens. The rules were fixed first and each company counted once. The yardstick is the stock market price, which isn't always right either.
 
@@ -116,6 +118,12 @@ Tested on Dec 27, 2026 on 30 companies drawn at random (15 Indian, 15 US), none 
 - **PDF reading:** 21 of 24 figures from 4 real reports matched Yahoo within 1%. One of the others was a row the AI had skipped.
 
 Not tested yet: how many real risks the AI finds.
+
+Changed since that test:
+
+- US companies' leases no longer count as debt, because the rent is already taken out of their profit.
+- When debt is over 70% of the business's value, DealLens says it can't value the shares.
+- Similar companies are picked as a mix of the same business, similar yearly sales and close businesses. The AI checks each one against its real description.
 
 Show the full results:
 

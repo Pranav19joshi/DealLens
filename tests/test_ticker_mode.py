@@ -16,7 +16,7 @@ from deallens.data.news import NewsItem, parse_news
 from deallens.llm.base import LLMError, ask
 from deallens.llm.gemini import GeminiProvider
 from deallens.pipeline import RunFailed, run_ticker
-from deallens.schemas import Financials, MarketCheck, PeerIdea, PeerIdeas, PeerSet, Risks, Status, Valuation, Verdict
+from deallens.schemas import Financials, MarketCheck, PeerIdea, PeerIdeas, PeerJudgements, PeerSet, Risks, Status, Valuation, Verdict
 from deallens.stages.peers import build_candidate
 from deallens.stages.risk import shorten
 
@@ -64,8 +64,13 @@ class FakeLLM:
 
     def __init__(self, *answers):
         self.answers, self.calls = list(answers), []
+        self.checks, self.businesses = [], {}  # the peer check is answered by itself: "same" unless set
 
     async def run(self, prompt, text, schema):
+        if schema is PeerJudgements:
+            self.checks.append((prompt, text))
+            found = [(c["id"], self.businesses.get(c["name"], "same")) for c in json.loads(text)["companies"]]
+            return PeerJudgements.model_validate({"companies": [{"id": i, "business": b, "why": f"It is {b}"} for i, b in found]})
         self.calls.append((prompt, text))
         return schema.model_validate_json(self.answers.pop(0))
 
@@ -154,7 +159,7 @@ def test_llm_never_sees_price_or_market_cap(tmp_path, source):
     llm = FakeLLM(ideas(*PEERS), risk_answer(), memo_answer())
     run(tmp_path, source, llm, news=NEWS, asking_price=98765.4)
     # Only the memo, written after the verdict, may see the price.
-    sent = " ".join(part for call in llm.calls[:2] for part in call).replace(",", "")
+    sent = " ".join(part for call in llm.calls[:2] + llm.checks for part in call).replace(",", "")
     assert "98765" in " ".join(llm.calls[2]).replace(",", "")
     assert "98765" not in sent
     assert "1200" not in sent  # market cap in crore
@@ -432,3 +437,13 @@ def test_gemini_sdk_adds_no_retries_of_its_own(monkeypatch):
         server.shutdown()
         server.server_close()
     assert len(requests) == 1
+
+
+def test_peers_are_checked_against_their_real_descriptions(tmp_path, source):
+    llm = FakeLLM(ideas(*PEERS), memo_answer())
+    llm.businesses = {"P0.NS Limited": "unrelated", "P1.NS Limited": "close"}
+    folder, _ = run(tmp_path, source, llm)
+    peers = PeerSet.model_validate_json((folder / "peers.json").read_text(encoding="utf-8"))
+    assert "Machinery. Makes things" in llm.checks[0][1]
+    assert [e.reason for e in peers.excluded if e.ticker == "P0.NS"] == ["Different business: It is unrelated"]
+    assert [p.business for p in peers.selected if p.ticker == "P1.NS"] == ["close"]

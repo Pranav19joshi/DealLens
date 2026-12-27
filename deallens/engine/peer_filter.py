@@ -19,6 +19,8 @@ def _problem(c: PeerCandidate, multiple: Multiple, settings: PeerSettings) -> st
         return f"Could not fetch: {c.fetch_error}"
     if c.is_bank_or_insurer:
         return "Bank or insurer"
+    if c.unrelated:
+        return f"Different business: {c.unrelated}"
     ev_ebitda = c.peer.ev_ebitda
     if ev_ebitda is None:
         return "EV/EBITDA is missing"
@@ -37,6 +39,37 @@ def _distance(c: PeerCandidate, fin: Financials) -> tuple[int, float]:
     if c.peer.ebitda_margin is not None and fin.ebitda is not None:
         gaps.append(abs(c.peer.ebitda_margin - fin.ebitda / fin.revenue))
     return 2 - len(gaps), sum(gaps)
+
+
+def _similar_size(c: PeerCandidate, settings: PeerSettings) -> bool:
+    """By yearly sales. Market value would leak the market's answer into ours, and private companies have none."""
+    ratio = c.revenue_vs_target
+    return bool(settings.mix and ratio) and max(ratio, 1 / ratio) <= settings.mix.size_range
+
+
+def _pick(ranked: list[PeerCandidate], settings: PeerSettings) -> list[PeerCandidate]:
+    """The best peers of each kind, from a list that starts with the most similar ones."""
+    mix = settings.mix
+    if mix is None:
+        return ranked[: settings.max_count]
+    chosen: list[PeerCandidate] = []
+    by_similarity = ranked
+
+    def add(count: int, fits) -> None:
+        chosen.extend([c for c in ranked if c not in chosen and fits(c)][: max(count, 0)])
+
+    def same(c: PeerCandidate) -> bool:
+        return c.peer.business == "same"
+
+    add(mix.same_business, same)
+    add(mix.similar_size, lambda c: same(c) and _similar_size(c, settings))
+    # Neighbouring businesses get few places, unless there would be too few peers. Similar sizes go first.
+    ranked = sorted(ranked, key=lambda c: not _similar_size(c, settings))
+    add(mix.close_business, lambda c: not same(c))
+    ranked = by_similarity
+    add(settings.max_count - len(chosen), same)
+    add(settings.min_count - len(chosen), lambda c: True)
+    return [c for c in ranked if c in chosen][: settings.max_count]
 
 
 def filter_peers(
@@ -66,7 +99,8 @@ def filter_peers(
             by_company[c.company_id] = c
 
     unique = [c for c in valid if by_company[c.company_id] is c]
-    ranked = sorted(unique, key=lambda c: _distance(c, fin))
+    # The same business always comes before a neighbouring one.
+    ranked = sorted(unique, key=lambda c: (c.peer.business != "same", _distance(c, fin)))
     domestic = [c for c in ranked if c.peer.listing_country == fin.country]
     foreign = [c for c in ranked if c.peer.listing_country != fin.country]
 
@@ -77,17 +111,21 @@ def filter_peers(
             pair = growth_pair(c.peer, fin)
             return abs(pair[0] - pair[1]) if pair else 0
 
-        for c in sorted(domestic, key=growth_gap, reverse=True):
-            if len(domestic) <= settings.min_count or growth_gap(c) <= settings.max_growth_gap:
+        # Neighbouring businesses go first, then the largest gaps.
+        for c in sorted(domestic, key=lambda c: (c.peer.business == "same", -growth_gap(c))):
+            if len(domestic) <= settings.min_count:
                 break
+            if growth_gap(c) <= settings.max_growth_gap:
+                continue
             domestic.remove(c)
             theirs, ours = growth_pair(c.peer, fin)
             exclude(c, f"Revenue growth of {theirs:.0%} is far from the target's {ours:.0%}")
 
     confidence = Confidence.HIGH
-    chosen = domestic[: settings.max_count]
-    for c in domestic[settings.max_count :]:
-        exclude(c, "Closer peers were available")
+    chosen = _pick(domestic, settings)
+    for c in domestic:
+        if c not in chosen:
+            exclude(c, "Closer peers were available")
 
     # Foreign peers only fill the gap up to the minimum.
     needed = max(settings.min_count - len(chosen), 0)
@@ -115,7 +153,7 @@ def filter_peers(
         flags = list(c.peer.flags)
         if ratio and max(ratio, 1 / ratio) > settings.size_gap_flag:
             flags.append(f"Revenue is {ratio:{',.0f' if ratio >= 10 else '.2g'}}x the target's")
-        selected.append(c.peer.model_copy(update={"flags": flags}))
+        selected.append(c.peer.model_copy(update={"flags": flags, "similar_size": _similar_size(c, settings)}))
 
     return PeerSet(
         primary_multiple=multiple,

@@ -8,11 +8,12 @@ from typing import Protocol
 from deallens.data.errors import MarketDataError
 from deallens.data.market import CompanyData, UnsupportedCompany, company_id, same_company
 from deallens.engine.peer_filter import filter_peers
-from deallens.llm.base import LLMProvider, ask, load_prompt
-from deallens.schemas import Assumptions, Financials, Peer, PeerCandidate, PeerIdea, PeerIdeas, PeerSet
+from deallens.llm.base import AnswerError, LLMProvider, ask, load_prompt
+from deallens.schemas import Assumptions, Financials, Peer, PeerCandidate, PeerIdea, PeerIdeas, PeerJudgements, PeerSet
 
 MAX_IDEAS = 20
 PARALLEL_FETCHES = 4
+DESCRIPTION_CHARS = 400
 
 GetRate = Callable[[str, str], float]
 
@@ -65,6 +66,7 @@ def build_candidate(
         listing_country=company.listing_country,
         period_type=f.period_type,
         why_similar=idea.why_similar,
+        business=idea.business,
         fx_rate=fx,
         flags=flags,
     )
@@ -73,6 +75,7 @@ def build_candidate(
         company_id=company.company_id,
         home_country=company.home_country,
         revenue_vs_target=relative if relative > 0 else None,
+        description=f"{company.industry}. {company.summary[:DESCRIPTION_CHARS]}",
     )
 
 
@@ -101,6 +104,33 @@ def fetch_peer(idea: PeerIdea, source: MarketSource) -> tuple[PeerIdea, CompanyD
     if ticker is None or ticker == idea.ticker:
         raise error
     return idea.model_copy(update={"ticker": ticker}), source.fetch(ticker)
+
+
+async def check_businesses(fin: Financials, candidates: list[PeerCandidate], provider: LLMProvider) -> None:
+    """The first answer comes from the LLM's memory. This one is based on what each company really does."""
+    known = {f"C{i}": c for i, c in enumerate(candidates, start=1) if not c.fetch_error and not c.is_bank_or_insurer}
+    if not known:
+        return
+    text = json.dumps(
+        {
+            "target": {"name": fin.company_name, "description": fin.business_summary[: 2 * DESCRIPTION_CHARS]},
+            "companies": [{"id": i, "name": c.peer.name, "description": c.description} for i, c in known.items()],
+        },
+        ensure_ascii=False,
+    )
+
+    def complete(answer: PeerJudgements) -> None:
+        if missing := set(known) - {j.id for j in answer.companies}:
+            raise AnswerError(f"These ids are missing: {', '.join(sorted(missing))}")
+
+    answer = await ask(provider, load_prompt("peers_check"), text, PeerJudgements, complete)
+    for j in answer.companies:
+        if (c := known.get(j.id)) is None:
+            continue
+        if j.business == "unrelated":
+            c.unrelated = j.why
+        else:
+            c.peer.business, c.peer.why_similar = j.business, j.why
 
 
 async def find_peers(
@@ -133,4 +163,6 @@ async def find_peers(
     candidates = await asyncio.gather(*(load_limited(i) for i in ordered))
     # The target can come back under another listing, so compare companies, not tickers.
     target = company_id(fin.company_name)
-    return filter_peers(fin, [c for c in candidates if c.company_id != target], assumptions)
+    others = [c for c in candidates if c.company_id != target]
+    await check_businesses(fin, others, provider)
+    return filter_peers(fin, others, assumptions)

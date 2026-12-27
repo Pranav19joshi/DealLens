@@ -98,6 +98,14 @@ class CompanyData:
     minority_interest: float | None
     figures: PeriodFigures
     expected_growth: float | None = None
+    lease_debt: float | None = None  # part of total_debt
+
+    def __post_init__(self) -> None:
+        # Under US rules rent is taken out of profit, so counting the leases as debt too would subtract them twice.
+        self.leases_left_out = 0.0
+        if self.home_country == "US" and self.lease_debt and self.total_debt is not None:
+            self.leases_left_out = min(self.lease_debt, self.total_debt)
+            self.total_debt, self.lease_debt = self.total_debt - self.leases_left_out, None
 
     @property
     def company_id(self) -> str:
@@ -345,6 +353,15 @@ def statement_currency(
     raise MarketDataError("the currency of the statements is unclear")
 
 
+def _leases(df: pd.DataFrame, column) -> float | None:
+    """Yahoo's "capital" leases include ordinary rent."""
+    total = _value(df, column, "Capital Lease Obligations")
+    if total is not None:
+        return total
+    parts = [_value(df, column, f"{term} Capital Lease Obligation") for term in ("Long Term", "Current")]
+    return sum(p or 0 for p in parts) if any(p is not None for p in parts) else None
+
+
 def latest_balance(quarterly: pd.DataFrame, annual: pd.DataFrame) -> dict[str, float | None]:
     """The newest balance sheet that reports cash."""
     sheets = [(c, df) for df in (quarterly, annual) for c in _columns(df)]
@@ -355,10 +372,11 @@ def latest_balance(quarterly: pd.DataFrame, annual: pd.DataFrame) -> dict[str, f
         if cash is not None:
             return {
                 "total_debt": _value(df, column, "Total Debt"),
+                "lease_debt": _leases(df, column),
                 "cash": cash,
                 "minority_interest": _value(df, column, "Minority Interest"),
             }
-    return {"total_debt": None, "cash": None, "minority_interest": None}
+    return {"total_debt": None, "lease_debt": None, "cash": None, "minority_interest": None}
 
 
 def compute_beta(prices: pd.Series, index: pd.Series) -> float | None:

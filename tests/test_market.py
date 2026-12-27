@@ -134,7 +134,7 @@ def test_statement_problems(annual_income, annual_cash):
 def test_newest_balance_sheet_with_cash_wins():
     quarterly = table(["2026-09-30", "2026-06-30"], Total_Debt=[None, 90], Cash_And_Cash_Equivalents=[None, 30])
     annual = table(["2026-03-31"], Total_Debt=[80], Cash_And_Cash_Equivalents=[20])
-    assert latest_balance(quarterly, annual) == {"total_debt": 90, "cash": 30, "minority_interest": None}
+    assert latest_balance(quarterly, annual) == {"total_debt": 90, "lease_debt": None, "cash": 30, "minority_interest": None}
     assert latest_balance(EMPTY, annual)["total_debt"] == 80
     assert latest_balance(EMPTY, EMPTY)["cash"] is None
 

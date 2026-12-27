@@ -20,7 +20,7 @@ def decide(
     if valuation.peer_count < min_peers:
         return Verdict(verdict="Manual Review", reasons=["Too few valid peers to trust the value"])
     if fair is None or fair.mid <= 0:
-        return Verdict(verdict="Manual Review", reasons=["There is no positive fair value"])
+        return Verdict(verdict="Manual Review", reasons=["The shares can't be valued reliably"])
     if asking_price is None:
         return Verdict(verdict="Valuation Only", reasons=["No asking price was given"])
 

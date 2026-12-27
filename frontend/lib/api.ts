@@ -49,13 +49,15 @@ export type Peer = {
   ebitda_margin: number | null;
   listing_country: string;
   why_similar: string;
+  business?: "same" | "close";
+  similar_size?: boolean;
   flags: string[];
 };
 
 export type Unit = "one" | "thousand" | "lakh" | "million" | "crore" | "billion";
 export type Figure =
   | "revenue" | "revenue_prior" | "gross_profit" | "ebit" | "ebit_prior" | "da" | "da_prior" | "printed_ebitda" | "printed_ebitda_prior"
-  | "interest_expense" | "profit_before_tax" | "tax" | "net_income" | "operating_cash_flow" | "capex" | "total_debt" | "cash" | "minority_interest";
+  | "interest_expense" | "profit_before_tax" | "tax" | "net_income" | "operating_cash_flow" | "capex" | "total_debt" | "lease_debt" | "cash" | "minority_interest";
 
 export type Draft = {
   company_name: string;

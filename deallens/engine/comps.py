@@ -43,6 +43,13 @@ def _for_growth(multiple: float, peer: Peer, fin: Financials, settings: CompsSet
     return multiple * exp(settings.growth_effect * min(max(pair[1] - pair[0], -limit), limit))
 
 
+def _margin_cut(peer: Peer, settings: CompsSettings) -> float:
+    """Sales are worth less when little profit comes from them, and a sales multiple is used only for thin EBITDA."""
+    if not settings.thin_margin_effect or (peer.ebitda_margin or 0) <= settings.min_ebitda_margin:
+        return 1
+    return (settings.min_ebitda_margin / peer.ebitda_margin) ** settings.thin_margin_effect
+
+
 def value_comps(
     fin: Financials,
     peers: list[Peer],
@@ -51,7 +58,9 @@ def value_comps(
     settings: CompsSettings,
 ) -> CompsResult | None:
     multiples = [
-        _for_growth(m, p, fin, settings) for p in peers if (m := getattr(p, multiple_used)) is not None
+        _for_growth(m, p, fin, settings) * (_margin_cut(p, settings) if multiple_used == "ev_revenue" else 1)
+        for p in peers
+        if (m := getattr(p, multiple_used)) is not None
     ]
     if not multiples:
         return None

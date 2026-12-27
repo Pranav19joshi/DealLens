@@ -3,10 +3,11 @@
 import os
 
 from deallens.llm.base import LLMError, LLMProvider
+from deallens.llm.claude import ClaudeProvider
 from deallens.llm.gemini import GeminiProvider
 from deallens.llm.groq import GroqProvider
 
-PROVIDERS = {"gemini": GeminiProvider, "groq": GroqProvider}
+PROVIDERS = {"claude": ClaudeProvider, "gemini": GeminiProvider, "groq": GroqProvider}
 
 
 def make_provider() -> LLMProvider:

@@ -1,0 +1,612 @@
+{
+ "version": "6bd98bd3fee1",
+ "companies": {
+  "FUSIONCX.NS": {
+   "ticker": "FUSIONCX.NS",
+   "name": "Fusion CX Limited",
+   "country": "IN",
+   "industry": "Specialty Business Services",
+   "market": 4103.442432,
+   "flags": [],
+   "now": {
+    "peers": [
+     "COFORGE.NS",
+     "PERSISTENT.NS",
+     "FSL.NS",
+     "MPHASIS.NS",
+     "TECHM.NS",
+     "HCLTECH.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 5334.919538876287,
+    "dcf": 6832.3419528675295,
+    "blended": 5784.1462630736605
+   },
+   "before": {
+    "peers": [
+     "COFORGE.NS",
+     "PERSISTENT.NS",
+     "FSL.NS",
+     "MPHASIS.NS",
+     "TECHM.NS",
+     "HCLTECH.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 5334.919538876287,
+    "dcf": 6832.3419528675295,
+    "blended": 5784.1462630736605
+   },
+   "random": {
+    "peers": [
+     "BLS.NS",
+     "ONEPOINT.NS",
+     "CMSINFO.NS",
+     "PDSL.NS",
+     "BLUSPRING.NS",
+     "BLSE.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 5893.555435979525,
+    "dcf": 6369.146305066825,
+    "blended": 6036.232696705714
+   },
+   "industry_multiple": 5766.684482684692,
+   "hard": false,
+   "tokens": 1764
+  },
+  "ATGL.NS": {
+   "ticker": "ATGL.NS",
+   "name": "Adani Total Gas Limited",
+   "country": "IN",
+   "industry": "Utilities - Regulated Gas",
+   "market": 53890.6918912,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "MGL.NS",
+     "IOC.NS",
+     "IGL.NS",
+     "BPCL.NS",
+     "GAIL.NS",
+     "HINDPETRO.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 6598.913443923397,
+    "dcf": 11182.93651046586,
+    "blended": 7974.120363886135
+   },
+   "before": {
+    "peers": [
+     "MGL.NS",
+     "IOC.NS",
+     "IGL.NS",
+     "BPCL.NS",
+     "GAIL.NS",
+     "HINDPETRO.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 6598.913443923397,
+    "dcf": 11182.93651046586,
+    "blended": 7974.120363886135
+   },
+   "random": {
+    "peers": [
+     "MGL.NS",
+     "IGL.NS",
+     "GAIL.NS",
+     "GUJENERGY.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 8790.347192128333,
+    "dcf": 8549.556568861817,
+    "blended": 8718.110005148377
+   },
+   "industry_multiple": 7627.18101532537,
+   "hard": true,
+   "tokens": 1657
+  },
+  "PRABHA.NS": {
+   "ticker": "PRABHA.NS",
+   "name": "Prabha Energy Limited",
+   "country": "IN",
+   "industry": "Oil & Gas E&P",
+   "market": 2545.6242688,
+   "flags": [
+    "Operating income and EBIT are far apart: one-off items or bad data"
+   ],
+   "now": {
+    "peers": [
+     "ATGL.NS",
+     "RELIANCE.NS",
+     "ONGC.NS",
+     "TORNTPOWER.NS",
+     "COALINDIA.NS",
+     "OIL.NS"
+    ],
+    "confidence": "Low",
+    "comps": -49.9035213383682,
+    "dcf": null,
+    "blended": null
+   },
+   "before": {
+    "peers": [
+     "ATGL.NS",
+     "RELIANCE.NS",
+     "ONGC.NS",
+     "TORNTPOWER.NS",
+     "COALINDIA.NS",
+     "OIL.NS"
+    ],
+    "confidence": "Low",
+    "comps": -38.619876179992524,
+    "dcf": null,
+    "blended": -38.619876179992524
+   },
+   "random": {
+    "peers": [
+     "DEEPINDS.NS",
+     "ANTELOPUS.NS",
+     "HINDOILEXP.NS"
+    ],
+    "confidence": "Low",
+    "comps": -41.47223184504476,
+    "dcf": null,
+    "blended": null
+   },
+   "industry_multiple": null,
+   "hard": true,
+   "tokens": 1576
+  },
+  "WEBELSOLAR.NS": {
+   "ticker": "WEBELSOLAR.NS",
+   "name": "Websol Energy System Limited",
+   "country": "IN",
+   "industry": "Solar",
+   "market": 2782.9876736,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "NTPC.NS",
+     "RPOWER.NS",
+     "TATAPOWER.NS",
+     "ADANIGREEN.NS",
+     "FSLR",
+     "ENPH"
+    ],
+    "confidence": "Low",
+    "comps": 7172.138823622427,
+    "dcf": 9319.665974813051,
+    "blended": 7816.396968979614
+   },
+   "before": {
+    "peers": [
+     "NTPC.NS",
+     "RPOWER.NS",
+     "TATAPOWER.NS",
+     "ADANIGREEN.NS",
+     "FSLR",
+     "ENPH"
+    ],
+    "confidence": "Low",
+    "comps": 7172.138823622427,
+    "dcf": 9319.665974813051,
+    "blended": 7816.396968979614
+   },
+   "random": {
+    "peers": [
+     "WAAREEENER.NS",
+     "RELTD.NS",
+     "EMMVEE.NS",
+     "SAATVIKGL.NS",
+     "VIKRAMSOLR.NS",
+     "PREMIERENE.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 6802.316442572497,
+    "dcf": 16504.8598539914,
+    "blended": 9713.07946599817
+   },
+   "industry_multiple": 4833.643240409254,
+   "hard": false,
+   "tokens": 1706
+  },
+  "GUJALKALI.NS": {
+   "ticker": "GUJALKALI.NS",
+   "name": "Gujarat Alkalies and Chemicals Limited",
+   "country": "IN",
+   "industry": "Chemicals",
+   "market": 4149.18656,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "THERMAX.NS",
+     "AARTIIND.NS",
+     "SRF.NS",
+     "UPL.NS",
+     "TATACHEM.NS",
+     "FLUOROCHEM.NS"
+    ],
+    "confidence": "High",
+    "comps": 10135.517604756582,
+    "dcf": 2039.7813703942918,
+    "blended": 7706.796734447894
+   },
+   "before": {
+    "peers": [
+     "THERMAX.NS",
+     "AARTIIND.NS",
+     "SRF.NS",
+     "UPL.NS",
+     "TATACHEM.NS",
+     "FLUOROCHEM.NS"
+    ],
+    "confidence": "High",
+    "comps": 10135.517604756582,
+    "dcf": 2039.7813703942918,
+    "blended": 7706.796734447894
+   },
+   "random": {
+    "peers": [
+     "STYRENIX.NS",
+     "ACI.NS",
+     "DEEPAKFERT.NS",
+     "DEEPAKNTR.NS",
+     "CHEMPLASTS.NS",
+     "ELLEN.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 11792.547626329117,
+    "dcf": 2194.0877666627734,
+    "blended": 8913.009668429213
+   },
+   "industry_multiple": 17065.88268043777,
+   "hard": false,
+   "tokens": 1779
+  },
+  "RENUKA.NS": {
+   "ticker": "RENUKA.NS",
+   "name": "Shree Renuka Sugars Limited",
+   "country": "IN",
+   "industry": "Confectioners",
+   "market": 3912.1637376,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year",
+    "Operating income and EBIT are far apart: one-off items or bad data"
+   ],
+   "now": {
+    "peers": [
+     "BALRAMCHIN.NS",
+     "ADM",
+     "F34.SI",
+     "CSAN3.SA"
+    ],
+    "confidence": "Low",
+    "comps": -356.08108160518077,
+    "dcf": -3749.637146241623,
+    "blended": null
+   },
+   "before": {
+    "peers": [
+     "BALRAMCHIN.NS",
+     "ADM",
+     "F34.SI",
+     "CSAN3.SA"
+    ],
+    "confidence": "Low",
+    "comps": -247.4814334803741,
+    "dcf": -3712.0090743209894,
+    "blended": -1286.839725732559
+   },
+   "random": {
+    "peers": [
+     "BAJAJHIND.NS",
+     "DALMIASUG.NS",
+     "BANARISUG.NS",
+     "TRIVENI.NS",
+     "BALRAMCHIN.NS"
+    ],
+    "confidence": "Low",
+    "comps": 3394.924504294984,
+    "dcf": -3990.2051020584645,
+    "blended": 1179.3856223889493
+   },
+   "industry_multiple": 5630.765682893956,
+   "hard": true,
+   "tokens": 1956
+  },
+  "AUTOAXLES.NS": {
+   "ticker": "AUTOAXLES.NS",
+   "name": "Automotive Axles Limited",
+   "country": "IN",
+   "industry": "Auto Parts",
+   "market": 2596.237312,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "BOSCHLTD.NS",
+     "BHARATFORG.NS",
+     "SUPRAJIT.NS",
+     "ASHOKLEY.NS",
+     "ENDURANCE.NS",
+     "LUMAXTECH.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 5377.012911292836,
+    "dcf": 2863.2664881507058,
+    "blended": 4622.888984350197
+   },
+   "before": {
+    "peers": [
+     "SUNDRMFAST.NS",
+     "BOSCHLTD.NS",
+     "BHARATFORG.NS",
+     "SUPRAJIT.NS",
+     "ASHOKLEY.NS",
+     "ENDURANCE.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 5444.950757379721,
+    "dcf": 3171.3674821948484,
+    "blended": 4762.875774824259
+   },
+   "random": {
+    "peers": [
+     "SUNDRMFAST.NS",
+     "TALBROAUTO.NS",
+     "FMGOETZE.NS",
+     "BELRISE.NS",
+     "SUBROS.NS",
+     "LGBBROSLTD.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 4360.152097910951,
+    "dcf": 3215.1704832913747,
+    "blended": 4016.657613525078
+   },
+   "industry_multiple": 4794.832092679724,
+   "hard": false,
+   "tokens": 1704
+  },
+  "TATACOMM.NS": {
+   "ticker": "TATACOMM.NS",
+   "name": "Tata Communications Limited",
+   "country": "IN",
+   "industry": "Telecom Services",
+   "market": 49104.3979264,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "TATAELXSI.NS",
+     "RELIANCE.NS",
+     "GTLINFRA.NS",
+     "IDEA.NS",
+     "BHARTIARTL.NS",
+     "STLTECH.NS"
+    ],
+    "confidence": "High",
+    "comps": 67332.24736129663,
+    "dcf": 24713.619168752834,
+    "blended": 54546.65890353349
+   },
+   "before": {
+    "peers": [
+     "TATAELXSI.NS",
+     "RELIANCE.NS",
+     "GTLINFRA.NS",
+     "IDEA.NS",
+     "BHARTIARTL.NS",
+     "STLTECH.NS"
+    ],
+    "confidence": "High",
+    "comps": 67332.24736129663,
+    "dcf": 24713.619168752834,
+    "blended": 54546.65890353349
+   },
+   "random": {
+    "peers": [
+     "ROUTE.NS",
+     "RAILTEL.NS",
+     "IDEA.NS",
+     "BHARTIHEXA.NS",
+     "INDUSTOWER.NS",
+     "BHARTIARTL.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 33294.5726522457,
+    "dcf": 16893.238891890847,
+    "blended": 28374.17252413924
+   },
+   "industry_multiple": 52499.72287126805,
+   "hard": false,
+   "tokens": 2030
+  },
+  "AGARWALEYE.NS": {
+   "ticker": "AGARWALEYE.NS",
+   "name": "Dr. Agarwal's Health Care Limited",
+   "country": "IN",
+   "industry": "Medical Instruments & Supplies",
+   "market": 19345.9011584,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "MAXHEALTH.NS",
+     "NH.NS",
+     "SUNPHARMA.NS",
+     "FORTIS.NS",
+     "BIOCON.NS",
+     "APOLLOHOSP.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 20275.64256475122,
+    "dcf": 4393.341436409855,
+    "blended": 15510.95222624881
+   },
+   "before": {
+    "peers": [
+     "MAXHEALTH.NS",
+     "NH.NS",
+     "SUNPHARMA.NS",
+     "FORTIS.NS",
+     "BIOCON.NS",
+     "APOLLOHOSP.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 20275.64256475122,
+    "dcf": 4393.341436409855,
+    "blended": 15510.95222624881
+   },
+   "random": {
+    "peers": [
+     "LENSKART.NS",
+     "POLYMED.NS"
+    ],
+    "confidence": "Low",
+    "comps": 36753.632134592954,
+    "dcf": 4526.316320735178,
+    "blended": 27085.43739043562
+   },
+   "industry_multiple": 36662.27629452585,
+   "hard": false,
+   "tokens": 1731
+  },
+  "STZ": {
+   "ticker": "STZ",
+   "name": "Constellation Brands, Inc.",
+   "country": "US",
+   "industry": "Beverages - Brewers",
+   "market": 22657.431552,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth"
+   ],
+   "now": {
+    "peers": [
+     "KO",
+     "PRNDY",
+     "ED",
+     "BUD",
+     "DEO",
+     "TAP",
+     "PEP",
+     "SAM"
+    ],
+    "confidence": "Medium",
+    "comps": 26460.942475840875,
+    "dcf": 44456.954124243566,
+    "blended": 31859.745970361684
+   },
+   "before": {
+    "peers": [
+     "KO",
+     "PRNDY",
+     "ED",
+     "BUD",
+     "DEO",
+     "TAP",
+     "PEP",
+     "SAM"
+    ],
+    "confidence": "Medium",
+    "comps": 26466.37772728314,
+    "dcf": 44456.954124243566,
+    "blended": 31863.550646371266
+   },
+   "random": {
+    "peers": [
+     "ABEV",
+     "BUD",
+     "TAP-A",
+     "SAM",
+     "FMX"
+    ],
+    "confidence": "Low",
+    "comps": 14933.993408150505,
+    "dcf": 40179.38372029945,
+    "blended": 22507.61050179519
+   },
+   "industry_multiple": 14809.79476505144,
+   "hard": true,
+   "tokens": 1912
+  },
+  "GOOG": {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "country": "US",
+   "industry": "Internet Content & Information",
+   "market": 3555424.731136,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Operating income and EBIT are far apart: one-off items or bad data",
+    "Leases aren't counted as debt, because US profit already has the rent taken out"
+   ],
+   "now": {
+    "peers": [
+     "META",
+     "CSCO",
+     "ORCL",
+     "MSFT",
+     "AMZN",
+     "TSM"
+    ],
+    "confidence": "Low",
+    "comps": 3541757.0544081978,
+    "dcf": 3474079.1687187385,
+    "blended": 3521453.6887013596
+   },
+   "before": {
+    "peers": [
+     "META",
+     "CSCO",
+     "ORCL",
+     "MSFT",
+     "AMZN",
+     "TSM"
+    ],
+    "confidence": "Low",
+    "comps": 3564187.6159724067,
+    "dcf": 3560891.5951948455,
+    "blended": 3563198.8097391385
+   },
+   "random": {
+    "peers": [
+     "RDDT",
+     "TME",
+     "BIDU",
+     "JOYY",
+     "Z",
+     "ATHM"
+    ],
+    "confidence": "Low",
+    "comps": 2983292.356862246,
+    "dcf": 5336421.894695176,
+    "blended": 3689231.218212125
+   },
+   "industry_multiple": 2576513.3614418665,
+   "hard": false,
+   "tokens": 1639
+  }
+ },
+ "left_out": {
+  "RVMD": "Revenue is zero or negative",
+  "DRD": "reports in ZAR",
+  "CIG": "reports in BRL"
+ }
+}

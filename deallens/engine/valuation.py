@@ -130,6 +130,11 @@ def value_company(
                 confidence = confidence.lowered()
                 warnings += doubts
 
+    limit = assumptions.comps.max_debt_share
+    if blended and limit is not None and claims > limit * comps.enterprise_value.mid:
+        blended, confidence = None, Confidence.LOW
+        warnings.append("Debt is too large next to the value of the business, so what is left for the shares can't be valued reliably")
+
     return Valuation(
         assumptions=AssumptionsUsed(settings=assumptions, market=market),
         overrides=overrides,

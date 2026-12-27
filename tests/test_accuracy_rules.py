@@ -1,14 +1,19 @@
 """The rules added after testing against market prices. The frozen test config has them switched off."""
 
+from datetime import date
 from math import exp
 
 import pytest
 
 from deallens.config import load_assumptions
+from deallens.data.market import CompanyData, PeriodFigures
 from deallens.engine.dcf import discount
 from deallens.engine.peer_filter import filter_peers
 from deallens.engine.valuation import value_company
-from deallens.schemas import ODD_PROFIT
+from deallens.engine.verdict import decide
+from deallens.schemas import LEASES_OUT, ODD_PROFIT, PdfDraft, PdfFigures
+from deallens.stages.extract import financials_from_market
+from deallens.stages.read_pdf import draft_financials
 
 
 @pytest.fixture
@@ -50,3 +55,57 @@ def test_doubts_lower_confidence(run, changes, confidence):
     result = run(**changes)
     assert result.confidence == confidence
     assert result.typical_error == load_assumptions().doubts.typical_error[confidence]
+
+
+def test_a_sales_multiple_is_cut_for_a_thin_margin(run):
+    # EBITDA of 5 on sales of 500 is under 2%, and the peers earn 18%.
+    result = run(growth_effect=0, ebitda=5, ebit=1, da=4)
+    assert result.comps.multiple_used == "ev_revenue"
+    assert result.comps.multiple.mid == pytest.approx(2 * (0.02 / 0.18) ** 0.5)
+
+
+def test_too_much_debt_means_no_fair_value(run):
+    result = run(total_debt=900)
+    assert result.blended is None and result.confidence == "Low" and result.typical_error is None
+    assert decide(500, result, "Low", load_assumptions().verdict, 4).verdict == "Manual Review"
+
+
+@pytest.mark.parametrize("home, debt, flagged", [("US", 400, True), ("IN", 1000, False)])
+def test_leases_are_left_out_of_debt_only_for_us_companies(home, debt, flagged):
+    figures = PeriodFigures("FY", date(2026, 3, 31), revenue=5000, operating_income=700, da=100)
+    company = CompanyData("X", "X Inc", "", "", home, home, "USD", "USD", 9e9, 1, 1000, 50, None, figures, lease_debt=600)
+    assert company.total_debt == debt
+    assert (LEASES_OUT in financials_from_market(company).flags) is flagged
+
+
+@pytest.mark.parametrize("country, debt", [("US", 32.5), ("IN", 35)])
+def test_pdf_leases_follow_the_same_rule(country, debt):
+    figures = PdfFigures(revenue=50000, revenue_prior=44000, ebit=6000, da=1500, total_debt=3250 + 250, lease_debt=250, cash=900)
+    draft = PdfDraft(company_name="X", business_summary="Pumps", country=country, is_private=True, currency="INR", unit="lakh", period_end=date(2026, 3, 31), figures=figures)
+    assert draft_financials(draft, [], load_assumptions().validation)[0].total_debt == pytest.approx(debt)
+
+
+def pick(make_fin, make_candidate, *kinds):
+    """kinds: (ticker, business, sales compared with the target's, growth)."""
+    candidates = [make_candidate(t, business=b, revenue_vs_target=size, growth=g) for t, b, size, g in kinds]
+    return [p.ticker for p in filter_peers(make_fin(), candidates, load_assumptions()).selected]
+
+
+def test_peers_are_a_mix_of_business_and_size(make_fin, make_candidate):
+    # The target grows 17.6%, so a lower number is the more similar one.
+    big = [(f"BIG{i}", "same", 50, 0.18 + i / 1000) for i in range(6)]
+    small = [(f"SIZE{i}", "same", 2, 0.20 + i / 1000) for i in range(4)]
+    close = [(f"CLOSE{i}", "close", 50, 0.18 + i / 1000) for i in range(5)]
+    chosen = pick(make_fin, make_candidate, *close, *small, *big)
+    assert chosen == ["BIG0", "BIG1", "BIG2", "BIG3", "BIG4", "SIZE0", "SIZE1", "SIZE2", "CLOSE0", "CLOSE1"]
+
+
+def test_close_businesses_only_fill_up_to_the_minimum(make_fin, make_candidate):
+    same = [(f"S{i}", "same", 50, 0.18) for i in range(2)]
+    chosen = pick(make_fin, make_candidate, *same, *[(f"C{i}", "close", 50, 0.18) for i in range(9)])
+    assert chosen == ["S0", "S1", "C0", "C1", "C2", "C3"]
+
+
+def test_a_neighbouring_business_is_dropped_for_growth_first(make_fin, make_candidate):
+    same = [(f"S{i}", "same", 1, 0.40) for i in range(6)]
+    assert "C" not in pick(make_fin, make_candidate, *same, ("C", "close", 1, 0.30))

@@ -11,6 +11,7 @@ from deallens.data.pdf import NUMBER, Page, clean, in_batches, pick_pages, print
 from deallens.engine.validate import ValidationResult, validate
 from deallens.llm.base import LLMProvider, ask, load_prompt
 from deallens.schemas import (
+    LEASES_OUT,
     UNIT_SIZES,
     Financials,
     PdfDraft,
@@ -204,6 +205,8 @@ def add_up(answers: list[tuple[ReadAnswer, list[Page]]]) -> tuple[dict[str, tupl
         used = by_kind[order[0]] if field in ADDED_UP else by_kind[order[0]][:1]
         priors = [e[1] for e in used if e[1] is not None]
         values[field] = (sum(e[0] for e in used), sum(priors) if priors else None)
+        if field == "debt" and (leases := [e[0] for e in used if "lease" in e[3].lower()]):
+            values["lease_debt"] = (sum(leases), None)
         sources += [Source(field=field, page=e[2], text=e[3][:300]) for e in used]
 
     used_rows = {s.text for s in sources}
@@ -248,7 +251,7 @@ def to_figures(values: dict[str, tuple]) -> PdfFigures:
         "interest_expense": interest if interest is not None and interest >= 0 else None,
         "profit_before_tax": now("profit_before_tax"), "tax": tax, "net_income": now("net_income"),
         "operating_cash_flow": now("operating_cash_flow"), "capex": now("capex"),
-        "total_debt": now("debt"), "cash": now("cash"), "minority_interest": now("minority_interest"),
+        "total_debt": now("debt"), "lease_debt": now("lease_debt"), "cash": now("cash"), "minority_interest": now("minority_interest"),
     }  # fmt: skip
     return PdfFigures(**{k: None if v is None else round(v, 4) for k, v in figures.items()})
 
@@ -323,6 +326,9 @@ def draft_financials(draft: PdfDraft, sources: list[Source], settings: Validatio
     elif da is None and ebit is not None and f.printed_ebitda is not None:
         da = max(f.printed_ebitda - ebit, 0)
     before = f.profit_before_tax
+    # US profit already has the rent taken out, so leases would be subtracted twice. Other countries' rules differ.
+    leases_out = draft.country == "US" and bool(f.lease_debt) and f.total_debt is not None
+    debt = max(f.total_debt - f.lease_debt, 0) if leases_out else f.total_debt
     fin = Financials(
         company_name=draft.company_name.strip(),
         business_summary=draft.business_summary.strip(),
@@ -344,7 +350,7 @@ def draft_financials(draft: PdfDraft, sources: list[Source], settings: Validatio
         net_income=scaled(f.net_income),
         capex=scaled(f.capex),
         fcf=scaled(f.operating_cash_flow - f.capex) if None not in (f.operating_cash_flow, f.capex) else None,
-        total_debt=scaled(f.total_debt),
+        total_debt=scaled(debt),
         cash=scaled(f.cash),
         minority_interest=scaled(f.minority_interest),
         sources=sources,
@@ -354,7 +360,7 @@ def draft_financials(draft: PdfDraft, sources: list[Source], settings: Validatio
         printed = validate(fin.model_copy(update={"ebitda": scaled(f.printed_ebitda)}), settings)
         if any("differs" in w for w in printed.warnings):
             checks.warnings.append("The EBITDA printed in the PDF differs from EBIT + D&A, which is used here")
-    fin.flags = checks.warnings + checks.flags
+    fin.flags = checks.warnings + checks.flags + [LEASES_OUT] * leases_out
     return fin, checks
 
 

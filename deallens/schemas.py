@@ -17,6 +17,7 @@ class Model(BaseModel):
 UnitScale = Literal["one", "thousand", "lakh", "million", "crore", "billion"]
 UNIT_SIZES: dict[str, float] = {"one": 1, "thousand": 1e3, "lakh": 1e5, "million": 1e6, "crore": 1e7, "billion": 1e9}
 PeriodType = Literal["TTM", "FY"]
+LEASES_OUT = "Leases aren't counted as debt, because US profit already has the rent taken out"
 ODD_PROFIT = "Operating income and EBIT are far apart: one-off items or bad data"
 Multiple = Literal["ev_ebitda", "ev_revenue"]
 Severity = Literal["low", "medium", "high"]
@@ -49,6 +50,15 @@ class ValidationSettings(Model):
     ebitda_tolerance_pct_revenue: float
 
 
+class PeerMix(Model):
+    """How many peers of each kind to aim for. Kinds are filled in this order."""
+
+    same_business: int
+    similar_size: int
+    close_business: int
+    size_range: float = Field(gt=1, description="Similar size: yearly sales at most this many times larger or smaller")
+
+
 class PeerSettings(Model):
     min_ev_ebitda: float
     max_ev_ebitda: float
@@ -57,6 +67,7 @@ class PeerSettings(Model):
     manual_review_below: int
     size_gap_flag: float
     max_growth_gap: float | None = None
+    mix: PeerMix | None = None
 
 
 class CompsSettings(Model):
@@ -66,6 +77,8 @@ class CompsSettings(Model):
     max_multiple_spread: float | None = None
     growth_effect: float = Field(default=0, ge=0, description="How much higher a multiple is for each point of extra growth")
     max_growth_effect_gap: float = 0.20
+    thin_margin_effect: float = Field(default=0, ge=0, description="How far a sales multiple falls for a much thinner margin than the peer's; 1 is fully")
+    max_debt_share: float | None = Field(default=None, description="Net debt over company value; above this there is no fair value")
 
 
 class WaccSettings(Model):
@@ -274,6 +287,7 @@ class PdfFigures(Model):
     operating_cash_flow: Amount = None
     capex: Amount = Field(default=None, ge=0)
     total_debt: Amount = Field(default=None, ge=0)
+    lease_debt: Amount = Field(default=None, ge=0, description="The part of total_debt that is leases")
     cash: Amount = Field(default=None, ge=0)
     minority_interest: Amount = None
 
@@ -332,6 +346,9 @@ class ReadAnswer(Model):
 # --- peers.json --------------------------------------------------------------
 
 
+Business = Literal["same", "close"]
+
+
 class Peer(Model):
     ticker: str
     name: str
@@ -347,6 +364,8 @@ class Peer(Model):
     listing_country: str
     period_type: PeriodType
     why_similar: str = ""
+    business: Business = "same"
+    similar_size: bool = False
     fx_rate: float = Field(default=1.0, gt=0)
     flags: list[str] = []
 
@@ -362,18 +381,35 @@ class PeerCandidate(Model):
         default=None, gt=0, description="Peer revenue / target revenue, same currency"
     )
     fetch_error: str | None = None
+    description: str = ""
+    unrelated: str | None = Field(default=None, description="Why the check found its business too different")
 
 
 class PeerIdea(Model):
     ticker: str = Field(description="Yahoo Finance ticker, e.g. TCS.NS or MSFT")
     name: str = Field(description="The company's current full name")
     why_similar: str = Field(description="One short sentence")
+    business: Business = Field(
+        default="same", description="same: sells the same things to the same customers. close: a neighbouring business"
+    )
 
 
 class PeerIdeas(Model):
     """What the LLM returns for the peers job."""
 
     peers: list[PeerIdea]
+
+
+class PeerJudgement(Model):
+    id: str
+    business: Literal["same", "close", "unrelated"]
+    why: str = Field(description="One short sentence")
+
+
+class PeerJudgements(Model):
+    """What the LLM returns after reading the companies' real descriptions."""
+
+    companies: list[PeerJudgement]
 
 
 class ExcludedPeer(Model):

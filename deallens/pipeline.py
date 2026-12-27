@@ -55,7 +55,7 @@ STAGES = {
 # A PDF run stops after reading, until the user has confirmed the figures.
 PDF_STAGES = {**STAGES, "extract": ("pages.json", "extraction.json"), "validate": ("deal.json", "financials.json")}
 PDF_FILE = "document.pdf"
-PROMPTS = ("extract", "peers", "risk", "risk_document", "memo")
+PROMPTS = ("extract", "peers", "peers_check", "risk", "risk_document", "memo")
 
 M = TypeVar("M", bound=BaseModel)
 

@@ -27,6 +27,7 @@ const GROUPS: { title: string; rows: Row[] }[] = [
     title: "Debt and cash",
     rows: [
       { now: "total_debt", label: "Total debt", hint: "Loans and leases, short and long term", from: ["debt"] },
+      { now: "lease_debt", label: "Leases in that debt", hint: "Left out of debt for US companies, whose profit already has rent taken out", from: [] },
       { now: "cash", label: "Cash", hint: "With bank deposits and short-term investments", from: ["cash"] },
       { now: "minority_interest", label: "Minority interest", hint: "The part of subsidiaries others own", from: ["minority_interest"] },
     ],

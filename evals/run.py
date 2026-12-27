@@ -1,4 +1,5 @@
-"""Values the locked test companies and compares them with the market: python -m evals.run
+"""Values the newest test companies and compares them with the market: python -m evals.run
+Add --report to only show the results.
 
 Each company is saved as soon as it is done, so a stopped run carries on where it was. Nothing is
 valued twice: the first result counts. Only the peers step uses the LLM (about 1,500 tokens each).
@@ -10,6 +11,7 @@ import math
 import random
 import re
 import sys
+from copy import copy
 from hashlib import sha256
 from pathlib import Path
 from statistics import median
@@ -23,42 +25,42 @@ from deallens.data.errors import MarketDataError
 from deallens.data.fx import get_rate
 from deallens.data.market import YahooSource, company_id
 from deallens.engine.peer_filter import filter_peers
+from deallens.engine.validate import validate
 from deallens.engine.valuation import value_company
 from deallens.llm.base import LLMError
 from deallens.llm.providers import make_provider
 from deallens.schemas import PeerIdea
 from deallens.stages.extract import financials_from_market, unit_for
 from deallens.stages.peers import build_candidate, find_peers
-from evals.pick import MARKETS, SEED
+from evals.pick import FILE, MARKETS, ROUND, SEED
 
 FOLDER = Path(__file__).parent
-RESULTS = FOLDER / "results.json"
+RESULTS = FOLDER / f"results_{ROUND}.json"
 ROOT = FOLDER.parent
-RANDOM_PEERS, HIDDEN_PER_COUNTRY = 8, 5
+RANDOM_PEERS = 8
 CLOSE = 0.25
 
 
 def fingerprint() -> str:
     """Changes when the valuation code, settings or prompts do."""
-    files = [*ROOT.glob("deallens/engine/*.py"), *ROOT.glob("config/*.yaml"), ROOT / "prompts/peers.md"]
+    files = [*ROOT.glob("deallens/engine/*.py"), *ROOT.glob("deallens/data/market.py"), *ROOT.glob("config/*.yaml"), *ROOT.glob("prompts/peers*.md"), ROOT / "deallens/stages/peers.py"]
     return sha256(b"".join(f.read_bytes().replace(b"\r\n", b"\n") for f in sorted(files))).hexdigest()[:12]
 
 
 def before():
-    """The settings used before this test was made."""
+    """The settings used before this round's changes."""
     a = load_assumptions()
-    a.comps.growth_effect, a.dcf.mid_year, a.blend.comps_weight, a.doubts = 0, False, 0.60, None
+    a.comps.thin_margin_effect, a.comps.max_debt_share = 0, None
     return a
 
 
-def hide_name(fin, ticker: str):
-    """The same company without its name. Product names in the description can still give it away."""
-    words = [w for w in re.findall(r"\w+", fin.company_name) if len(w) > 2 and w.lower() not in {"limited", "inc", "corp", "corporation", "company", "ltd", "the", "and", "group", "holdings"}]
-    words += [ticker.partition(".")[0], "".join(w[0] for w in re.findall(r"\w+", fin.company_name)[:3])]
-    text = fin.business_summary
-    for w in words:
-        text = re.sub(rf"\b{re.escape(w)}\b", "[hidden]", text, flags=re.IGNORECASE)
-    return fin.model_copy(update={"company_name": "[hidden]", "business_summary": text})
+def with_leases(company):
+    """The company as it was before this round, with US leases counted as debt."""
+    if not company.leases_left_out:
+        return company
+    old = copy(company)
+    old.total_debt, old.leases_left_out = company.total_debt + company.leases_left_out, 0.0
+    return old
 
 
 def random_peers(company, country: str, source) -> list:
@@ -87,18 +89,22 @@ def random_peers(company, country: str, source) -> list:
     return found
 
 
-async def value(ticker: str, country: str, hidden: bool, source, provider) -> dict:
-    if re.search(r"-P[A-Z]?$", ticker):
-        raise MarketDataError("a preferred share, so its price isn't the company's value")
+async def value(ticker: str, country: str, source, provider) -> dict:
     company = await asyncio.to_thread(source.fetch, ticker)
     now, old = load_assumptions(), before()
     if company.currency not in now.dcf.terminal_growth:
         raise MarketDataError(f"reports in {company.currency}")
     fin, size = financials_from_market(company), unit_for(company.currency)[1]
+    checks = validate(fin, now.validation)  # DealLens turns these companies away too
+    if not checks.ok:
+        raise MarketDataError("; ".join(checks.errors))
     market, revenue = load_market(company.currency), fin.revenue * size
     cap = company.market_cap * get_rate(company.price_currency, company.currency) / size
 
-    def score(peers, assumptions) -> dict:
+    def candidate(c):
+        return build_candidate(PeerIdea(ticker=c.ticker, name=c.name, why_similar=""), c, fin.currency, revenue, get_rate)
+
+    def score(peers, assumptions, fin=fin) -> dict:
         v = value_company(fin, peers, assumptions, market)
         out = {"peers": [p.ticker for p in peers.selected], "confidence": v.confidence.value}
         for name in ("comps", "dcf", "blended"):
@@ -110,17 +116,20 @@ async def value(ticker: str, country: str, hidden: bool, source, provider) -> di
     used = provider.tokens
     result = {"ticker": ticker, "name": company.name, "country": country, "industry": company.industry, "market": cap, "flags": fin.flags}
     peers = await find_peers(fin, revenue, provider, source, get_rate, now)
-    result["now"], result["before"] = score(peers, now), score(peers, old)
+    result["now"] = score(peers, now)
+    suggested = [p.ticker for p in peers.selected] + [p.ticker for p in peers.excluded]
+    known = [with_leases(source.fetch(t)) for t in suggested if t in source._companies]
+    old_fin = financials_from_market(with_leases(company))
+    old_peers = filter_peers(old_fin, [candidate(c) for c in known if c.company_id != company.company_id], old)
+    result["before"] = score(old_peers, old, old_fin)
     others = await asyncio.to_thread(random_peers, company, country, source)
-    candidates = [build_candidate(PeerIdea(ticker=c.company_id, name=c.name, why_similar=""), c, fin.currency, revenue, get_rate) for c in others]
+    candidates = [candidate(c) for c in others]
     result["random"] = score(filter_peers(fin, candidates, now), now)
     multiples = [c.peer.ev_ebitda for c in candidates if c.peer.ev_ebitda]
     claims = (fin.total_debt or 0) - (fin.cash or 0) + (fin.minority_interest or 0)
     result["industry_multiple"] = median(multiples) * fin.ebitda - claims if multiples and (fin.ebitda or 0) > 0 else None
-    if hidden:
-        blind = await find_peers(hide_name(fin, ticker), revenue, provider, source, get_rate, now)
-        blind.selected = [p for p in blind.selected if company_id(p.name) != company.company_id]
-        result["name_hidden"] = score(blind, now)
+    ev = result["now"]["comps"] and result["now"]["comps"] + claims
+    result["hard"] = (fin.ebitda or 0) < 0.10 * fin.revenue or not ev or claims > 0.20 * ev
     result["tokens"] = provider.tokens - used
     return result
 
@@ -130,13 +139,15 @@ def load() -> dict:
 
 
 async def main() -> None:
-    done, picks = load(), json.loads((FOLDER / "companies.json").read_text(encoding="utf-8"))
+    done, picks = load(), json.loads(FILE.read_text(encoding="utf-8"))
     if done["version"] != fingerprint():
         raise SystemExit("The valuation changed after this test began. Mixing the two would make the score meaningless.")
     source, provider = YahooSource(), make_provider()
-    for country, lists in picks.items():
+    # The order doesn't change who is tested, only who goes first: --first US
+    first = sys.argv[sys.argv.index("--first") + 1] if "--first" in sys.argv else None
+    for country, lists in sorted(picks.items(), key=lambda p: p[0] != first):
         good = 0
-        for i, pick in enumerate(lists["test"] + lists["spare"]):
+        for pick in lists["test"] + lists["spare"]:
             ticker = pick["ticker"]
             if good == len(lists["test"]):
                 break
@@ -144,7 +155,7 @@ async def main() -> None:
                 continue
             if ticker not in done["companies"]:
                 try:
-                    done["companies"][ticker] = await value(ticker, country, i < HIDDEN_PER_COUNTRY, source, provider)
+                    done["companies"][ticker] = await value(ticker, country, source, provider)
                 except MarketDataError as e:
                     done["left_out"][ticker] = str(e)
                 except LLMError as e:
@@ -163,7 +174,9 @@ def miss(estimate: float | None, market: float) -> float | None:
 
 
 def report() -> None:
-    rows = list(load()["companies"].values())
+    finished = RESULTS if RESULTS.exists() else max(FOLDER.glob("results_[0-9].json"))
+    print(f"Results from {finished.name}")
+    rows = list(json.loads(finished.read_text(encoding="utf-8"))["companies"].values())
     ways = {
         "DealLens now": lambda r: r["now"]["blended"],
         "DealLens before": lambda r: r["before"]["blended"],
@@ -188,10 +201,15 @@ def report() -> None:
     print("\nBy confidence")
     for level in ("High", "Medium", "Low"):
         line(level, [r for r in rows if r["now"]["confidence"] == level], ways["DealLens now"])
-    print("\nThe same companies with the name shown and hidden")
-    both = [r for r in rows if "name_hidden" in r]
-    line("Name shown", both, ways["DealLens now"])
-    line("Name hidden", both, lambda r: r["name_hidden"]["blended"])
+    hard = [r for r in rows if r.get("hard")]
+    print(f"\nHeavy debt or thin profit: {len(hard)} companies")
+    for name in ("DealLens now", "DealLens before"):
+        line(name, hard, ways[name])
+    both = [r for r in rows if r["now"]["blended"] is not None and r["before"]["blended"] is not None]
+    print(f"\nOnly the {len(both)} companies valued both ways")
+    for name in ("DealLens now", "DealLens before", "Industry's middle multiple"):
+        line(name, both, ways[name])
+    print("\nCan't be valued:", ", ".join(r["ticker"] for r in rows if r["now"]["blended"] is None) or "none")
 
 
 if __name__ == "__main__":
