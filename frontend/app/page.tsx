@@ -7,7 +7,7 @@ import { Badge, ErrorNote, Spinner } from "@/components/ui";
 import { call, money, verdictTone, type Currency, type RunRow } from "@/lib/api";
 
 const EXAMPLES = ["TCS.NS", "INFY.NS", "MSFT", "NKE"];
-const SHOWN = 8;
+const SHOWN = 5;
 
 export default function Home() {
   const router = useRouter();
@@ -206,7 +206,7 @@ export default function Home() {
       </section>
 
       <section className="relative mx-auto max-w-4xl px-5 pb-20">
-        <h2 className="mb-4 text-lg font-semibold tracking-[-0.02em]">Past runs</h2>
+        <h2 className="mb-4 text-lg font-semibold tracking-[-0.02em]">Recent runs</h2>
         <div className="card divide-y divide-line overflow-hidden">
           {runs === null && <div className="flex justify-center p-8 text-soft"><Spinner /></div>}
           {runs?.length === 0 && <p className="p-8 text-center text-sm text-dim">Your runs will show up here.</p>}
@@ -242,9 +242,9 @@ export default function Home() {
               </span>
             </Link>
           ))}
-          {runs && useful && runs.length > useful.length && !all && (
-            <button onClick={() => setAll(true)} className="w-full py-3 text-[13px] text-soft hover:bg-raised hover:text-ink">
-              Show all {runs.length}
+          {runs && useful && runs.length > useful.length && (
+            <button onClick={() => setAll(!all)} className="w-full py-3 text-[13px] text-soft hover:bg-raised hover:text-ink">
+              {all ? "Show only recent runs" : "Show older runs"}
             </button>
           )}
         </div>
