@@ -110,7 +110,7 @@ class DoubtSettings(Model):
     growth_above: float
     growth_below: float
     typical_error: dict[Literal["High", "Medium", "Low"], float] = Field(
-        description="Half of the study companies missed the market by less than this"
+        description="Half of the tested companies missed the market by less than this"
     )
 
 
@@ -523,7 +523,7 @@ class Valuation(Model):
     ml_model: Range | None = None
     blended: Range | None
     confidence: Confidence
-    typical_error: float | None = Field(default=None, description="0.3 means half of the study companies with this confidence missed the market by less than 30%")
+    typical_error: float | None = Field(default=None, description="0.3 means half of the tested companies with this confidence missed the market by less than 30%")
     warnings: list[str] = []
 
 

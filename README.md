@@ -95,9 +95,37 @@ Run the tests, which need no internet or API key:
 | `frontend/` | Next.js, React, TypeScript and Tailwind |
 | `config/` | Valuation settings and market rates |
 | `prompts/` | Instructions given to the AI |
+| `evals/` | The accuracy test and its results |
 | `tests/` | Tests, including an Excel sheet the engine is checked against |
 
+## How accurate is it?
+
+Tested on Dec 27, 2026 on 30 companies drawn at random (15 Indian, 15 US), none of them used while building DealLens. The rules were fixed first and each company counted once. The yardstick is the stock market price, which isn't always right either.
+
+| Method | Middle miss | Within 25% of the market |
+|---|---|---|
+| **DealLens** | 44% | 12 of 30 |
+| DealLens before the last changes | 44% | 13 of 30 |
+| Random companies from the same industry instead of the AI's picks | 47% | 9 of 30 |
+| Just the industry's middle multiple | 41% | 10 of 27 |
+
+- **It doesn't clearly beat simply using the industry's middle multiple.** With 30 companies, small differences between the rows are mostly chance.
+- **India went better than the US:** a middle miss of 18% against 73%.
+- **The confidence rating works.** High or Medium: 9 of 11 were within 25%. Low: 3 of 19. Don't rely on a Low value.
+- **Worst cases:** companies with heavy debt or almost no profit. Two came out below zero.
+- **PDF reading:** 21 of 24 figures from 4 real reports matched Yahoo within 1%. One of the others was a row the AI had skipped.
+
+Not tested yet: how many real risks the AI finds.
+
+Show the full results:
+
+```powershell
+.venv\Scripts\python.exe -m evals.run --report
+```
+
 ## Known limits
+
+- Values for US companies, heavy debt and thin profit are often far off. See above.
 
 - Results depend on which similar companies the AI picks, and those can change between runs.
 - The cash flow method comes out far below the market price for some Indian companies.
@@ -107,7 +135,7 @@ Run the tests, which need no internet or API key:
 
 ## Planned
 
-- Measuring how good the results are
+- Better values for companies with heavy debt or little profit
 - A machine learning model for valuation multiples
 
 DealLens is a learning project, not investment advice.

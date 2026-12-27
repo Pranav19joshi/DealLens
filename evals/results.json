@@ -1,0 +1,1726 @@
+{
+ "version": "26b9bc8d64f1",
+ "companies": {
+  "DBCORP.NS": {
+   "ticker": "DBCORP.NS",
+   "name": "D. B. Corp Limited",
+   "country": "IN",
+   "industry": "Publishing",
+   "market": 2460.1423872,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "JAGRAN.NS",
+     "ZEEL.NS",
+     "SUNTV.NS",
+     "NWSA",
+     "TME"
+    ],
+    "confidence": "Low",
+    "comps": 4888.933436790747,
+    "dcf": 4374.095005692187,
+    "blended": 4734.481907461179
+   },
+   "before": {
+    "peers": [
+     "JAGRAN.NS",
+     "ZEEL.NS",
+     "SUNTV.NS",
+     "NWSA",
+     "TME"
+    ],
+    "confidence": "Low",
+    "comps": 5525.135377178945,
+    "dcf": 4189.863158950583,
+    "blended": 4991.0264898876
+   },
+   "random": {
+    "peers": [
+     "navneeteducationlimited",
+     "mpslimited"
+    ],
+    "confidence": "Low",
+    "comps": 5984.456896788641,
+    "dcf": 5267.08099783412,
+    "blended": 5769.244127102284
+   },
+   "industry_multiple": 6013.106514413473,
+   "name_hidden": {
+    "peers": [
+     "JAGRAN.NS",
+     "ZEEL.NS",
+     "SUNTV.NS",
+     "NWSA",
+     "NYT"
+    ],
+    "confidence": "Low",
+    "comps": 5341.157022479091,
+    "dcf": 4271.625651842176,
+    "blended": 5020.297611288017
+   },
+   "tokens": 3967
+  },
+  "POWERGRID.NS": {
+   "ticker": "POWERGRID.NS",
+   "name": "Power Grid Corporation of India Limited",
+   "country": "IN",
+   "industry": "Utilities - Regulated Electric",
+   "market": 249070.1709312,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "NHPC.NS",
+     "RPOWER.NS",
+     "NTPC.NS",
+     "SJVN.NS",
+     "TATAPOWER.NS",
+     "POWERMECH.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 243638.218069246,
+    "dcf": 309059.82499294856,
+    "blended": 263264.7001463568
+   },
+   "before": {
+    "peers": [
+     "NHPC.NS",
+     "RPOWER.NS",
+     "NTPC.NS",
+     "SJVN.NS",
+     "TATAPOWER.NS",
+     "POWERMECH.NS"
+    ],
+    "confidence": "High",
+    "comps": 300039.08311156544,
+    "dcf": 290590.50928354217,
+    "blended": 296259.65358035616
+   },
+   "random": {
+    "peers": [
+     "ntpclimited",
+     "gujaratindustriespowercompanylimited",
+     "nlcindialimited",
+     "cesclimited"
+    ],
+    "confidence": "Low",
+    "comps": 178025.04715716562,
+    "dcf": 365084.3573372287,
+    "blended": 234142.84021118458
+   },
+   "industry_multiple": 203881.98229181985,
+   "name_hidden": {
+    "peers": [
+     "NHPC.NS",
+     "SJVN.NS",
+     "TATAPOWER.NS",
+     "RELINFRA.NS",
+     "NG.L"
+    ],
+    "confidence": "Low",
+    "comps": 373508.67487261945,
+    "dcf": 304423.3206774533,
+    "blended": 352783.0686140696
+   },
+   "tokens": 3811
+  },
+  "CMLL.NS": {
+   "ticker": "CMLL.NS",
+   "name": "Caliber Mining and Logistics Limited",
+   "country": "IN",
+   "industry": "Thermal Coal",
+   "market": 3532.2535936,
+   "flags": [],
+   "now": {
+    "peers": [
+     "JSWSTEEL.NS",
+     "VEDL.NS",
+     "JINDALSTEL.NS",
+     "SAIL.NS",
+     "ADANIENT.NS",
+     "ADANIPORTS.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 4882.077078747319,
+    "dcf": 2501.289711457455,
+    "blended": 4167.84086856036
+   },
+   "before": {
+    "peers": [
+     "JSWSTEEL.NS",
+     "VEDL.NS",
+     "JINDALSTEL.NS",
+     "SAIL.NS",
+     "ADANIENT.NS",
+     "ADANIPORTS.NS"
+    ],
+    "confidence": "Low",
+    "comps": 4378.680092425147,
+    "dcf": 2327.3834465079376,
+    "blended": 3558.1614340582637
+   },
+   "random": {
+    "peers": [
+     "gmrpowerandurbaninfralimited",
+     "coalindialimited",
+     "refexindustrieslimited",
+     "adanienterpriseslimited",
+     "gujaratmineraldevelopmentcorporationlimited"
+    ],
+    "confidence": "Low",
+    "comps": 3120.1914507843426,
+    "dcf": 1526.291419012939,
+    "blended": 2642.0214412529217
+   },
+   "industry_multiple": 3048.7648674327925,
+   "name_hidden": {
+    "peers": [
+     "JSWSTEEL.NS",
+     "VEDL.NS",
+     "NMDC.NS",
+     "JINDALSTEL.NS",
+     "ADANIENT.NS",
+     "ADANIPORTS.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 4882.077078747319,
+    "dcf": 2349.1642707164287,
+    "blended": 4122.203236338052
+   },
+   "tokens": 3260
+  },
+  "THANGAMAYL.NS": {
+   "ticker": "THANGAMAYL.NS",
+   "name": "Thangamayil Jewellery Limited",
+   "country": "IN",
+   "industry": "Luxury Goods",
+   "market": 10661.7544704,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "TITAN.NS",
+     "PCJEWELLER.NS",
+     "TBZ.NS",
+     "SIG",
+     "1929.HK",
+     "CFRUY"
+    ],
+    "confidence": "Low",
+    "comps": 9516.839666742822,
+    "dcf": 13878.565266726597,
+    "blended": 10825.357346737954
+   },
+   "before": {
+    "peers": [
+     "TITAN.NS",
+     "PCJEWELLER.NS",
+     "TBZ.NS",
+     "SIG",
+     "1929.HK",
+     "CFRUY"
+    ],
+    "confidence": "Low",
+    "comps": 7589.963946603271,
+    "dcf": 13076.418210465406,
+    "blended": 9784.545652148125
+   },
+   "random": {
+    "peers": [
+     "skygoldanddiamondslimited",
+     "shringarhouseofmangalsutralimited",
+     "lalithaajewellerymartlimited",
+     "pngadgiljewellerslimited",
+     "pcjewellerlimited",
+     "bluestonejewelleryandlifestylelimited"
+    ],
+    "confidence": "Low",
+    "comps": 9509.562667583334,
+    "dcf": 18454.726100030573,
+    "blended": 12193.111697317505
+   },
+   "industry_multiple": 7589.963946603271,
+   "name_hidden": {
+    "peers": [
+     "TITAN.NS",
+     "PCJEWELLER.NS",
+     "TBZ.NS",
+     "SIG",
+     "PNDORA.CO",
+     "LVMUY"
+    ],
+    "confidence": "Low",
+    "comps": 6946.653492355885,
+    "dcf": 13746.827819332206,
+    "blended": 8986.705790448781
+   },
+   "tokens": 3635
+  },
+  "JSWSTEEL.NS": {
+   "ticker": "JSWSTEEL.NS",
+   "name": "JSW Steel Limited",
+   "country": "IN",
+   "industry": "Steel",
+   "market": 319739.9465984,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year",
+    "Operating income and EBIT are far apart: one-off items or bad data"
+   ],
+   "now": {
+    "peers": [
+     "JINDALSTEL.NS",
+     "TATASTEEL.NS",
+     "JSL.NS",
+     "SAIL.NS",
+     "TATAPOWER.NS",
+     "JSWINFRA.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 352998.3193339003,
+    "dcf": 307883.1965009071,
+    "blended": 339463.7824840023
+   },
+   "before": {
+    "peers": [
+     "JINDALSTEL.NS",
+     "TATASTEEL.NS",
+     "JSL.NS",
+     "SAIL.NS",
+     "TATAPOWER.NS",
+     "JSWINFRA.NS"
+    ],
+    "confidence": "High",
+    "comps": 345279.2575372324,
+    "dcf": 288441.5237337491,
+    "blended": 322544.1640158391
+   },
+   "random": {
+    "peers": [
+     "steelauthorityofindialimited",
+     "godawaripowerispatlimited",
+     "steelcastlimited",
+     "welspuncorplimited",
+     "lloydsenterpriseslimited",
+     "aonesteelsindialimited"
+    ],
+    "confidence": "Low",
+    "comps": 521889.64513271174,
+    "dcf": 311095.2225665703,
+    "blended": 458651.3183628693
+   },
+   "industry_multiple": 386329.9134306763,
+   "name_hidden": {
+    "peers": [
+     "JINDALSTEL.NS",
+     "TATASTEEL.NS",
+     "SAIL.NS",
+     "ASHOKLEY.NS",
+     "KIRLOSIND.NS"
+    ],
+    "confidence": "Low",
+    "comps": 221545.8565441285,
+    "dcf": 339060.3016907464,
+    "blended": 256800.1900881139
+   },
+   "tokens": 4096
+  },
+  "OFSS.NS": {
+   "ticker": "OFSS.NS",
+   "name": "Oracle Financial Services Software Limited",
+   "country": "IN",
+   "industry": "Software - Infrastructure",
+   "market": 81503.0665216,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "HCLTECH.NS",
+     "TCS.NS",
+     "MPHASIS.NS",
+     "LTTS.NS",
+     "INFY.NS",
+     "TECHM.NS",
+     "WIPRO.NS"
+    ],
+    "confidence": "High",
+    "comps": 63151.03601509188,
+    "dcf": 81299.57810264605,
+    "blended": 68595.59864135813
+   },
+   "before": {
+    "peers": [
+     "HCLTECH.NS",
+     "TCS.NS",
+     "MPHASIS.NS",
+     "LTTS.NS",
+     "INFY.NS",
+     "TECHM.NS",
+     "WIPRO.NS"
+    ],
+    "confidence": "High",
+    "comps": 62293.86312520491,
+    "dcf": 77300.05330413391,
+    "blended": 68296.3391967765
+   },
+   "random": {
+    "peers": [
+     "jioplatformslimited",
+     "ceinfosystemslimited",
+     "newgensoftwaretechnologieslimited",
+     "seshaasaitechnologieslimited",
+     "pinelabslimited",
+     "fractalanalyticslimited"
+    ],
+    "confidence": "High",
+    "comps": 82732.77594175132,
+    "dcf": 66594.8451094528,
+    "blended": 77891.39669206175
+   },
+   "industry_multiple": 86496.96015753578,
+   "tokens": 1803
+  },
+  "PATANJALI.NS": {
+   "ticker": "PATANJALI.NS",
+   "name": "Patanjali Foods Limited",
+   "country": "IN",
+   "industry": "Packaged Foods",
+   "market": 32354.9069312,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "TATACONSUM.NS",
+     "BRITANNIA.NS",
+     "MARICO.NS",
+     "DABUR.NS",
+     "BATAINDIA.NS",
+     "HINDUNILVR.NS",
+     "NESTLEIND.NS",
+     "COLPAL.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 55888.97384188592,
+    "dcf": 15628.39290467863,
+    "blended": 43810.799560723724
+   },
+   "before": {
+    "peers": [
+     "TATACONSUM.NS",
+     "BRITANNIA.NS",
+     "MARICO.NS",
+     "DABUR.NS",
+     "BATAINDIA.NS",
+     "HINDUNILVR.NS",
+     "NESTLEIND.NS",
+     "COLPAL.NS"
+    ],
+    "confidence": "Low",
+    "comps": 55273.106687977604,
+    "dcf": 14661.947177658376,
+    "blended": 39028.64288384991
+   },
+   "random": {
+    "peers": [
+     "heritagefoodslimited",
+     "bikajifoodsinternationallimited",
+     "avantifeedslimited",
+     "vadilalindustrieslimited",
+     "adffoodslimited",
+     "krbllimited"
+    ],
+    "confidence": "Medium",
+    "comps": 30044.915043658224,
+    "dcf": 14586.658755285896,
+    "blended": 25407.438157146524
+   },
+   "industry_multiple": 31496.01337325783,
+   "tokens": 2076
+  },
+  "SUPRIYA.NS": {
+   "ticker": "SUPRIYA.NS",
+   "name": "Supriya Lifescience Limited",
+   "country": "IN",
+   "industry": "Biotechnology",
+   "market": 5286.9206016,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "LUPIN.NS",
+     "TORNTPHARM.NS",
+     "GRANULES.NS",
+     "SUNPHARMA.NS",
+     "DIVISLAB.NS",
+     "ALKEM.NS",
+     "BIOCON.NS"
+    ],
+    "confidence": "High",
+    "comps": 6749.877240256685,
+    "dcf": 4710.69799559031,
+    "blended": 6138.123466856772
+   },
+   "before": {
+    "peers": [
+     "LUPIN.NS",
+     "TORNTPHARM.NS",
+     "GRANULES.NS",
+     "SUNPHARMA.NS",
+     "DIVISLAB.NS",
+     "ALKEM.NS",
+     "BIOCON.NS"
+    ],
+    "confidence": "High",
+    "comps": 6239.206368095062,
+    "dcf": 4477.351352033672,
+    "blended": 5534.464361670506
+   },
+   "random": {
+    "peers": [
+     "anthembioscienceslimited",
+     "bioconlimited",
+     "onesourcespecialtypharmalimited",
+     "bluejethealthcarelimited",
+     "panaceabioteclimited",
+     "concordbiotechlimited"
+    ],
+    "confidence": "Medium",
+    "comps": 11470.975864245207,
+    "dcf": 3331.282589401595,
+    "blended": 9029.067881792123
+   },
+   "industry_multiple": 11362.68131431854,
+   "tokens": 1714
+  },
+  "DOMS.NS": {
+   "ticker": "DOMS.NS",
+   "name": "DOMS Industries Limited",
+   "country": "IN",
+   "industry": "Business Equipment & Supplies",
+   "market": 13570.51904,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "AARTIIND.NS",
+     "BOROLTD.NS",
+     "JKPAPER.NS",
+     "NWL",
+     "IP"
+    ],
+    "confidence": "Low",
+    "comps": 3896.0179955662743,
+    "dcf": 3996.2940524327487,
+    "blended": 3926.100812626217
+   },
+   "before": {
+    "peers": [
+     "AARTIIND.NS",
+     "BOROLTD.NS",
+     "JKPAPER.NS",
+     "NWL",
+     "IP"
+    ],
+    "confidence": "Low",
+    "comps": 3136.885864628037,
+    "dcf": 3784.3459309169843,
+    "blended": 3395.869891143616
+   },
+   "random": {
+    "peers": [
+     "flairwritingindustrieslimited"
+    ],
+    "confidence": "Low",
+    "comps": 4243.648683333071,
+    "dcf": 2740.014848395553,
+    "blended": 3792.5585328518155
+   },
+   "industry_multiple": 3950.8172530272595,
+   "tokens": 1736
+  },
+  "MPSLTD.NS": {
+   "ticker": "MPSLTD.NS",
+   "name": "MPS Limited",
+   "country": "IN",
+   "industry": "Publishing",
+   "market": 3289.088,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "INFY.NS",
+     "WIPRO.NS",
+     "HCLTECH.NS",
+     "NAVNETEDUL.NS",
+     "APTECHT.NS",
+     "PSON.L"
+    ],
+    "confidence": "Medium",
+    "comps": 2672.9397462994634,
+    "dcf": 3524.5114399802005,
+    "blended": 2928.4112544036843
+   },
+   "before": {
+    "peers": [
+     "INFY.NS",
+     "WIPRO.NS",
+     "HCLTECH.NS",
+     "NAVNETEDUL.NS",
+     "APTECHT.NS",
+     "PSON.L"
+    ],
+    "confidence": "Medium",
+    "comps": 2637.302128938826,
+    "dcf": 3350.122893038694,
+    "blended": 2922.430434578773
+   },
+   "random": {
+    "peers": [
+     "dbcorplimited",
+     "navneeteducationlimited"
+    ],
+    "confidence": "Low",
+    "comps": 2080.6899831713026,
+    "dcf": 3045.355756871187,
+    "blended": 2370.089715281268
+   },
+   "industry_multiple": 1926.5607095140329,
+   "tokens": 1969
+  },
+  "CLEANMAX.NS": {
+   "ticker": "CLEANMAX.NS",
+   "name": "Clean Max Enviro Energy Solutions Limited",
+   "country": "IN",
+   "industry": "Utilities - Renewable",
+   "market": 14771.2557056,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "ADANIGREEN.NS",
+     "NTPC.NS",
+     "ACMESOLAR.NS",
+     "SUZLON.NS",
+     "TATAPOWER.NS",
+     "NEE"
+    ],
+    "confidence": "Low",
+    "comps": 7849.039676855282,
+    "dcf": null,
+    "blended": 7849.039676855282
+   },
+   "before": {
+    "peers": [
+     "ADANIGREEN.NS",
+     "NTPC.NS",
+     "ACMESOLAR.NS",
+     "SUZLON.NS",
+     "TATAPOWER.NS",
+     "NEE"
+    ],
+    "confidence": "Medium",
+    "comps": 8258.400620658555,
+    "dcf": null,
+    "blended": 8258.400620658555
+   },
+   "random": {
+    "peers": [
+     "nhpclimited",
+     "sjvnlimited",
+     "ntpcgreenenergylimited",
+     "inoxgreenenergyserviceslimited",
+     "junipergreenenergylimited",
+     "adanigreenenergylimited"
+    ],
+    "confidence": "Low",
+    "comps": 26963.404227833864,
+    "dcf": null,
+    "blended": 26963.404227833864
+   },
+   "industry_multiple": 15491.474998778227,
+   "tokens": 1905
+  },
+  "GMRP&UI.NS": {
+   "ticker": "GMRP&UI.NS",
+   "name": "GMR Power And Urban Infra Limited",
+   "country": "IN",
+   "industry": "Thermal Coal",
+   "market": 6697.2254208,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "LT.NS",
+     "VEDL.NS",
+     "IRB.NS",
+     "GAIL.NS",
+     "NHPC.NS",
+     "POWERGRID.NS"
+    ],
+    "confidence": "Low",
+    "comps": 13863.232425949049,
+    "dcf": 12135.57736125261,
+    "blended": 13344.935906540117
+   },
+   "before": {
+    "peers": [
+     "LT.NS",
+     "VEDL.NS",
+     "IRB.NS",
+     "GAIL.NS",
+     "NHPC.NS",
+     "POWERGRID.NS"
+    ],
+    "confidence": "High",
+    "comps": 10916.011350559558,
+    "dcf": 11141.475816125581,
+    "blended": 11006.197136785968
+   },
+   "random": {
+    "peers": [
+     "caliberminingandlogisticslimited",
+     "coalindialimited",
+     "refexindustrieslimited",
+     "adanienterpriseslimited",
+     "gujaratmineraldevelopmentcorporationlimited"
+    ],
+    "confidence": "Low",
+    "comps": 8198.600873972213,
+    "dcf": 6167.018016881259,
+    "blended": 7589.126016844926
+   },
+   "industry_multiple": 8490.473236186583,
+   "tokens": 1701
+  },
+  "KITEX.NS": {
+   "ticker": "KITEX.NS",
+   "name": "Kitex Garments Limited",
+   "country": "IN",
+   "industry": "Apparel Manufacturing",
+   "market": 3336.63744,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year",
+    "Operating income and EBIT are far apart: one-off items or bad data"
+   ],
+   "now": {
+    "peers": [
+     "NAHARSPING.NS",
+     "TRIDENT.NS",
+     "VTL.NS",
+     "ABFRL.NS",
+     "KPRMILL.NS",
+     "PAGEIND.NS"
+    ],
+    "confidence": "Low",
+    "comps": -588.8732822198339,
+    "dcf": null,
+    "blended": -588.8732822198339
+   },
+   "before": {
+    "peers": [
+     "NAHARSPING.NS",
+     "TRIDENT.NS",
+     "VTL.NS",
+     "ABFRL.NS",
+     "KPRMILL.NS",
+     "PAGEIND.NS"
+    ],
+    "confidence": "High",
+    "comps": -417.35329216567436,
+    "dcf": null,
+    "blended": -417.35329216567436
+   },
+   "random": {
+    "peers": [
+     "gokaldasexportslimited",
+     "pearlglobalindustrieslimited",
+     "raymondlifestylelimited",
+     "adityabirlafashionandretaillimited",
+     "pageindustrieslimited",
+     "vedantfashionslimited"
+    ],
+    "confidence": "Low",
+    "comps": -369.66812095557486,
+    "dcf": null,
+    "blended": -369.66812095557486
+   },
+   "industry_multiple": -149.6155035945635,
+   "tokens": 1705
+  },
+  "PIIND.NS": {
+   "ticker": "PIIND.NS",
+   "name": "PI Industries Limited",
+   "country": "IN",
+   "industry": "Agricultural Inputs",
+   "market": 19388.0457216,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "DEEPAKNTR.NS",
+     "SRF.NS",
+     "PIDILITIND.NS",
+     "UPL.NS",
+     "AARTIIND.NS",
+     "COROMANDEL.NS"
+    ],
+    "confidence": "High",
+    "comps": 23492.19017969536,
+    "dcf": 12929.227667984002,
+    "blended": 20323.30142618195
+   },
+   "before": {
+    "peers": [
+     "DEEPAKNTR.NS",
+     "SRF.NS",
+     "PIDILITIND.NS",
+     "UPL.NS",
+     "AARTIIND.NS",
+     "COROMANDEL.NS"
+    ],
+    "confidence": "Low",
+    "comps": 24109.619020665705,
+    "dcf": 12406.5633978189,
+    "blended": 19428.396771526983
+   },
+   "random": {
+    "peers": [
+     "sumitomochemicalindialimited",
+     "bayercropsciencelimited",
+     "paradeepphosphateslimited",
+     "kaveriseedcompanylimited",
+     "rashtriyachemicalsandfertilizerslimited",
+     "gspcropsciencelimited"
+    ],
+    "confidence": "High",
+    "comps": 18640.14949617981,
+    "dcf": 15022.176286146187,
+    "blended": 17554.757533169723
+   },
+   "industry_multiple": 20521.45597864461,
+   "tokens": 1705
+  },
+  "PREMIERENE.NS": {
+   "ticker": "PREMIERENE.NS",
+   "name": "Premier Energies Limited",
+   "country": "IN",
+   "industry": "Solar",
+   "market": 31760.2267136,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "M&M.NS",
+     "STLTECH.NS",
+     "RELIANCE.NS",
+     "SUZLON.NS",
+     "TATAPOWER.NS",
+     "ADANIGREEN.NS"
+    ],
+    "confidence": "Medium",
+    "comps": 42786.24300454421,
+    "dcf": 44988.83315385872,
+    "blended": 43447.020049338564
+   },
+   "before": {
+    "peers": [
+     "M&M.NS",
+     "STLTECH.NS",
+     "RELIANCE.NS",
+     "SUZLON.NS",
+     "TATAPOWER.NS",
+     "ADANIGREEN.NS"
+    ],
+    "confidence": "High",
+    "comps": 34599.17486821451,
+    "dcf": 42564.26992444309,
+    "blended": 37785.212890705945
+   },
+   "random": {
+    "peers": [
+     "borosilrenewableslimited",
+     "fujiyamapowersystemslimited",
+     "sterlingandwilsonrenewableenergylimited",
+     "waareeenergieslimited",
+     "vikramsolarlimited",
+     "websolenergysystemlimited"
+    ],
+    "confidence": "Medium",
+    "comps": 24410.869976313326,
+    "dcf": 41518.24318649363,
+    "blended": 29543.081939367417
+   },
+   "industry_multiple": 22732.19850981533,
+   "tokens": 1936
+  },
+  "EXTR": {
+   "ticker": "EXTR",
+   "name": "Extreme Networks, Inc.",
+   "country": "US",
+   "industry": "Communication Equipment",
+   "market": 4327.987712,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth"
+   ],
+   "now": {
+    "peers": [
+     "CIEN",
+     "CSCO",
+     "HPE",
+     "FTNT",
+     "DELL",
+     "ANET"
+    ],
+    "confidence": "Low",
+    "comps": 3060.395816843601,
+    "dcf": 1310.0892390729216,
+    "blended": 2535.303843512397
+   },
+   "before": {
+    "peers": [
+     "CIEN",
+     "CSCO",
+     "HPE",
+     "FTNT",
+     "DELL",
+     "ANET"
+    ],
+    "confidence": "Low",
+    "comps": 3253.8835140651095,
+    "dcf": 1251.5658850790549,
+    "blended": 2452.9564624706873
+   },
+   "random": {
+    "peers": [
+     "harmonicinc",
+     "digiinternationalinc",
+     "motorolasolutionsinc",
+     "viasatinc",
+     "hewlettpackardenterprisecompany"
+    ],
+    "confidence": "Low",
+    "comps": 1463.5110081197752,
+    "dcf": 1424.7490686698013,
+    "blended": 1451.882426284783
+   },
+   "industry_multiple": 1749.155282149342,
+   "name_hidden": {
+    "peers": [
+     "FJTSY",
+     "CSCO",
+     "HPE",
+     "FTNT",
+     "ANET"
+    ],
+    "confidence": "Low",
+    "comps": 2512.636883550446,
+    "dcf": 1457.495410529769,
+    "blended": 2196.094441644243
+   },
+   "tokens": 3751
+  },
+  "IMCR": {
+   "ticker": "IMCR",
+   "name": "Immunocore Holdings plc",
+   "country": "US",
+   "industry": "Biotechnology",
+   "market": 1502.894464,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Operating income and EBIT are far apart: one-off items or bad data"
+   ],
+   "now": {
+    "peers": [
+     "GILD",
+     "AZN.L"
+    ],
+    "confidence": "Low",
+    "comps": 3117.313312798527,
+    "dcf": null,
+    "blended": 3117.313312798527
+   },
+   "before": {
+    "peers": [
+     "GILD",
+     "AZN.L"
+    ],
+    "confidence": "Low",
+    "comps": 3045.5112022935496,
+    "dcf": null,
+    "blended": 3045.5112022935496
+   },
+   "random": {
+    "peers": [
+     "nurixtherapeuticsinc"
+    ],
+    "confidence": "Low",
+    "comps": 1037.078837957653,
+    "dcf": null,
+    "blended": 1037.078837957653
+   },
+   "industry_multiple": null,
+   "name_hidden": {
+    "peers": [
+     "AZN",
+     "REGN",
+     "KNSA",
+     "GILD"
+    ],
+    "confidence": "Low",
+    "comps": 3150.9558138287316,
+    "dcf": null,
+    "blended": 3150.9558138287316
+   },
+   "tokens": 3357
+  },
+  "GFI": {
+   "ticker": "GFI",
+   "name": "Gold Fields Limited",
+   "country": "US",
+   "industry": "Gold",
+   "market": 32376.635392,
+   "flags": [],
+   "now": {
+    "peers": [
+     "EGO",
+     "KGC",
+     "RGLD",
+     "SSRM",
+     "WPM",
+     "FNV"
+    ],
+    "confidence": "Low",
+    "comps": 62718.487193930065,
+    "dcf": 149007.52253848358,
+    "blended": 88605.19779729613
+   },
+   "before": {
+    "peers": [
+     "EGO",
+     "KGC",
+     "RGLD",
+     "SSRM",
+     "WPM",
+     "FNV"
+    ],
+    "confidence": "Low",
+    "comps": 60189.278106665915,
+    "dcf": 143610.82463021777,
+    "blended": 93557.89671608666
+   },
+   "random": {
+    "peers": [
+     "auramineralsinc",
+     "royalgoldinc",
+     "panamericansilvercorp",
+     "agnicoeaglemineslimited",
+     "harmonygoldminingcompanylimited",
+     "franconevadacorporation"
+    ],
+    "confidence": "Low",
+    "comps": 46274.3123994776,
+    "dcf": 133463.70318997395,
+    "blended": 72431.12963662652
+   },
+   "industry_multiple": 32514.64206404433,
+   "name_hidden": {
+    "peers": [
+     "HL",
+     "BTG",
+     "SCCO",
+     "RGLD",
+     "SBSW",
+     "FCX"
+    ],
+    "confidence": "Low",
+    "comps": 65198.43595972055,
+    "dcf": 120080.81477670444,
+    "blended": 81663.14960481571
+   },
+   "tokens": 3194
+  },
+  "PRKS": {
+   "ticker": "PRKS",
+   "name": "United Parks & Resorts Inc.",
+   "country": "US",
+   "industry": "Leisure",
+   "market": 1448.99264,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth"
+   ],
+   "now": {
+    "peers": [
+     "CMCSA",
+     "FUN",
+     "MTN",
+     "DIS",
+     "CDA.PA"
+    ],
+    "confidence": "Low",
+    "comps": 1928.5603787422024,
+    "dcf": 2587.4248674004803,
+    "blended": 2126.2197253396857
+   },
+   "before": {
+    "peers": [
+     "CMCSA",
+     "FUN",
+     "MTN",
+     "DIS",
+     "CDA.PA"
+    ],
+    "confidence": "Low",
+    "comps": 1856.0462549628028,
+    "dcf": 2434.4897088273065,
+    "blended": 2087.4236365086044
+   },
+   "random": {
+    "peers": [
+     "hasbroinc",
+     "planetfitnessinc",
+     "acushnetholdingscorp",
+     "mattelinc",
+     "pelotoninteractiveinc",
+     "onespaworldholdingslimited"
+    ],
+    "confidence": "Medium",
+    "comps": 2987.243099982761,
+    "dcf": 1563.6825205668438,
+    "blended": 2560.174926157986
+   },
+   "industry_multiple": 3619.999993033114,
+   "tokens": 2697
+  },
+  "LOPE": {
+   "ticker": "LOPE",
+   "name": "Grand Canyon Education, Inc.",
+   "country": "US",
+   "industry": "Education & Training Services",
+   "market": 2863.045376,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth"
+   ],
+   "now": {
+    "peers": [
+     "LRN",
+     "STRA",
+     "APEI",
+     "COUR",
+     "CHGG",
+     "PSON.L"
+    ],
+    "confidence": "Medium",
+    "comps": 2519.229967666392,
+    "dcf": 5528.337895501753,
+    "blended": 3421.9623460170005
+   },
+   "before": {
+    "peers": [
+     "LRN",
+     "STRA",
+     "APEI",
+     "COUR",
+     "CHGG",
+     "PSON.L"
+    ],
+    "confidence": "Low",
+    "comps": 2469.076640618797,
+    "dcf": 5327.071113983341,
+    "blended": 3612.2744299646147
+   },
+   "random": {
+    "peers": [
+     "laureateeducationinc",
+     "mcgrawhillinc",
+     "covistainc",
+     "strideinc",
+     "afyalimited",
+     "strategiceducationinc",
+     "youdaoinc"
+    ],
+    "confidence": "High",
+    "comps": 2631.6578650964525,
+    "dcf": 5904.544293205767,
+    "blended": 3613.523793529247
+   },
+   "industry_multiple": 2290.9618916840045,
+   "tokens": 1722
+  },
+  "ULCC": {
+   "ticker": "ULCC",
+   "name": "Frontier Group Holdings, Inc.",
+   "country": "US",
+   "industry": "Airlines",
+   "market": 1909.009408,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Cash flow figures are scaled from the last full year"
+   ],
+   "now": {
+    "peers": [
+     "JBLU",
+     "ALK",
+     "AAL",
+     "LUV",
+     "UAL",
+     "DAL"
+    ],
+    "confidence": "Low",
+    "comps": -85.30999622112768,
+    "dcf": null,
+    "blended": -85.30999622112768
+   },
+   "before": {
+    "peers": [
+     "JBLU",
+     "ALK",
+     "AAL",
+     "LUV",
+     "UAL",
+     "DAL"
+    ],
+    "confidence": "High",
+    "comps": -151.78175428712075,
+    "dcf": null,
+    "blended": -151.78175428712075
+   },
+   "random": {
+    "peers": [
+     "jetblueairwayscorporation",
+     "alaskaairgroupinc",
+     "americanairlinesgroupinc",
+     "southwestairlinesco",
+     "deltaairlinesinc",
+     "ryanairholdingsplc"
+    ],
+    "confidence": "Low",
+    "comps": 0.3034145494511904,
+    "dcf": null,
+    "blended": 0.3034145494511904
+   },
+   "industry_multiple": null,
+   "tokens": 1871
+  },
+  "PEG": {
+   "ticker": "PEG",
+   "name": "Public Service Enterprise Group Incorporated",
+   "country": "US",
+   "industry": "Utilities - Regulated Electric",
+   "market": 37677.797376,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth"
+   ],
+   "now": {
+    "peers": [
+     "EXC",
+     "ED",
+     "AEP",
+     "PPL",
+     "EIX",
+     "SO",
+     "XEL",
+     "ETR",
+     "DUK",
+     "D"
+    ],
+    "confidence": "Medium",
+    "comps": 27800.787666940298,
+    "dcf": 42178.2888144052,
+    "blended": 32114.038011179768
+   },
+   "before": {
+    "peers": [
+     "EXC",
+     "ED",
+     "AEP",
+     "PPL",
+     "EIX",
+     "SO",
+     "XEL",
+     "ETR",
+     "DUK",
+     "D"
+    ],
+    "confidence": "High",
+    "comps": 28430.481918876292,
+    "dcf": 40266.28970922428,
+    "blended": 33164.80503501549
+   },
+   "random": {
+    "peers": [
+     "cmsenergycorporation",
+     "pgecorporation",
+     "emeraincorporated",
+     "wecenergygroupinc",
+     "amerencorporation",
+     "alliantenergycorporation",
+     "evergyinc",
+     "hawaiianelectricindustriesinc"
+    ],
+    "confidence": "Medium",
+    "comps": 32486.436759721983,
+    "dcf": 41062.193189942045,
+    "blended": 35059.163688788
+   },
+   "industry_multiple": 31677.60489780661,
+   "tokens": 1707
+  },
+  "INGM": {
+   "ticker": "INGM",
+   "name": "Ingram Micro Holding Corporation",
+   "country": "US",
+   "industry": "Information Technology Services",
+   "market": 6198.027776,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth"
+   ],
+   "now": {
+    "peers": [
+     "NSIT",
+     "CDW",
+     "SNX",
+     "ARW",
+     "WYNN",
+     "AVT"
+    ],
+    "confidence": "Low",
+    "comps": 10699.642334641065,
+    "dcf": 8931.430948352847,
+    "blended": 10169.178918754598
+   },
+   "before": {
+    "peers": [
+     "NSIT",
+     "CDW",
+     "SNX",
+     "ARW",
+     "WYNN",
+     "AVT"
+    ],
+    "confidence": "High",
+    "comps": 10908.448667079747,
+    "dcf": 8460.514141609643,
+    "blended": 9929.274856891705
+   },
+   "random": {
+    "peers": [
+     "leidosholdingsinc",
+     "accentureplc",
+     "wiprolimited",
+     "infosyslimited",
+     "gartnerinc",
+     "fidelitynationalinformationservicesinc"
+    ],
+    "confidence": "Low",
+    "comps": 10611.543514272082,
+    "dcf": 8809.698517913594,
+    "blended": 10070.990015364536
+   },
+   "industry_multiple": 9621.576888262065,
+   "tokens": 1948
+  },
+  "PRVA": {
+   "ticker": "PRVA",
+   "name": "Privia Health Group, Inc.",
+   "country": "US",
+   "industry": "Health Information Services",
+   "market": 3384.581888,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth"
+   ],
+   "now": {
+    "peers": [
+     "TDOC",
+     "CTSH",
+     "HSTM"
+    ],
+    "confidence": "Low",
+    "comps": 906.4646018390779,
+    "dcf": null,
+    "blended": 906.4646018390779
+   },
+   "before": {
+    "peers": [
+     "TDOC",
+     "CTSH",
+     "HSTM"
+    ],
+    "confidence": "Low",
+    "comps": 833.015521128272,
+    "dcf": null,
+    "blended": 833.015521128272
+   },
+   "random": {
+    "peers": [
+     "brightspringhealthservicesinc",
+     "omnicellinc",
+     "teladochealthinc",
+     "doximityinc",
+     "hingehealthinc",
+     "healthequityinc"
+    ],
+    "confidence": "Low",
+    "comps": 1662.780465377692,
+    "dcf": null,
+    "blended": 1662.780465377692
+   },
+   "industry_multiple": 1676.3925621617436,
+   "tokens": 1923
+  },
+  "CRK": {
+   "ticker": "CRK",
+   "name": "Comstock Resources, Inc.",
+   "country": "US",
+   "industry": "Oil & Gas E&P",
+   "market": 3156.34688,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Operating income and EBIT are far apart: one-off items or bad data"
+   ],
+   "now": {
+    "peers": [
+     "SU",
+     "RRC",
+     "FANG",
+     "SM",
+     "MTDR",
+     "EOG"
+    ],
+    "confidence": "Low",
+    "comps": 582.577519992602,
+    "dcf": null,
+    "blended": 582.577519992602
+   },
+   "before": {
+    "peers": [
+     "SU",
+     "RRC",
+     "FANG",
+     "SM",
+     "MTDR",
+     "EOG"
+    ],
+    "confidence": "High",
+    "comps": 1252.2217975867406,
+    "dcf": null,
+    "blended": 1252.2217975867406
+   },
+   "random": {
+    "peers": [
+     "machnaturalresourceslp",
+     "apacorporation",
+     "smenergycompany",
+     "crescentenergycompany",
+     "permianresourcescorporation",
+     "vermilionenergyinc"
+    ],
+    "confidence": "Low",
+    "comps": -1016.9927200112106,
+    "dcf": null,
+    "blended": -1016.9927200112106
+   },
+   "industry_multiple": -462.309122792401,
+   "tokens": 1591
+  },
+  "WFG": {
+   "ticker": "WFG",
+   "name": "West Fraser Timber Co. Ltd.",
+   "country": "US",
+   "industry": "Lumber & Wood Production",
+   "market": 4790.62784,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Operating income and EBIT are far apart: one-off items or bad data"
+   ],
+   "now": {
+    "peers": [
+     "WY",
+     "IP",
+     "RYN",
+     "IFP.TO",
+     "CFP.TO",
+     "STEAV.HE"
+    ],
+    "confidence": "Low",
+    "comps": 5798.882068550114,
+    "dcf": null,
+    "blended": 5798.882068550114
+   },
+   "before": {
+    "peers": [
+     "WY",
+     "IP",
+     "RYN",
+     "IFP.TO",
+     "CFP.TO",
+     "STEAV.HE"
+    ],
+    "confidence": "Medium",
+    "comps": 5099.76813716912,
+    "dcf": null,
+    "blended": 5099.76813716912
+   },
+   "random": {
+    "peers": [
+     "boisecascadecompany",
+     "ufpindustriesinc",
+     "simpsonmanufacturingcoinc"
+    ],
+    "confidence": "Low",
+    "comps": 2721.459070784046,
+    "dcf": null,
+    "blended": 2721.459070784046
+   },
+   "industry_multiple": null,
+   "tokens": 1850
+  },
+  "GENI": {
+   "ticker": "GENI",
+   "name": "Genius Sports Limited",
+   "country": "US",
+   "industry": "Internet Content & Information",
+   "market": 1803.083264,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth"
+   ],
+   "now": {
+    "peers": [
+     "RSI",
+     "BALY",
+     "PLTK",
+     "MGM",
+     "WYNN",
+     "CZR"
+    ],
+    "confidence": "Low",
+    "comps": 74.57297258774634,
+    "dcf": null,
+    "blended": 74.57297258774634
+   },
+   "before": {
+    "peers": [
+     "RSI",
+     "BALY",
+     "PLTK",
+     "MGM",
+     "WYNN",
+     "CZR"
+    ],
+    "confidence": "High",
+    "comps": -27.2615856591666,
+    "dcf": null,
+    "blended": -27.2615856591666
+   },
+   "random": {
+    "peers": [
+     "joyyinc",
+     "stubhubholdingsinc",
+     "baiduinc",
+     "autohomeinc",
+     "nebiusgroupnv"
+    ],
+    "confidence": "Low",
+    "comps": 124.62332647521293,
+    "dcf": null,
+    "blended": 124.62332647521293
+   },
+   "industry_multiple": 17.01168993542558,
+   "tokens": 2076
+  },
+  "ALSN": {
+   "ticker": "ALSN",
+   "name": "Allison Transmission Holdings, Inc.",
+   "country": "US",
+   "industry": "Auto Parts",
+   "market": 10315.200512,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth"
+   ],
+   "now": {
+    "peers": [
+     "PH",
+     "ETN",
+     "CMI",
+     "DAN",
+     "BWA",
+     "MGA"
+    ],
+    "confidence": "Low",
+    "comps": 9946.138493591941,
+    "dcf": 18260.597516499896,
+    "blended": 12440.476200464327
+   },
+   "before": {
+    "peers": [
+     "PH",
+     "ETN",
+     "CMI",
+     "DAN",
+     "BWA",
+     "MGA"
+    ],
+    "confidence": "Low",
+    "comps": 8582.841111560028,
+    "dcf": 17347.109953922,
+    "blended": 12088.548648504817
+   },
+   "random": {
+    "peers": [
+     "atmusfiltrationtechnologiesinc",
+     "danaincorporated",
+     "phiniainc",
+     "versigentplc",
+     "advanceautopartsinc",
+     "learcorporation"
+    ],
+    "confidence": "Medium",
+    "comps": 5248.425434457882,
+    "dcf": 22251.017011357228,
+    "blended": 10349.202907527688
+   },
+   "industry_multiple": 4810.644672258066,
+   "tokens": 1773
+  },
+  "NWL": {
+   "ticker": "NWL",
+   "name": "Newell Brands Inc.",
+   "country": "US",
+   "industry": "Household & Personal Products",
+   "market": 2317.44,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth",
+    "Operating income and EBIT are far apart: one-off items or bad data"
+   ],
+   "now": {
+    "peers": [
+     "HELE",
+     "SWK",
+     "SPB",
+     "CHD",
+     "WHR",
+     "CL",
+     "CLX"
+    ],
+    "confidence": "Low",
+    "comps": 5977.3680937845165,
+    "dcf": 4771.272191480924,
+    "blended": 5615.539323093439
+   },
+   "before": {
+    "peers": [
+     "HELE",
+     "SWK",
+     "SPB",
+     "CHD",
+     "WHR",
+     "CL",
+     "CLX"
+    ],
+    "confidence": "High",
+    "comps": 5760.706608493392,
+    "dcf": 4436.033820407707,
+    "blended": 5230.837493259118
+   },
+   "random": {
+    "peers": [
+     "edgewellpersonalcarecompany",
+     "cotyinc",
+     "theestéelaudercompaniesinc",
+     "churchdwightcoinc",
+     "interparfumsinc",
+     "thecloroxcompany"
+    ],
+    "confidence": "Low",
+    "comps": 7386.004782776352,
+    "dcf": 5052.973031810883,
+    "blended": 6686.0952574867115
+   },
+   "industry_multiple": 9177.559258630032,
+   "tokens": 1885
+  },
+  "DY": {
+   "ticker": "DY",
+   "name": "Dycom Industries, Inc.",
+   "country": "US",
+   "industry": "Engineering & Construction",
+   "market": 5356.804096,
+   "flags": [
+    "Prior-year figures are scaled from the last full year's growth"
+   ],
+   "now": {
+    "peers": [
+     "PWR",
+     "EME",
+     "MTZ",
+     "GVA",
+     "J",
+     "ACM"
+    ],
+    "confidence": "Low",
+    "comps": 10684.851654255237,
+    "dcf": 9570.427890499977,
+    "blended": 10350.52452512866
+   },
+   "before": {
+    "peers": [
+     "PWR",
+     "EME",
+     "MTZ",
+     "GVA",
+     "J",
+     "ACM"
+    ],
+    "confidence": "High",
+    "comps": 10158.795812761542,
+    "dcf": 9039.861954740107,
+    "blended": 9711.222269552967
+   },
+   "random": {
+    "peers": [
+     "quantaservicesinc",
+     "myrgroupinc",
+     "stantecinc",
+     "arganinc",
+     "aecom",
+     "exponentinc"
+    ],
+    "confidence": "Medium",
+    "comps": 13968.25815114269,
+    "dcf": 11726.55051288359,
+    "blended": 13295.745859664961
+   },
+   "industry_multiple": 10624.154922470483,
+   "tokens": 1657
+  }
+ },
+ "left_out": {
+  "NGL-PB": "a preferred share, so its price isn't the company's value",
+  "VIV": "reports in BRL"
+ }
+}

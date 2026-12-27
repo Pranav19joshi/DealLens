@@ -57,7 +57,7 @@ doubts:
   multiple_spread: 2.0    # 75th over 25th percentile of the peer multiples
   growth_above: 0.20
   growth_below: -0.02
-  typical_error: {High: 0.25, Medium: 0.35, Low: 0.50} # half of the study companies missed the market by less
+  typical_error: {High: 0.25, Medium: 0.35, Low: 0.65} # half of the 188 tested companies missed the market by less
 
 risk:
   net_debt_to_ebitda: {medium: 3.0, high: 5.0}  # above
