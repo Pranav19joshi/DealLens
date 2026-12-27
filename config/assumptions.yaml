@@ -50,6 +50,8 @@ dcf:
   grid_growth_step: 0.005
   min_wacc_minus_g: 0.03
   terminal_value_warning: 0.75
+  exit_weight: 0.5        # half of the value after year 10 comes from the peers' EV/EBITDA, half from cash growing forever
+  exit_cut: 0.20          # taken off that multiple: by then the company is older and slower
   mid_year: true          # cash comes in during a year, not on its last day
   terminal_capex_to_da: 1.1 # CapEx moves to this multiple of D&A by the last year
 

@@ -105,6 +105,8 @@ class DcfSettings(Model):
     min_wacc_minus_g: float = Field(gt=0)
     terminal_value_warning: float
     terminal_capex_to_da: float | None = None
+    exit_weight: float = Field(default=0, ge=0, le=1, description="Share of the value after the last year that comes from peers' EV/EBITDA")
+    exit_cut: float = Field(default=0, ge=0, lt=1, description="Taken off that multiple: by then the company is older and slower")
     mid_year: bool = Field(default=False, description="Cash comes in during a year, not on its last day")
 
 
@@ -547,6 +549,7 @@ class DcfResult(Model):
     growth_basis: Literal["past", "expected"] = "past"
     years: list[DcfYear]
     enterprise_value: float
+    exit_multiple: float | None = Field(default=None, description="EV/EBITDA used for part of the value after the last year")
     terminal_value_share: float
     grid_wacc: list[float]
     grid_growth: list[float]

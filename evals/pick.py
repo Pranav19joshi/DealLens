@@ -4,6 +4,7 @@ They were drawn once, before the last changes to the valuation, and are used onl
 """
 
 import json
+import pickle
 import random
 from pathlib import Path
 
@@ -11,7 +12,7 @@ import yfinance as yf
 from yfinance import EquityQuery as Q
 
 FOLDER = Path(__file__).parent
-ROUND = 2  # raise this for every new fair test; a company is never drawn twice
+ROUND = 3  # raise this for every new fair test; a company is never drawn twice
 FILE = FOLDER / f"companies_{ROUND}.json"
 SEED = 20261226 + ROUND
 SECTORS = [
@@ -56,4 +57,8 @@ if __name__ == "__main__":
     for earlier in FOLDER.glob("companies_*.json"):
         for lists in json.loads(earlier.read_text(encoding="utf-8")).values():
             seen |= {c["ticker"] for c in lists["test"] + lists["spare"]}
+    # The pricing model has already seen the prices of these.
+    learned = FOLDER.parent / "runs" / "learning_companies.pkl"
+    if learned.exists():
+        seen |= set(pickle.loads(learned.read_bytes()))
     main(seen)

@@ -103,7 +103,8 @@ def value_company(
         dcf_settings = dcf_settings.model_copy(
             update={"terminal_growth": {**dcf_settings.terminal_growth, fin.currency: overrides.terminal_growth}}
         )
-    dcf, dcf_warnings = value_dcf(dcf_fin, wacc, claims, dcf_settings, overrides.growth)
+    peer_multiple = comps.multiple.mid if comps and comps.multiple_used == "ev_ebitda" else None
+    dcf, dcf_warnings = value_dcf(dcf_fin, wacc, claims, dcf_settings, overrides.growth, peer_multiple)
     # WACC warnings only matter when the DCF used it.
     warnings += (wacc_warnings if dcf else []) + dcf_warnings
 

@@ -1,0 +1,216 @@
+{
+  "IN": {
+    "test": [
+      {
+        "ticker": "ZYDUSWELL.NS",
+        "name": "Zydus Wellness Limited",
+        "sector": "Consumer Defensive"
+      },
+      {
+        "ticker": "MEDANTA.NS",
+        "name": "Global Health Limited",
+        "sector": "Healthcare"
+      },
+      {
+        "ticker": "IMAGICAA.NS",
+        "name": "Imagicaaworld Entertainment Limited",
+        "sector": "Communication Services"
+      },
+      {
+        "ticker": "STYL.NS",
+        "name": "Seshaasai Technologies Limited",
+        "sector": "Technology"
+      },
+      {
+        "ticker": "ADANIENSOL.NS",
+        "name": "Adani Energy Solutions Limited",
+        "sector": "Utilities"
+      },
+      {
+        "ticker": "CEIGALL.NS",
+        "name": "Ceigall India Limited",
+        "sector": "Industrials"
+      },
+      {
+        "ticker": "STYLEBAAZA.NS",
+        "name": "Baazar Style Retail Limited",
+        "sector": "Consumer Cyclical"
+      },
+      {
+        "ticker": "MAHSEAMLES.NS",
+        "name": "Maharashtra Seamless Limited",
+        "sector": "Basic Materials"
+      },
+      {
+        "ticker": "PETRONET.NS",
+        "name": "Petronet LNG Limited",
+        "sector": "Energy"
+      },
+      {
+        "ticker": "TI.NS",
+        "name": "Tilaknagar Industries Ltd.",
+        "sector": "Consumer Defensive"
+      },
+      {
+        "ticker": "SANOFI.NS",
+        "name": "Sanofi India Limited",
+        "sector": "Healthcare"
+      },
+      {
+        "ticker": "TIPSMUSIC.NS",
+        "name": "Tips Music Limited",
+        "sector": "Communication Services"
+      },
+      {
+        "ticker": "NEWGEN.NS",
+        "name": "Newgen Software Technologies Limited",
+        "sector": "Technology"
+      },
+      {
+        "ticker": "JPPOWER.NS",
+        "name": "Jaiprakash Power Ventures Limited",
+        "sector": "Utilities"
+      },
+      {
+        "ticker": "CONCOR.NS",
+        "name": "Container Corporation of India Limited",
+        "sector": "Industrials"
+      }
+    ],
+    "spare": [
+      {
+        "ticker": "BENGALASM.NS",
+        "name": "Bengal & Assam Company Limited",
+        "sector": "Consumer Cyclical"
+      },
+      {
+        "ticker": "KSL.NS",
+        "name": "Kalyani Steels Limited",
+        "sector": "Basic Materials"
+      },
+      {
+        "ticker": "GSPLTRANS.NS",
+        "name": "GSPL Transmission Limited",
+        "sector": "Energy"
+      },
+      {
+        "ticker": "VSTIND.NS",
+        "name": "VST Industries Limited",
+        "sector": "Consumer Defensive"
+      },
+      {
+        "ticker": "LENSKART.NS",
+        "name": "Lenskart Solutions Limited",
+        "sector": "Healthcare"
+      }
+    ],
+    "drawn_from": 984
+  },
+  "US": {
+    "test": [
+      {
+        "ticker": "SKM",
+        "name": "SK Telecom Co., Ltd.",
+        "sector": "Communication Services"
+      },
+      {
+        "ticker": "PAGS",
+        "name": "PagSeguro Digital Ltd.",
+        "sector": "Technology"
+      },
+      {
+        "ticker": "MT",
+        "name": "ArcelorMittal S.A.",
+        "sector": "Basic Materials"
+      },
+      {
+        "ticker": "CWEN",
+        "name": "Clearway Energy, Inc.",
+        "sector": "Utilities"
+      },
+      {
+        "ticker": "PBF",
+        "name": "PBF Energy Inc.",
+        "sector": "Energy"
+      },
+      {
+        "ticker": "H",
+        "name": "Hyatt Hotels Corporation",
+        "sector": "Consumer Cyclical"
+      },
+      {
+        "ticker": "EXPO",
+        "name": "Exponent, Inc.",
+        "sector": "Industrials"
+      },
+      {
+        "ticker": "GMED",
+        "name": "Globus Medical, Inc.",
+        "sector": "Healthcare"
+      },
+      {
+        "ticker": "BG",
+        "name": "Bunge Global SA",
+        "sector": "Consumer Defensive"
+      },
+      {
+        "ticker": "WB",
+        "name": "Weibo Corporation",
+        "sector": "Communication Services"
+      },
+      {
+        "ticker": "STX",
+        "name": "Seagate Technology Holdings plc",
+        "sector": "Technology"
+      },
+      {
+        "ticker": "JHX",
+        "name": "James Hardie Industries plc",
+        "sector": "Basic Materials"
+      },
+      {
+        "ticker": "CTRI",
+        "name": "Centuri Holdings, Inc.",
+        "sector": "Utilities"
+      },
+      {
+        "ticker": "HESM",
+        "name": "Hess Midstream LP",
+        "sector": "Energy"
+      },
+      {
+        "ticker": "MLCO",
+        "name": "Melco Resorts & Entertainment Limited",
+        "sector": "Consumer Cyclical"
+      }
+    ],
+    "spare": [
+      {
+        "ticker": "RHI",
+        "name": "Robert Half Inc.",
+        "sector": "Industrials"
+      },
+      {
+        "ticker": "QGEN",
+        "name": "Qiagen N.V.",
+        "sector": "Healthcare"
+      },
+      {
+        "ticker": "JBS",
+        "name": "JBS N.V.",
+        "sector": "Consumer Defensive"
+      },
+      {
+        "ticker": "VZ",
+        "name": "Verizon Communications Inc.",
+        "sector": "Communication Services"
+      },
+      {
+        "ticker": "PLTR",
+        "name": "Palantir Technologies Inc.",
+        "sector": "Technology"
+      }
+    ],
+    "drawn_from": 1927
+  }
+}

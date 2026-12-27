@@ -20,6 +20,7 @@ export type Valuation = {
     wacc: { wacc: number };
     terminal_growth: number;
     terminal_value_share: number;
+  exit_multiple?: number | null;
     growth_basis?: "past" | "expected";
     years: { year: number; growth: number; revenue: number; fcff: number }[];
     equity: Range;

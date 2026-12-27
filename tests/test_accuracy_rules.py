@@ -180,3 +180,19 @@ def test_private_companies_never_get_high_confidence(make_fin, make_candidate, i
     a.learned = None
     result = value_company(fin, filter_peers(fin, [make_candidate(f"P{i}") for i in range(6)], a), a, inr)
     assert result.confidence == "Medium"
+
+
+def test_half_of_the_value_after_the_last_year_can_be_a_sale():
+    forever = 20 * 1.05 / 0.16
+    assert discount([10, 20], 0.21, 0.05, sale=300, sale_weight=0.5)[1] == pytest.approx((forever + 300) / 2 / 1.21**2)
+
+
+def test_dcf_uses_the_peers_multiple_after_a_cut(run):
+    dcf = run(growth_effect=0).dcf
+    assert dcf.exit_multiple == pytest.approx(12 * 0.8)
+    assert run(growth_effect=0, peer={"ev_ebitda": 20}).dcf.equity.mid > dcf.equity.mid
+    assert dcf.equity.low < dcf.equity.mid < dcf.equity.high
+
+
+def test_thin_profit_keeps_the_old_formula(run):
+    assert run(ebitda=9, ebit=4, da=5, capex=1).dcf.exit_multiple is None

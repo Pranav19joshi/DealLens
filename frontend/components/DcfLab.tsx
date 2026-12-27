@@ -1,7 +1,7 @@
 "use client";
 
 import { Section } from "@/components/ui";
-import { money, pct, type Currency, type Overrides, type Run, type Valuation } from "@/lib/api";
+import { money, pct, times, type Currency, type Overrides, type Run, type Valuation } from "@/lib/api";
 
 type Key = "growth" | "discount_rate" | "terminal_growth" | "ebit_margin";
 
@@ -91,7 +91,7 @@ export default function DcfLab({
               </p>
             </div>
             <CashChart years={dcf.years} currency={currency} />
-            <p className="mt-4 text-xs text-dim">{pct(dcf.terminal_value_share, 0)} of this value comes from the years after year {last}.</p>
+            <p className="mt-4 text-xs text-dim">{pct(dcf.terminal_value_share, 0)} of this value comes from the years after year {last}.{dcf.exit_multiple ? ` Half of that part assumes a sale at ${times(dcf.exit_multiple)} EBITDA, a bit below what similar companies cost today.` : ""}</p>
           </div>
         ) : (
           <p className="self-center rounded-lg border border-warn/30 bg-warn/10 px-4 py-3 text-sm text-warn">

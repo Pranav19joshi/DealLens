@@ -110,8 +110,7 @@ def score_all() -> None:
     if RESULTS.exists():
         raise SystemExit(f"{RESULTS.name} already exists. The first score counts.")
     saved, now, before = pickle.loads(INPUTS.read_bytes()), load_assumptions(), load_assumptions()
-    before.learned = None
-    before.doubts.learned_gap = None
+    before.dcf.exit_weight = 0  # change this to undo whatever the round is testing
     companies = {}
     for ticker, r in saved["companies"].items():
         fin, peers, market = r["fin"], r["peers"], load_market(r["fin"].currency)

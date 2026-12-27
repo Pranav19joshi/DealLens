@@ -104,20 +104,23 @@ Run the tests, which need no internet or API key:
 
 ## How accurate is it?
 
+Expect a typical miss of about 40%. Use the value as a starting point, not as a price.
+
 Tested on Dec 27, 2026 on 30 companies drawn at random (15 Indian, 15 US), none of them used while building DealLens. The rules were fixed first and scored once. The yardstick is the stock market price, which isn't always right either.
 
 | Method | Companies valued | Middle miss | Within 25% of the market |
 |---|---|---|---|
-| **DealLens** | 26 of 30 | 31% | 10 |
-| Only similar companies | 29 of 30 | 38% | 11 |
-| Only future cash (DCF) | 23 of 30 | 76% | 4 |
-| Just the industry's usual multiple | 26 of 30 | 40% | 6 |
+| **DealLens** | 27 of 30 | 38% | 9 |
+| Only similar companies | 30 of 30 | 42% | 8 |
+| Only future cash (DCF) | 26 of 30 | 37% | 9 |
+| Only prices learned from 521 companies | 30 of 30 | 32% | 12 |
+| Just the industry's usual multiple | 30 of 30 | 42% | 7 |
 
-- **The typical miss is smaller than a simple industry average's, but the average miss is the same.** With 30 companies, that isn't a proven win.
-- **The range held the market price for 13 of 26 companies.** That is what it is built to do: half of the time.
-- **Trust the confidence rating.** High or Medium: 8 of 14 were within 25%. Low: 2 of 12.
-- **DealLens declined to value 4 of the 30**, because of too much debt, too little profit or no usable similar companies.
-- **An earlier test on 30 other companies** had a middle miss of 44%. They were different companies, so the two can't be compared directly.
+- **It isn't a proven win over the industry's usual multiple.** DealLens was closer for 13 of 27 companies.
+- **The range held the market price for 13 of 27 companies.** That is what it is built to do: half of the time.
+- **The confidence rating helps only a little.** In the last two tests together, High was within 25% for 5 of 9 companies, Medium for 9 of 20 and Low for 5 of 24.
+- **Learned prices alone did best here, but not in the test before** (39%, against 31% for DealLens), so they stay a second opinion.
+- **Earlier tests, on other companies and with older rules:** middle miss 44%, then 31%. The differences are partly luck, because 30 companies is a small sample.
 - **PDF reading:** 21 of 24 figures from 4 real reports matched Yahoo within 1%. One of the others was a row the AI had skipped.
 
 Not tested: private companies, which have no market price to compare with, and how many real risks the AI finds.
