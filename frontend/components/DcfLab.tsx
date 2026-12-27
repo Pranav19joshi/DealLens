@@ -40,7 +40,7 @@ export default function DcfLab({
   const skipped = valuation.warnings.find((w) => w.startsWith("DCF skipped"));
 
   return (
-    <Section title="Future cash (DCF)" note="Drag a slider to try your own view. This uses no AI tokens.">
+    <Section title="Future cash (DCF)" note="What the company's future cash is worth today. Drag a slider to try your own view.">
       <div className="grid gap-10 lg:grid-cols-2">
         <div className="space-y-6">
           {sliders.map(({ key, label, hint, min, max }) => {

@@ -1,49 +1,113 @@
 # DealLens
 
-Type a stock ticker or upload a company's PDF and, if you like, add an asking price. DealLens works out what the company is worth, looks for risks, judges the price and writes a short deal memo.
+**What is this company really worth, and is the asking price fair?**
 
-![Results page for Tata Consultancy Services](docs/results.jpg)
+Type a stock ticker, upload a company's PDF or fill in the figures yourself. DealLens estimates a fair value, looks for risks, judges the asking price and writes a short deal memo.
 
-It works with companies that report in Indian rupees or US dollars.
+![DealLens results for Tata Consultancy Services: verdict, fair value, asking price and stock market value](docs/results.jpg)
 
-## How it works
+It works with companies that report in Indian rupees or US dollars, and runs on your own computer.
 
-One fixed pipeline runs seven stages in order:
+**Contents:** [A quick tour](#a-quick-tour) · [How it works](#how-it-works) · [Setup](#setup) · [Run](#run) · [Project layout](#project-layout) · [Accuracy](#how-accurate-is-it) · [Known limits](#known-limits)
 
-| Stage | What happens | Uses AI |
-|---|---|---|
-| Extract | Ticker: gets statements and prices from Yahoo Finance. PDF: AI copies the figures, code finds each one on its page | PDF only |
-| Validate | Looks for figures that don't add up. For a PDF, you check and confirm the numbers | No |
-| Peers | AI suggests similar companies, code checks each one | Yes |
-| Risk | Debt and cash ratios in code; AI reads recent news and a US company's newest report, or the PDF | Yes |
-| Valuation | Peer multiples (42%), discounted cash flow (18%) and prices learned from 768 listed companies (40%) | No |
-| Verdict | Compares the asking price with the fair value and risk | No |
-| Memo | AI writes the text, code fills in the numbers | Yes |
+## A quick tour
 
-- **Python does all the math and picks the verdict.** The AI never calculates a value.
-- **AI answers are checked.** Suggested companies must exist and pass size and growth filters. A risk only counts if its quote is found in the news story, report or PDF. A figure that isn't in the PDF is never used.
-- **The asking price can't influence the valuation.** Only the verdict and the memo see it. If a PDF states a price, it is removed before the AI reads the text.
-- **Runs can be resumed.** Every stage is saved, so a retry continues from the one that failed.
+### 1. Choose a company
 
-## Using a PDF
+Type a ticker such as `TCS.NS` or `NKE`, or switch to **Company PDF**. The asking price is optional: without one you get the value and the risks, but no verdict on the price. Earlier runs are listed below.
 
-Upload an annual report, yearly results or a pitch document with yearly figures, in Indian rupees or US dollars. DealLens finds the profit and loss, balance sheet and cash flow pages, then shows every number next to the row and page it came from. Nothing is valued until you confirm.
+![Start page with the ticker form and past runs](docs/start.jpg)
+
+The run shows its progress live. You can refresh or close the page and it keeps going.
+
+### 2. Read the verdict
+
+The top of the results page, shown at the start of this README, compares the fair value, the asking price and the stock market's own value on one line. Below that are the risk level and how far values like this one usually miss. The rest is split into four tabs.
+
+### 3. See where the value comes from
+
+The **Value** tab shows each method, its range and how much it counts. Drag a slider to try your own growth, profit margin or discount rate. Everything recalculates straight away and uses no AI tokens.
+
+![Value tab with the three methods and the future cash sliders](docs/value.jpg)
+
+### 4. Check the similar companies
+
+The **Similar companies** tab shows what investors pay for each one and why it was picked. Untick any that don't fit.
+
+![Table of similar companies with their multiples, growth and margins](docs/companies.jpg)
+
+### 5. Go through the risks
+
+The **Risks** tab combines warning signs in the figures with problems found in the news, a US company's report or your PDF. Each written risk has a quote and a link to its source. If the quote can't be found there, the risk is marked unverified and doesn't count.
+
+![Risks with their severity, quotes and sources](docs/risks.jpg)
+
+The last tab, **Memo**, sums it all up in a text you can copy.
+
+### Using a PDF
+
+Upload an annual report, yearly results or a pitch document with yearly figures. DealLens finds the profit and loss, balance sheet and cash flow pages, then shows every number next to the row and page it came from. Nothing is valued until you confirm.
+
+![Checking figures copied from Nike's annual report, each with its page number](docs/confirm.jpg)
 
 Parts of the text are sent to the AI provider, so don't use confidential files with a free plan. Scanned PDFs without text don't work.
 
-## Private companies without a PDF
+### Private companies without a PDF
 
-On the Company PDF tab, choose **No PDF? Type the figures**. Only sales are required, but profit, last year's sales, debt and cash make the value much better. With sales alone, the confidence is always Low.
+On the **Company PDF** tab, choose **No PDF? Type the figures**. Only sales are required, but profit, last year's sales, debt and cash make the value much better. With sales alone, the confidence is always Low.
 
-## The website
+## How it works
 
-- Live progress that survives a page refresh
-- Value chart with the asking price marked
-- Sliders for growth, profit margin, discount rate and long-term growth
-- Similar companies you can untick
-- Risk cards with quotes and links to the news story or PDF page
+One fixed pipeline runs seven stages in order. The AI has four small jobs, and Python does the rest.
 
-Changing sliders or companies recalculates straight away and uses no AI tokens.
+```mermaid
+flowchart LR
+    A[Extract] --> B[Validate] --> C[Peers] --> D[Risk] --> E[Valuation] --> F[Verdict] --> G[Memo]
+    P([Asking price]) -.-> F
+    classDef ai fill:#0b2a4a,stroke:#3291ff,color:#ffffff
+    class A,C,D,G ai
+```
+
+Blue stages use AI. Extract uses it only for PDFs.
+
+| Stage | What happens |
+|---|---|
+| Extract | Ticker: gets statements and prices from Yahoo Finance. PDF: AI copies the figures, code finds each one on its page |
+| Validate | Looks for figures that don't add up. For a PDF, you check and confirm the numbers |
+| Peers | AI suggests similar companies, code checks each one |
+| Risk | Code checks debt, interest, margins and cash. AI reads recent news and a US company's newest report, or the PDF |
+| Valuation | Code works out the value with three methods and mixes them |
+| Verdict | Code compares the asking price with the fair value and the risk |
+| Memo | AI writes the text, code fills in the numbers |
+
+### The value
+
+| Method | Share | Idea |
+|---|---|---|
+| Similar companies | 42% | What investors pay for similar listed companies, for each unit of profit (EBITDA) |
+| Learned prices | 40% | How 768 listed companies are priced, given their growth, margins and other figures |
+| Future cash (DCF) | 18% | What the next 10 years of cash, and everything after, is worth today |
+
+If a method can't be used, the others take over its share. With debt above 70% of the company's value, only the learned prices are used, and only if the company makes a profit.
+
+### The verdict
+
+A price within 15% of the fair value counts as close.
+
+| | Low risk | Medium risk | High risk |
+|---|---|---|---|
+| **Price well below fair value** | Strong Buy | Buy with Protections | Potential Value Trap |
+| **Price close to fair value** | Fair Deal / Negotiate | Negotiate Down | Hard Pass |
+| **Price well above fair value** | Overpriced | Hard Pass | Hard Pass |
+
+With fewer than 4 similar companies, or no reliable value, the verdict is Manual Review.
+
+### Keeping the AI honest
+
+- **Python does all the math and picks the verdict.** The AI never calculates a value.
+- **AI answers are checked.** Suggested companies must exist and pass checks on their figures. A risk only counts if its quote is found in the source. A figure that isn't in the PDF is never used.
+- **The asking price can't influence the valuation.** Only the verdict and the memo see it. If a PDF states a price, it is removed before the AI reads the text.
+- **Runs can be resumed.** Every stage is saved, so a retry continues from the one that failed.
 
 ## Setup
 

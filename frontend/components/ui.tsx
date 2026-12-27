@@ -41,14 +41,14 @@ export function Section({
 }) {
   return (
     <section className="card animate-rise">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5 sm:px-7 sm:pt-6">
         <div>
-          <h2 className="text-[15px] font-semibold tracking-tight">{title}</h2>
+          <h2 className="text-lg font-semibold tracking-[-0.02em]">{title}</h2>
           {note && <p className="mt-0.5 text-[13px] text-soft">{note}</p>}
         </div>
         {action}
       </div>
-      <div className="p-5 sm:p-6">{children}</div>
+      <div className="p-5 sm:p-7 sm:pt-6">{children}</div>
     </section>
   );
 }

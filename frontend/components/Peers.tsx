@@ -12,12 +12,14 @@ export default function Peers({ run, excluded, onChange }: { run: Run; excluded:
   const expected = fin.expected_growth != null;
   const used = selected.filter((p) => !excluded.includes(p.ticker)).length;
   // Runs saved before peers had kinds show no labels.
-  const kind = (p: (typeof selected)[number]) => [p.business && (p.business === "same" ? "Same business" : "Close business"), p.similar_size && "similar size"].filter(Boolean).join(", ");
+  const kind = (p: (typeof selected)[number]) => [p.business && (p.business === "same" ? "Same business" : "Close business"), p.similar_size && "Similar size"].filter((k) => !!k) as string[];
+  const multiple = (p: (typeof selected)[number]) => (byEbitda ? p.ev_ebitda : p.ev_revenue);
+  const top = Math.max(...selected.map((p) => multiple(p) ?? 0), 0.01);
   const toggle = (ticker: string) => onChange(excluded.includes(ticker) ? excluded.filter((t) => t !== ticker) : [...excluded, ticker]);
 
   return (
     <Section
-      title="Similar companies"
+      title="What investors pay for similar companies"
       note={`Using ${used} of ${selected.length}. Untick one that doesn't fit.${used < 4 ? " Fewer than 4 needs a manual review." : ""}`}
     >
       <div className="-mx-5 overflow-x-auto px-5 sm:-mx-6 sm:px-6">
@@ -46,16 +48,30 @@ export default function Peers({ run, excluded, onChange }: { run: Run; excluded:
               const flags = p.flags.filter((f) => !hidden(f));
               return (
                 <tr key={p.ticker} className={`transition-opacity ${on ? "" : "opacity-40"}`}>
-                  <td className="py-3 align-top"><input type="checkbox" checked={on} onChange={() => toggle(p.ticker)} aria-label={`Use ${p.name}`} className="mt-0.5" /></td>
-                  <td className="py-3 pr-4">
-                    <p className="font-medium">{p.name} <span className="ml-1 font-mono text-xs font-normal text-dim">{p.ticker}</span></p>
-                    {kind(p) && <p className="mt-0.5 text-xs text-dim">{kind(p)}</p>}
-                    <p className="mt-0.5 text-[13px] text-soft">{p.why_similar}</p>
-                    {flags.map((f) => <p key={f} className="mt-0.5 text-xs text-dim">{f}</p>)}
+                  <td className="py-4 align-top"><input type="checkbox" checked={on} onChange={() => toggle(p.ticker)} aria-label={`Use ${p.name}`} className="mt-0.5" /></td>
+                  <td className="py-4 pr-4">
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
+                      {p.name} <span className="font-mono text-xs font-normal text-dim">{p.ticker}</span>
+                      {kind(p).map((k) => <span key={k} className="rounded border border-line px-1.5 text-[11px] leading-[18px] font-normal text-soft">{k}</span>)}
+                    </p>
+                    <p className="mt-1 max-w-xl text-[13px] text-soft">{p.why_similar}</p>
+                    {flags.length > 0 && (
+                      <details className="mt-1 text-xs text-dim">
+                        <summary className="w-fit hover:text-ink">{flags.length} {flags.length === 1 ? "note" : "notes"} on its figures</summary>
+                        {flags.map((f) => <p key={f} className="mt-1 pl-3">{f}</p>)}
+                      </details>
+                    )}
                   </td>
-                  <td className="py-3 pl-6 text-right align-top font-mono tabular-nums">{times(byEbitda ? p.ev_ebitda : p.ev_revenue)}</td>
-                  <td className="hidden sm:table-cell py-3 pl-6 text-right align-top font-mono tabular-nums">{pct(expected ? p.expected_growth : p.growth)}</td>
-                  <td className="hidden sm:table-cell py-3 pl-6 text-right align-top font-mono tabular-nums">{pct(p.ebitda_margin)}</td>
+                  <td className="py-4 pl-6 align-top">
+                    <div className="flex items-center justify-end gap-3">
+                      <span className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-raised lg:block" aria-hidden>
+                        <span className="block h-full rounded-full bg-info" style={{ width: `${((multiple(p) ?? 0) / top) * 100}%` }} />
+                      </span>
+                      <span className="w-12 text-right font-mono tabular-nums">{times(multiple(p))}</span>
+                    </div>
+                  </td>
+                  <td className="hidden sm:table-cell py-4 pl-6 text-right align-top font-mono tabular-nums">{pct(expected ? p.expected_growth : p.growth)}</td>
+                  <td className="hidden sm:table-cell py-4 pl-6 text-right align-top font-mono tabular-nums">{pct(p.ebitda_margin)}</td>
                 </tr>
               );
             })}

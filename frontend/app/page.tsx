@@ -22,6 +22,9 @@ export default function Home() {
   const [runs, setRuns] = useState<RunRow[] | null>(null);
   const [all, setAll] = useState(false);
 
+  // Runs that stopped early stay out of the way until you ask for all of them.
+  const useful = runs?.filter((r) => r.state !== "failed" && r.state !== "incomplete").slice(0, SHOWN);
+
   // Follows the ticker until you pick one yourself.
   const currency: Currency = chosen ?? (mode === "pdf" || /\.(NS|BO)$/i.test(ticker.trim()) ? "INR" : "USD");
   const amount = price.trim() === "" ? null : Number(price.replace(/,/g, ""));
@@ -90,7 +93,7 @@ export default function Home() {
         </p>
 
         <form onSubmit={start} className="mt-10 animate-rise text-left" style={{ animationDelay: "120ms" }}>
-          <div className="card overflow-hidden shadow-[0_0_80px_-20px_rgb(50_145_255/0.35)] transition-colors focus-within:border-edge">
+          <div className="card overflow-hidden shadow-[0_0_80px_-20px_rgb(50_145_255/0.35)] transition-colors focus-within:border-info/60">
             <div className="flex gap-1 border-b border-line px-3 pt-2" role="tablist" aria-label="Where the numbers come from">
               {(["ticker", "pdf"] as const).map((m) => (
                 <button
@@ -140,7 +143,7 @@ export default function Home() {
                 maxLength={20}
                 spellCheck={false}
                 autoComplete="off"
-                className="mt-1 w-full bg-transparent pb-4 font-mono text-2xl tracking-tight outline-none placeholder:text-[#4a4a4a]"
+                className="mt-1 w-full bg-transparent pb-4 bare font-mono text-2xl tracking-tight placeholder:text-[#4a4a4a]"
               />
             </label>
             )}
@@ -154,7 +157,7 @@ export default function Home() {
                   placeholder={currency === "INR" ? "900000" : "40000"}
                   aria-invalid={badPrice}
                   autoComplete="off"
-                  className="mt-1 w-full bg-transparent font-mono text-base outline-none placeholder:text-[#4a4a4a]"
+                  className="mt-1 w-full bg-transparent bare font-mono text-base placeholder:text-[#4a4a4a]"
                 />
               </label>
               <div className="flex rounded-lg border border-edge p-0.5 text-[13px]" role="group" aria-label="Price unit">
@@ -203,19 +206,29 @@ export default function Home() {
       </section>
 
       <section className="relative mx-auto max-w-4xl px-5 pb-20">
-        <h2 className="mb-3 text-sm font-medium text-soft">Past runs</h2>
+        <h2 className="mb-4 text-lg font-semibold tracking-[-0.02em]">Past runs</h2>
         <div className="card divide-y divide-line overflow-hidden">
           {runs === null && <div className="flex justify-center p-8 text-soft"><Spinner /></div>}
           {runs?.length === 0 && <p className="p-8 text-center text-sm text-dim">Your runs will show up here.</p>}
-          {runs?.slice(0, all ? undefined : SHOWN).map((run) => (
-            <Link key={run.run_id} prefetch={false} href={`/run/?id=${encodeURIComponent(run.run_id)}`} className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-raised">
+          {(all ? runs : useful)?.map((run) => (
+            <Link key={run.run_id} prefetch={false} href={`/run/?id=${encodeURIComponent(run.run_id)}`} className="group flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-raised">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-line bg-raised text-sm font-semibold text-soft transition-colors group-hover:border-edge group-hover:text-ink" aria-hidden>
+                {(run.company_name ?? run.ticker ?? "?").charAt(0).toUpperCase()}
+              </span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium">{run.company_name ?? run.ticker}</p>
-                <p className="mt-0.5 font-mono text-xs text-dim">
+                <p className="mt-0.5 text-xs text-dim">
                   {run.ticker ?? "PDF"} · {runDate(run.run_id)}
                 </p>
               </div>
-              <span className="hidden font-mono text-sm text-soft tabular-nums sm:block">{run.fair_mid !== null && money(run.fair_mid, run.currency)}</span>
+              <span className="hidden text-right sm:block">
+                {run.fair_mid !== null && (
+                  <>
+                    <span className="block text-sm font-medium tabular-nums">{money(run.fair_mid, run.currency)}</span>
+                    <span className="block text-xs text-dim">Fair value</span>
+                  </>
+                )}
+              </span>
               <span className="flex w-40 justify-end">
                 {run.state === "complete" ? (
                   <Badge tone={verdictTone(run.verdict)}>{run.verdict}</Badge>
@@ -229,7 +242,7 @@ export default function Home() {
               </span>
             </Link>
           ))}
-          {runs && runs.length > SHOWN && !all && (
+          {runs && useful && runs.length > useful.length && !all && (
             <button onClick={() => setAll(true)} className="w-full py-3 text-[13px] text-soft hover:bg-raised hover:text-ink">
               Show all {runs.length}
             </button>

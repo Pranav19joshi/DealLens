@@ -43,6 +43,10 @@ summary {
   outline: 2px solid var(--color-info);
   outline-offset: 2px;
 }
+/* The box around these shows the focus instead. */
+.bare:focus-visible {
+  outline: none;
+}
 
 .card {
   background: var(--color-panel);

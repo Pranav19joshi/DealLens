@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { money, type Currency, type Range, type Valuation } from "@/lib/api";
+import { money, pct, type Currency, type Range, type Valuation } from "@/lib/api";
 
 /** Round axis steps: 1, 2 or 5 times a power of ten. */
 function ticksFor(max: number): number[] {
@@ -15,12 +15,18 @@ function ticksFor(max: number): number[] {
 
 export default function ValueChart({ valuation, price, currency }: { valuation: Valuation; price: number | null; currency: Currency }) {
   const [hover, setHover] = useState<string | null>(null);
+  // How much each method counts. Sometimes only the learned prices can be used, such as with very heavy debt.
+  const { comps_weight, learned_weight } = valuation.assumptions.settings.blend;
+  const only = !!valuation.blended && valuation.blended.mid === valuation.ml_model?.mid;
+  const learned = only ? 1 : (valuation.ml_model?.mid ?? 0) > 0 ? learned_weight ?? 0 : 0;
+  const comps = valuation.comps ? (valuation.dcf ? comps_weight : 1) : 0;
+  const weights: Record<string, number> = { "Similar companies": comps * (1 - learned), "Future cash (DCF)": (1 - comps) * (1 - learned), "Learned prices": learned };
   const rows = (
     [
       ["Similar companies", valuation.comps?.equity, false],
       ["Future cash (DCF)", valuation.dcf?.equity, false],
-      ["Learned from many", valuation.ml_model, false],
-      ["Mix", valuation.blended, true],
+      ["Learned prices", valuation.ml_model, false],
+      ["Fair value", valuation.blended, true],
     ] as [string, Range | null | undefined, boolean][]
   ).filter((r): r is [string, Range, boolean] => !!r[1]);
   if (!rows.length) return <p className="text-sm text-soft">There isn&apos;t enough data to value this company.</p>;
@@ -32,7 +38,7 @@ export default function ValueChart({ valuation, price, currency }: { valuation: 
 
   return (
     <div>
-      <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-[130px_1fr]">
+      <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-[150px_1fr]">
         <div className="hidden sm:block" />
         <div className="relative h-7">
           {price !== null && (
@@ -48,7 +54,7 @@ export default function ValueChart({ valuation, price, currency }: { valuation: 
 
       <div className="relative">
         {/* Grid and price line sit behind every row, in the same column as the bars. */}
-        <div className="pointer-events-none absolute inset-0 grid grid-cols-1 gap-x-6 sm:grid-cols-[130px_1fr]">
+        <div className="pointer-events-none absolute inset-0 grid grid-cols-1 gap-x-6 sm:grid-cols-[150px_1fr]">
           <div className="hidden sm:block" />
           <div className="relative">
             {ticksFor(max).map((t) => (
@@ -66,9 +72,12 @@ export default function ValueChart({ valuation, price, currency }: { valuation: 
             onFocus={() => setHover(label)}
             onBlur={() => setHover(null)}
             aria-label={`${label}: ${money(r.low, currency)} low, ${money(r.mid, currency)} middle, ${money(r.high, currency)} high`}
-            className="grid grid-cols-1 items-center gap-x-6 rounded-md py-3 sm:grid-cols-[130px_1fr]"
+            className="grid grid-cols-1 items-center gap-x-6 rounded-md py-3 sm:grid-cols-[150px_1fr]"
           >
-            <span className={`relative z-[1] w-fit bg-panel pr-2 text-sm ${main ? "font-medium text-ink" : "text-soft"}`}>{label}</span>
+            <span className={`relative z-[1] w-fit bg-panel pr-2 text-sm ${main ? "font-medium text-ink" : "text-soft"}`}>
+              {label}
+              {valuation.blended && <span className="block text-xs font-normal text-dim">{main ? "All of them, mixed" : weights[label] ? `Counts for ${pct(weights[label], 0)}` : "Not counted"}</span>}
+            </span>
             <div className="relative h-11">
               <div
                 className={`absolute top-6 h-3 rounded transition-all duration-300 ${main ? "bg-info" : "bg-[#5c5c5c]"} ${hover && hover !== label ? "opacity-50" : ""}`}
@@ -98,7 +107,7 @@ export default function ValueChart({ valuation, price, currency }: { valuation: 
         ))}
 
         {price !== null && (
-          <div className="pointer-events-none absolute inset-0 -top-1 grid grid-cols-1 gap-x-6 sm:grid-cols-[130px_1fr]">
+          <div className="pointer-events-none absolute inset-0 -top-1 grid grid-cols-1 gap-x-6 sm:grid-cols-[150px_1fr]">
             <div className="hidden sm:block" />
             <div className="relative">
               <span
@@ -110,7 +119,7 @@ export default function ValueChart({ valuation, price, currency }: { valuation: 
         )}
       </div>
 
-      <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-[130px_1fr]" aria-hidden>
+      <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-[150px_1fr]" aria-hidden>
         <div className="hidden sm:block" />
         <div className="relative mt-2 h-5 text-xs text-dim tabular-nums">
           {ticksFor(max).map((t) => (
