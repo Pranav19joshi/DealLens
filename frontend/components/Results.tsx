@@ -71,7 +71,9 @@ export default function Results({ run, send, edit }: { run: Run; send: (action: 
   const share = valuation.assumptions.settings.blend.comps_weight;
   const learned = valuation.ml_model ? valuation.assumptions.settings.blend.learned_weight ?? 0 : 0;
   const chartNote =
-    (valuation.comps && valuation.dcf
+    (fair && valuation.ml_model && fair.mid === valuation.ml_model.mid
+      ? "With this much debt, only the prices learned from many listed companies are used."
+      : valuation.comps && valuation.dcf
       ? `The mix is ${learned ? `${pct(learned, 0)} prices learned from many listed companies, ` : ""}${pct(share * (1 - learned), 0)} similar companies and ${pct((1 - share) * (1 - learned), 0)} future cash.`
       : learned
         ? `The mix is ${pct(learned, 0)} prices learned from many listed companies and ${pct(1 - learned, 0)} similar companies.`
@@ -131,7 +133,7 @@ export default function Results({ run, send, edit }: { run: Run; send: (action: 
                   (converted ? `. You typed ${money(run.request.asking_price, run.request.price_currency)}` : "")
             }
           />
-          <Stat label="Risk" value={risks.risk_tier} note={risks.passage_count ? "From ratios and parts of the PDF" : risks.news_count || risks.qual_flags.length ? "From ratios and news headlines" : "From ratios only"} />
+          <Stat label="Risk" value={risks.risk_tier} note={risks.filing ? "From ratios, news and a company filing" : risks.passage_count ? "From ratios and parts of the PDF" : risks.news_count || risks.qual_flags.length ? "From ratios and news headlines" : "From ratios only"} />
           <Stat label="Confidence" value={valuation.confidence} note={`${valuation.typical_error ? `In our test, half of such values missed the market price by more than ${pct(valuation.typical_error, 0)}.` : "How well the data and the methods agree."} ${valuation.peer_count} similar companies`} />
         </dl>
       </section>

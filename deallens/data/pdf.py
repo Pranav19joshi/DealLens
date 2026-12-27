@@ -273,6 +273,13 @@ _RISK_WORDS = {
     r"depend(?:s|ent|ence)? (?:up)?on|reliance on|loss of (?:any|a) |concentrat": 2,
     r"tariffs?|declin(?:e|ed|ing)|decreas(?:e|ed) in (?:revenue|demand)|exceptional items?|impairment|restructuring": 2,
     r"cyber|data breach|shortage|attrition|related part(?:y|ies)|promoter.{0,30}pledge": 1,
+    r"breach|infring|violat|alleg|misstate|overstate|restate|irregularit|unauthori[sz]ed|undisclosed|improper": 3,
+    r"terminat|cancel|suspend|revok|expire|ceas(?:e|ed|ing)\b|shut ?down|clos(?:ure|ed down)|discontinu|withdr[ae]w": 2,
+    r"\b(?:fire|flood|accident|injur\w+|fatal\w*|explosion|spill|contaminat\w+|defect\w*|outage|disruption)\b": 2,
+    r"demand (?:notice|order)|tax demand|disallow|notice from|appeal|tribunal|arbitration|court|jury|settle(?:d|ment)": 2,
+    r"covenant|waiver|refinanc|downgrad|write-?(?:off|down)|written off|provision for|doubtful|unpaid|delay(?:s|ed)?\b": 2,
+    r"resign|vacan|strike|unrest|relative of|interest[- ]free|without interest|sole supplier|single (?:source|supplier|site|plant)": 2,
+    r"lost|losing|lower|fell|weak|adverse|shortfall|unable|fail(?:ed|ure|s)|reduc(?:e|ed|tion) (?:its|their|orders|purchases)": 1,
 }
 # Every audit report has these sentences.
 _STANDARD = re.compile(
@@ -281,33 +288,40 @@ _STANDARD = re.compile(
 )  # fmt: skip
 
 _FACTS = re.compile(r"(?:account(?:ed|ing)? for|represent(?:ed|s|ing)?|contribut\w+|declined|decreased|fell).{0,80}\d\s?%", re.I | re.S)
-_DENIALS = re.compile(
-    r"\bno (?:instances|dues|material|such|default|significant)|\bnot (?:been|defaulted|declared|aware|any|have)|"
-    r"\bnone of|there (?:are|were|is|was) no|according to the information and explanations", re.I
-)  # fmt: skip
 _MAYBE = re.compile(r"\b(?:may|could|might|would)\b", re.I)
 
 
-def risk_passages(pages: list[str], count: int, size: int) -> list[tuple[int, str]]:
+_DETAIL = re.compile(r"[$₹€]\s?\d|\d\s?%|\b20\d\d\b|\b(?:crore|lakh|million|billion)\b")
+
+
+def risk_points(passage: str) -> int:
+    """How likely it is that a passage reports a problem."""
+    points = 0
+    for words, weight in _RISK_WORDS.items():
+        points += weight * min(len({m[0].casefold() for m in re.finditer(words, passage, re.I)}), 2)
+    points += 3 if _FACTS.search(passage) else 0
+    points += min(len(_DETAIL.findall(passage)), 3)  # real problems come with dates and amounts
+    points -= 4 * len(_STANDARD.findall(passage)) + min(len(_MAYBE.findall(passage)), 4)
+    return points
+
+
+def risk_passages(pages: list[str], count: int, size: int, per_page_limit: int | None = 2) -> list[tuple[int, str]]:
     """The passages most likely to describe a risk, as (page number, text), in page order."""
     scored = []
     for number, text in enumerate(pages, start=1):
         passage = ""
         for line in [*text.splitlines(), None]:
             if line is None or len(passage) + len(line) + 1 > size:
-                points = sum(w for words, w in _RISK_WORDS.items() if re.search(words, passage, re.I))
-                points += 3 if _FACTS.search(passage) else 0
-                points -= 4 * len(_STANDARD.findall(passage))
-                points -= min(2 * len(_DENIALS.findall(passage)), 6) + min(len(_MAYBE.findall(passage)), 4)
                 letters = sum(ch.isalpha() for ch in passage) / max(len(passage), 1)
-                if points >= 3 and letters > 0.6:  # tables have few letters
+                points = risk_points(passage)
+                if points > 0 and letters > 0.6:  # tables have few letters
                     scored.append((points, number, passage.strip()))
                 passage = ""
             passage += f"{line or ''}\n"
     scored.sort(key=lambda s: -s[0])
     chosen, per_page = [], {}
     for _, number, passage in scored:
-        if len(chosen) < count and per_page.get(number, 0) < 2:
+        if len(chosen) < count and (per_page_limit is None or per_page.get(number, 0) < per_page_limit):
             per_page[number] = per_page.get(number, 0) + 1
             chosen.append((number, passage[:size]))
     return sorted(chosen, key=lambda c: c[0])

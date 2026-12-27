@@ -68,6 +68,7 @@ def memo_values(
     add_range("blended", val.blended)
     add_range("comps", val.comps.equity if val.comps else None)
     add_range("dcf", val.dcf.equity if val.dcf else None)
+    add_range("learned", val.ml_model if val.assumptions.settings.blend.learned_weight else None)
     if val.comps:
         values["peer_multiple"] = f"{val.comps.multiple.mid:.1f}x"
     if val.dcf:
@@ -163,16 +164,17 @@ def render(
         out.append(f"- Fair value: {values['blended.mid']} ({values['blended.low']} to {values['blended.high']})")
     if "offer.high" in values:
         out.append(f"- Suggested offer: {values['offer.low']} to {values['offer.high']}")
-    checked = "financial ratios"
-    if risks.news_count or risks.passage_count:
-        checked += " and recent news" if risks.news_count else " and parts of the PDF"
+    checked = ["financial ratios"] + ["recent news"] * bool(risks.news_count)
+    if risks.passage_count:
+        checked.append(f"parts of the {risks.filing or 'PDF'}")
+    checked = " and ".join([", ".join(checked[:-1]), checked[-1]]) if len(checked) > 1 else checked[0]
     out += [f"- Risk: {risks.risk_tier} (only {checked} were checked)", f"- Confidence in the valuation: {val.confidence}"]
     if val.typical_error:
         out[-1] += f" (in our test, half of such values missed the market price by more than {val.typical_error:.0%})"
     out += [f"- Figures: {fin.period_type} to {fin.period_end}"]
     out += ["", "## Summary", "", prose(draft.summary), "", "## Valuation", "", prose(draft.valuation), ""]
     out += ["| Equity value | Low | Middle | High |", "|---|---|---|---|"]
-    out += row("Comparable companies", "comps") + row("DCF", "dcf") + row("Blended", "blended")
+    out += row("Comparable companies", "comps") + row("DCF", "dcf") + row("Learned from many companies", "learned") + row("Blended", "blended")
     if peers.selected:
         out += ["", f"Compared with: {', '.join(plain(p.name) for p in peers.selected)}."]
 

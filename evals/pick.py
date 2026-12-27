@@ -12,7 +12,7 @@ import yfinance as yf
 from yfinance import EquityQuery as Q
 
 FOLDER = Path(__file__).parent
-ROUND = 3  # raise this for every new fair test; a company is never drawn twice
+ROUND = 4  # raise this for every new fair test; a company is never drawn twice
 FILE = FOLDER / f"companies_{ROUND}.json"
 SEED = 20261226 + ROUND
 SECTORS = [

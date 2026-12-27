@@ -8,7 +8,7 @@ const STAGES: [string, string, string][] = [
   ["extract", "Get the numbers", "Statements and prices from Yahoo Finance"],
   ["validate", "Check the numbers", "Looks for figures that don't add up"],
   ["peers", "Find similar companies", "AI suggests them, code checks each one"],
-  ["risk", "Look for risks", "Debt, cash and recent news"],
+  ["risk", "Look for risks", "Debt, cash, news and US filings"],
   ["valuation", "Work out the value", "Peer multiples and future cash flow"],
   ["verdict", "Judge the price", "Compares the price with the fair value"],
   ["memo", "Write the memo", "AI explains, code fills in the numbers"],

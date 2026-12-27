@@ -40,7 +40,7 @@ from deallens.stages.extract import financials_from_market, unit_for
 from deallens.stages.memo import write_memo
 from deallens.stages.peers import GetRate, MarketSource, find_peers
 from deallens.stages.read_pdf import draft_financials, read_company
-from deallens.stages.risk import GetNews, find_document_risks, find_risks
+from deallens.stages.risk import GetFiling, GetNews, find_document_risks, find_risks
 
 RUNS_DIR = Path(__file__).resolve().parent.parent / "runs"
 # Each stage and the files it leaves behind.
@@ -266,7 +266,12 @@ def confirm(run: Run, draft: PdfDraft, request: RunRequest, get_rate: GetRate) -
 
 
 async def execute(
-    run: Run, provider: LLMProvider, source: MarketSource, get_rate: GetRate, get_news: GetNews
+    run: Run,
+    provider: LLMProvider,
+    source: MarketSource,
+    get_rate: GetRate,
+    get_news: GetNews,
+    get_filing: GetFiling | None = None,
 ) -> Valuation | None:
     """Runs every stage that isn't finished. Once one runs, all the later ones do too.
     Returns None when a PDF's figures still have to be confirmed."""
@@ -334,7 +339,7 @@ async def execute(
                 pages = run.load("pages.json", PdfPages).pages
                 risks = await find_document_risks(fin, pages, provider, assumptions.risk)
             else:
-                risks = await find_risks(fin, request.ticker, provider, get_news, assumptions.risk)
+                risks = await find_risks(fin, request.ticker, provider, get_news, assumptions.risk, get_filing)
             run.save("risks.json", risks)
     risks = run.load("risks.json", Risks)
 
@@ -367,6 +372,7 @@ async def run_ticker(
     get_news: GetNews,
     asking_price: float | None = None,
     runs_dir: Path = RUNS_DIR,
+    get_filing: GetFiling | None = None,
 ) -> tuple[Path, Valuation]:
     run = Run.create(RunRequest(ticker=ticker.strip().upper(), asking_price=asking_price), runs_dir)
-    return run.folder, await execute(run, provider, source, get_rate, get_news)
+    return run.folder, await execute(run, provider, source, get_rate, get_news, get_filing)

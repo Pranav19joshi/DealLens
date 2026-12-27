@@ -15,7 +15,7 @@ import numpy as np
 from deallens.config import CONFIG_DIR
 from deallens.data.fx import get_rate
 from deallens.data.market import company_id
-from deallens.engine.learned import features, industry_level, predict
+from deallens.engine.learned import features, has_profit, industry_level, predict
 from deallens.schemas import LearnedModel
 from evals.collect import STORE
 from evals.pick import FOLDER
@@ -45,6 +45,7 @@ def rows(companies: dict, skip: set[str]) -> list[dict]:
         found[c.company_id] = {
             "ticker": c.ticker, "industry": c.industry, "country": c.listing_country, "y": math.log(ev / f.ebitda),
             "claims": claims, "ebitda": f.ebitda, "cap": c.market_cap * rates[pair],
+            "net": f.net_income if has_profit(f.net_income, f.revenue) else None,
             "x": features(
                 c.expected_growth, past, f.ebitda / f.revenue, f.da / f.ebitda,
                 f.capex / f.da if f.capex is not None and f.da else 1.0, claims / f.ebitda,
@@ -85,22 +86,48 @@ def fit(data: list[dict]) -> LearnedModel:
     return model.model_copy(update={"weights": weights.tolist(), "means": means.tolist(), "spreads": spreads.tolist()})
 
 
-def out_of_fold(data: list[dict]) -> dict[str, float]:
-    """Each company's multiple, from a model that never saw it."""
+def by_shares(data: list[dict]) -> list[dict]:
+    return [{**r, "y": math.log(r["cap"] / r["ebitda"])} for r in data]
+
+
+def by_profit(data: list[dict]) -> list[dict]:
+    rows = [{**r, "y": math.log(r["cap"] / r["net"])} for r in data if r["net"]]
+    return [r for r in rows if math.log(2) < r["y"] < math.log(200)]
+
+
+def fit_all(data: list[dict]) -> LearnedModel:
+    return fit(data).model_copy(update={"shares": fit(by_shares(data)), "profit": fit(by_profit(data))})
+
+
+def price(model: LearnedModel, r: dict) -> float | None:
+    """The value of the shares, averaged the same way as engine/learned.py does."""
+
+    def multiple(part: LearnedModel) -> float:
+        return math.exp(predict(part, r["x"], industry_level(part, r["industry"], r["country"])))
+
+    answers = [multiple(model) * r["ebitda"] - r["claims"], multiple(model.shares) * r["ebitda"]]
+    if r["net"]:
+        answers.append(multiple(model.profit) * r["net"])
+    good = [a for a in answers if a > 0]
+    return math.exp(mean(map(math.log, good))) if good else None
+
+
+def out_of_fold(data: list[dict]) -> dict[str, float | None]:
+    """The value of each company's shares, from a model that never saw it."""
     order, result = random.Random(1).sample(data, len(data)), {}
     for k in range(FOLDS):
-        model = fit([r for i, r in enumerate(order) if i % FOLDS != k])
+        model = fit_all([r for i, r in enumerate(order) if i % FOLDS != k])
         for r in order[k::FOLDS]:
-            result[r["ticker"]] = predict(model, r["x"], industry_level(model, r["industry"], r["country"]))
+            result[r["ticker"]] = price(model, r)
     return result
 
 
 def main() -> None:
     data = rows(pickle.loads(STORE.read_bytes()), kept_ids())
     guesses = out_of_fold(data)
-    misses = [abs(guesses[r["ticker"]] - r["y"]) for r in data]
-    print(f"{len(data)} companies. Company value on unseen ones: middle miss {median(misses):.2f}, average {mean(misses):.2f}")
-    model = fit(data).model_copy(update={"half_range": median(misses)})
+    misses = [abs(math.log(guesses[r["ticker"]] / r["cap"])) for r in data if guesses[r["ticker"]]]
+    print(f"{len(data)} companies. Value of the shares, unseen ones: middle miss {median(misses):.2f}, average {mean(misses):.2f}")
+    model = fit_all(data).model_copy(update={"half_range": median(misses)})
     (CONFIG_DIR / "pricing_model.json").write_text(model.model_dump_json(indent=1), encoding="utf-8")
 
 

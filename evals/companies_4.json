@@ -1,0 +1,216 @@
+{
+  "IN": {
+    "test": [
+      {
+        "ticker": "SEIL.NS",
+        "name": "Shanti Educational Initiatives Limited",
+        "sector": "Consumer Defensive"
+      },
+      {
+        "ticker": "NTPCGREEN.NS",
+        "name": "NTPC Green Energy Limited",
+        "sector": "Utilities"
+      },
+      {
+        "ticker": "GUJTHEM.NS",
+        "name": "Gujarat Themis Biosyn Limited",
+        "sector": "Healthcare"
+      },
+      {
+        "ticker": "PVRINOX.NS",
+        "name": "PVR INOX Limited",
+        "sector": "Communication Services"
+      },
+      {
+        "ticker": "PAYTM.NS",
+        "name": "One97 Communications Limited",
+        "sector": "Technology"
+      },
+      {
+        "ticker": "QPOWER.NS",
+        "name": "Quality Power Electrical Equipments Limited",
+        "sector": "Industrials"
+      },
+      {
+        "ticker": "FMGOETZE.NS",
+        "name": "Federal-Mogul Goetze (India) Limited",
+        "sector": "Consumer Cyclical"
+      },
+      {
+        "ticker": "ALKYLAMINE.NS",
+        "name": "Alkyl Amines Chemicals Limited",
+        "sector": "Basic Materials"
+      },
+      {
+        "ticker": "AEGISLOG.NS",
+        "name": "Aegis Logistics Limited",
+        "sector": "Energy"
+      },
+      {
+        "ticker": "CARLINDIA.NS",
+        "name": "Carlsberg India Limited",
+        "sector": "Consumer Defensive"
+      },
+      {
+        "ticker": "INOXGREEN.NS",
+        "name": "Inox Green Energy Services Limited",
+        "sector": "Utilities"
+      },
+      {
+        "ticker": "KOVAI.NS",
+        "name": "Kovai Medical Center and Hospital Limited",
+        "sector": "Healthcare"
+      },
+      {
+        "ticker": "NAUKRI.NS",
+        "name": "Info Edge (India) Limited",
+        "sector": "Communication Services"
+      },
+      {
+        "ticker": "KFINTECH.NS",
+        "name": "KFin Technologies Limited",
+        "sector": "Technology"
+      },
+      {
+        "ticker": "DBL.NS",
+        "name": "Dilip Buildcon Limited",
+        "sector": "Industrials"
+      }
+    ],
+    "spare": [
+      {
+        "ticker": "LEMONTREE.NS",
+        "name": "Lemon Tree Hotels Limited",
+        "sector": "Consumer Cyclical"
+      },
+      {
+        "ticker": "SHARDACROP.NS",
+        "name": "Sharda Cropchem Limited",
+        "sector": "Basic Materials"
+      },
+      {
+        "ticker": "CHENNPETRO.NS",
+        "name": "Chennai Petroleum Corporation Limited",
+        "sector": "Energy"
+      },
+      {
+        "ticker": "BAJAJHIND.NS",
+        "name": "Bajaj Hindusthan Sugar Limited",
+        "sector": "Consumer Defensive"
+      },
+      {
+        "ticker": "KPIGREEN.NS",
+        "name": "KPI Green Energy Limited",
+        "sector": "Utilities"
+      }
+    ],
+    "drawn_from": 984
+  },
+  "US": {
+    "test": [
+      {
+        "ticker": "HTO",
+        "name": "H2O America",
+        "sector": "Utilities"
+      },
+      {
+        "ticker": "SOBO",
+        "name": "South Bow Corporation",
+        "sector": "Energy"
+      },
+      {
+        "ticker": "CODI",
+        "name": "Compass Diversified",
+        "sector": "Industrials"
+      },
+      {
+        "ticker": "FCX",
+        "name": "Freeport-McMoRan Inc.",
+        "sector": "Basic Materials"
+      },
+      {
+        "ticker": "BCE",
+        "name": "BCE Inc.",
+        "sector": "Communication Services"
+      },
+      {
+        "ticker": "MSI",
+        "name": "Motorola Solutions, Inc.",
+        "sector": "Technology"
+      },
+      {
+        "ticker": "ABEV",
+        "name": "Ambev S.A.",
+        "sector": "Consumer Defensive"
+      },
+      {
+        "ticker": "VOR",
+        "name": "Vor Biopharma Inc.",
+        "sector": "Healthcare"
+      },
+      {
+        "ticker": "DRVN",
+        "name": "Driven Brands Holdings Inc.",
+        "sector": "Consumer Cyclical"
+      },
+      {
+        "ticker": "OGE",
+        "name": "OGE Energy Corp.",
+        "sector": "Utilities"
+      },
+      {
+        "ticker": "TRGP",
+        "name": "Targa Resources Corp.",
+        "sector": "Energy"
+      },
+      {
+        "ticker": "HRI",
+        "name": "Herc Holdings Inc.",
+        "sector": "Industrials"
+      },
+      {
+        "ticker": "REX",
+        "name": "REX American Resources Corporation",
+        "sector": "Basic Materials"
+      },
+      {
+        "ticker": "STGW",
+        "name": "Stagwell Inc.",
+        "sector": "Communication Services"
+      },
+      {
+        "ticker": "GTLB",
+        "name": "GitLab Inc.",
+        "sector": "Technology"
+      }
+    ],
+    "spare": [
+      {
+        "ticker": "HLF",
+        "name": "Herbalife Ltd.",
+        "sector": "Consumer Defensive"
+      },
+      {
+        "ticker": "TNDM",
+        "name": "Tandem Diabetes Care, Inc.",
+        "sector": "Healthcare"
+      },
+      {
+        "ticker": "SCI",
+        "name": "Service Corporation International",
+        "sector": "Consumer Cyclical"
+      },
+      {
+        "ticker": "NWN",
+        "name": "Northwest Natural Holding Company",
+        "sector": "Utilities"
+      },
+      {
+        "ticker": "VLO",
+        "name": "Valero Energy Corporation",
+        "sector": "Energy"
+      }
+    ],
+    "drawn_from": 1927
+  }
+}

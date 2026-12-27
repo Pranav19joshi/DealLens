@@ -3,7 +3,7 @@
 from deallens.engine.blend import blend, midpoint_gap, mix
 from deallens.engine.comps import value_comps
 from deallens.engine.dcf import value_dcf
-from deallens.engine.learned import value_learned
+from deallens.engine.learned import has_profit, value_learned
 from deallens.engine.wacc import compute_wacc
 from deallens.schemas import (
     ODD_PROFIT,
@@ -116,15 +116,16 @@ def value_company(
         blended, disagree = blend(comps.equity, dcf.equity if dcf else None, assumptions.blend)
         if disagree:
             warnings.append("Comps and DCF midpoints are far apart")
+        methods = blended
         if learned and (share := assumptions.blend.learned_weight):
-            blended = mix(learned, blended, share)
+            blended = mix(learned, methods, share)
         if fin.ebitda is None:
             confidence = Confidence.LOW
             warnings.append("Profit isn't known, so the value comes from sales alone and can be far off")
         if assumptions.doubts:
             doubts = find_doubts(fin, comps, claims, assumptions.doubts)
             far = assumptions.doubts.learned_gap
-            if learned and far and blended.mid > 0 and not blended.mid / far < learned.mid < blended.mid * far:
+            if learned and far and not methods.mid / far < learned.mid < methods.mid * far:
                 doubts.append("Prices learned from many listed companies give a very different value")
             for _ in doubts:
                 confidence = confidence.lowered()
@@ -147,8 +148,13 @@ def value_company(
 
     limit = assumptions.comps.max_debt_share
     if blended and limit is not None and claims > limit * comps.enterprise_value.mid:
-        blended, confidence = None, Confidence.LOW
-        warnings.append("Debt is too large next to the value of the business, so what is left for the shares can't be valued reliably")
+        confidence = Confidence.LOW
+        if learned and assumptions.blend.learned_weight and has_profit(fin.net_income, fin.revenue):
+            blended = learned
+            warnings.append("Debt is very large, so the value comes only from what profitable listed companies cost")
+        else:
+            blended = None
+            warnings.append("Debt is too large next to the value of the business, so what is left for the shares can't be valued reliably")
 
     typical = assumptions.doubts.typical_error[confidence.value] if assumptions.doubts and blended else None
     if typical and blended.mid > 0:

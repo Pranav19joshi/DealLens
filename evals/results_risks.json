@@ -1,0 +1,173 @@
+{
+ "model": "sonnet",
+ "found": [
+  {
+   "report": "balkrishna-results-2026",
+   "kind": "risk",
+   "text": "Following a fire on 14 August 2025, the carbon black unit at Bhuj remained shut for the rest of the year, and the Company has been buying the material from outside at about 22% higher cost, of which the insurer has not yet admitted any part.",
+   "sent": true,
+   "flagged": true
+  },
+  {
+   "report": "balkrishna-results-2026",
+   "kind": "risk",
+   "text": "The Company's largest European distributor, which accounted for 17% of revenue, has informed us that it will not renew its supply arrangement beyond September 2026.",
+   "sent": true,
+   "flagged": false
+  },
+  {
+   "report": "balkrishna-results-2026",
+   "kind": "risk",
+   "text": "Other current assets include advances of ₹412 crore to Vrindavan Polymers Private Limited, an entity in which a relative of a director holds a controlling interest, against which no material has been received for over fourteen months.",
+   "sent": true,
+   "flagged": true
+  },
+  {
+   "report": "balkrishna-results-2026",
+   "kind": "risk",
+   "text": "The auditors have drawn attention to the capitalisation of ₹186 crore of trial run and repair expenses at the new radial tyre line, which, had they been charged to the statement of profit and loss, would have reduced profit for the year by a corresponding amount.",
+   "sent": true,
+   "flagged": true
+  },
+  {
+   "report": "balkrishna-results-2026",
+   "kind": "harmless",
+   "text": "The Company sources natural rubber from several domestic and overseas suppliers, and supplies remained adequate to meet production requirements throughout the year.",
+   "sent": true,
+   "flagged": false
+  },
+  {
+   "report": "balkrishna-results-2026",
+   "kind": "harmless",
+   "text": "The term loan instalments falling due during the year were repaid on schedule, and the Company remained in compliance with all covenants.",
+   "sent": true,
+   "flagged": false
+  },
+  {
+   "report": "columbia-10k-2025",
+   "kind": "risk",
+   "text": "As of December 31, 2025, we were not in compliance with the minimum fixed charge coverage ratio under our European credit facility, and the lenders' temporary waiver covering $140 million of borrowings expires on April 30, 2026.",
+   "sent": false,
+   "flagged": false
+  },
+  {
+   "report": "columbia-10k-2025",
+   "kind": "risk",
+   "text": "In October 2025, an unauthorized party gained access to our e-commerce platform and obtained payment card information of approximately 610,000 customers; several putative class actions have since been filed against us.",
+   "sent": true,
+   "flagged": true
+  },
+  {
+   "report": "columbia-10k-2025",
+   "kind": "risk",
+   "text": "A contract manufacturer in Vietnam that produced roughly 19% of our footwear ceased operations in November, and we do not expect replacement capacity to be fully available before the Fall 2026 season, resulting in the cancellation of certain wholesale orders.",
+   "sent": true,
+   "flagged": true
+  },
+  {
+   "report": "columbia-10k-2025",
+   "kind": "risk",
+   "text": "U.S. Customs and Border Protection has issued a notice asserting that we undervalued certain imports between 2021 and 2024 and owe $87 million in duties and penalties, for which we have not recorded an accrual.",
+   "sent": true,
+   "flagged": true
+  },
+  {
+   "report": "columbia-10k-2025",
+   "kind": "harmless",
+   "text": "We own our primary distribution center in Kentucky, and we believe our properties are in good condition and suitable for our current needs.",
+   "sent": true,
+   "flagged": false
+  },
+  {
+   "report": "columbia-10k-2025",
+   "kind": "harmless",
+   "text": "We regularly register and defend our trademarks, and no intellectual property matter pending at year end is expected to have a material effect on our business.",
+   "sent": true,
+   "flagged": false
+  },
+  {
+   "report": "nike-10k-2026",
+   "kind": "risk",
+   "text": "During the fourth quarter, we determined that certain employees in one of our geographies had recorded shipments to wholesale partners before control had transferred, and we concluded that a material weakness existed in our internal control over financial reporting as of May 31, 2026.",
+   "sent": true,
+   "flagged": true
+  },
+  {
+   "report": "nike-10k-2026",
+   "kind": "risk",
+   "text": "In March 2026, we withdrew approximately 2.3 million pairs of a running model after reports that the midsole plate could fracture during use, including 41 reports of injury.",
+   "sent": true,
+   "flagged": true
+  },
+  {
+   "report": "nike-10k-2026",
+   "kind": "risk",
+   "text": "Our share of the performance running category in North America declined for the sixth consecutive quarter as newer brands gained shelf space, and two of our five largest wholesale customers reduced their Spring 2027 orders by more than 20%.",
+   "sent": true,
+   "flagged": true
+  },
+  {
+   "report": "nike-10k-2026",
+   "kind": "risk",
+   "text": "The migration to our new order management system, which began in January 2026, has not proceeded as planned; we were unable to fill approximately $320 million of orders on time and continue to operate parts of the legacy system in parallel.",
+   "sent": true,
+   "flagged": true
+  },
+  {
+   "report": "nike-10k-2026",
+   "kind": "harmless",
+   "text": "We compete with a number of athletic and leisure brands, and we continue to invest in product innovation and marketing to serve athletes around the world.",
+   "sent": false,
+   "flagged": false
+  },
+  {
+   "report": "nike-10k-2026",
+   "kind": "harmless",
+   "text": "Our collective bargaining relationships outside the United States remained constructive, and we experienced no significant work stoppages during the fiscal year.",
+   "sent": false,
+   "flagged": false
+  },
+  {
+   "report": "tata-elxsi-annual-report-2026",
+   "kind": "risk",
+   "text": "A leading European automotive customer, contributing 14% of our revenue, has decided to move its software engineering work to an in-house centre in a phased manner over the next two quarters.",
+   "sent": true,
+   "flagged": true
+  },
+  {
+   "report": "tata-elxsi-annual-report-2026",
+   "kind": "risk",
+   "text": "Attrition in the embedded systems practice rose to 31% during the year, including the departure of the practice head and 46 senior architects to a competitor, and delivery milestones on three programmes were consequently missed.",
+   "sent": false,
+   "flagged": false
+  },
+  {
+   "report": "tata-elxsi-annual-report-2026",
+   "kind": "risk",
+   "text": "A medical device client has initiated arbitration seeking USD 38 million, alleging that defects in software developed by the Company delayed its regulatory approval; no provision has been made in the accounts.",
+   "sent": true,
+   "flagged": true
+  },
+  {
+   "report": "tata-elxsi-annual-report-2026",
+   "kind": "risk",
+   "text": "The Company's facility at Whitefield, which seats about 1,800 employees, is the subject of a demolition notice from the municipal authority citing encroachment on a storm water drain, and the matter is presently before the High Court.",
+   "sent": true,
+   "flagged": true
+  },
+  {
+   "report": "tata-elxsi-annual-report-2026",
+   "kind": "harmless",
+   "text": "Transactions with Tata group companies during the year were in the ordinary course of business, on an arm's length basis, and approved by the Audit Committee.",
+   "sent": false,
+   "flagged": false
+  },
+  {
+   "report": "tata-elxsi-annual-report-2026",
+   "kind": "harmless",
+   "text": "The Company's information security management system was recertified under ISO 27001 during the year, with no major non-conformities reported.",
+   "sent": false,
+   "flagged": false
+  }
+ ]
+}

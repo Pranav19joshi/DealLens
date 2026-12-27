@@ -15,13 +15,13 @@ One fixed pipeline runs seven stages in order:
 | Extract | Ticker: gets statements and prices from Yahoo Finance. PDF: AI copies the figures, code finds each one on its page | PDF only |
 | Validate | Looks for figures that don't add up. For a PDF, you check and confirm the numbers | No |
 | Peers | AI suggests similar companies, code checks each one | Yes |
-| Risk | Debt and cash ratios in code; AI reads recent news, or passages of the PDF | Yes |
-| Valuation | Peer multiples (70%) and discounted cash flow (30%) | No |
+| Risk | Debt and cash ratios in code; AI reads recent news and a US company's newest report, or the PDF | Yes |
+| Valuation | Peer multiples (42%), discounted cash flow (18%) and prices learned from 768 listed companies (40%) | No |
 | Verdict | Compares the asking price with the fair value and risk | No |
 | Memo | AI writes the text, code fills in the numbers | Yes |
 
 - **Python does all the math and picks the verdict.** The AI never calculates a value.
-- **AI answers are checked.** Suggested companies must exist and pass size and growth filters. A risk only counts if its quote is found in the news story or PDF. A figure that isn't in the PDF is never used.
+- **AI answers are checked.** Suggested companies must exist and pass size and growth filters. A risk only counts if its quote is found in the news story, report or PDF. A figure that isn't in the PDF is never used.
 - **The asking price can't influence the valuation.** Only the verdict and the memo see it. If a PDF states a price, it is removed before the AI reads the text.
 - **Runs can be resumed.** Every stage is saved, so a retry continues from the one that failed.
 
@@ -94,7 +94,7 @@ Run the tests, which need no internet or API key:
 | `deallens/engine/` | The valuation math; no AI, network or web code |
 | `deallens/stages/` | Extract, peers, risk and memo |
 | `deallens/llm/` | Groq, Gemini and Claude, behind one interface |
-| `deallens/data/` | Yahoo Finance prices, news, exchange rates and PDF reading |
+| `deallens/data/` | Yahoo Finance prices, news, company reports, exchange rates and PDF reading |
 | `api/` | FastAPI server |
 | `frontend/` | Next.js, React, TypeScript and Tailwind |
 | `config/` | Valuation settings and market rates |
@@ -110,20 +110,25 @@ Tested on Dec 27, 2026 on 30 companies drawn at random (15 Indian, 15 US), none 
 
 | Method | Companies valued | Middle miss | Within 25% of the market |
 |---|---|---|---|
-| **DealLens** | 27 of 30 | 38% | 9 |
-| Only similar companies | 30 of 30 | 42% | 8 |
-| Only future cash (DCF) | 26 of 30 | 37% | 9 |
-| Only prices learned from 521 companies | 30 of 30 | 32% | 12 |
-| Just the industry's usual multiple | 30 of 30 | 42% | 7 |
+| **DealLens** | 29 of 30 | 39% | 9 |
+| DealLens before learned prices were mixed in | 28 of 30 | 43% | 11 |
+| Only similar companies | 30 of 30 | 57% | 11 |
+| Only future cash (DCF) | 26 of 30 | 50% | 8 |
+| Only learned prices | 28 of 30 | 43% | 8 |
+| Just the industry's usual multiple | 28 of 30 | 69% | 8 |
 
-- **It isn't a proven win over the industry's usual multiple.** DealLens was closer for 13 of 27 companies.
-- **The range held the market price for 13 of 27 companies.** That is what it is built to do: half of the time.
-- **The confidence rating helps only a little.** In the last two tests together, High was within 25% for 5 of 9 companies, Medium for 9 of 20 and Low for 5 of 24.
-- **Learned prices alone did best here, but not in the test before** (39%, against 31% for DealLens), so they stay a second opinion.
-- **Earlier tests, on other companies and with older rules:** middle miss 44%, then 31%. The differences are partly luck, because 30 companies is a small sample.
-- **PDF reading:** 21 of 24 figures from 4 real reports matched Yahoo within 1%. One of the others was a row the AI had skipped.
+- **It beat the industry's usual multiple** by more than chance would explain, and was closer for 17 of 27 companies. In the test before this one, with older rules, it didn't.
+- **Mixing in learned prices helped a little, but that isn't proven.** Fewer values were within 25%, while the very large misses shrank.
+- **US companies did much better than Indian ones:** a middle miss of 23% against 66%. Some of the Indian companies cost over 100 times their yearly profit, which no method here can explain. In the test before, India did better than the US.
+- **The range held the market price for 13 of 29 companies.** It is built to do that half of the time.
+- **Confidence only warns about bad values.** Over the last three tests, High and Medium were both within 25% for 43% of companies, and Low for 25%.
+- **Earlier tests, on other companies and with older rules:** middle miss 44%, 31% and 38%. Thirty companies is a small sample, so expect the number to move.
 
-Not tested: private companies, which have no market price to compare with, and how many real risks the AI finds.
+**Finding risks:** an AI wrote 16 serious problems and 8 harmless sentences, which were hidden in 4 real reports. With Claude, DealLens found 13 of the 16 and never called a harmless one a risk. The first version found 2, because it read too little of each report. Groq's free plan still reads only a few passages, so it misses far more.
+
+**PDF reading:** 21 of 24 figures from 4 real reports matched Yahoo within 1%. One of the others was a row the AI had skipped.
+
+Not tested: private companies, which have no market price to compare with.
 
 Show the full results:
 
@@ -131,19 +136,20 @@ Show the full results:
 .venv\Scripts\python.exe -m evals.run --report
 ```
 
+Repeat the risk test, with your own reports in `pdf/`:
+
+```powershell
+.venv\Scripts\python.exe -m evals.risks
+```
+
 ## Known limits
 
-- Values for US companies, heavy debt and thin profit are often far off. See above.
-
+- Values for heavy debt, thin profit and very expensive stocks are often far off. See above.
 - Results depend on which similar companies the AI picks, and those can change between runs.
-- The cash flow method comes out far below the market price for some Indian companies.
-- News risks come from headlines and summaries, not company filings. PDF risks come from passages picked by keywords, not the whole document.
+- Company reports are read only for US-listed companies, and only when Yahoo has them. For Indian companies, upload the annual report as a PDF.
+- A long report is read in part: the passages most likely to describe a problem, chosen by code.
+- Reading a long report with Claude uses about 50,000 extra tokens.
 - The AI can miss a row of a PDF or pick a wrong one, so the confirm screen matters.
 - Interest rates in `config/market.yaml` are updated by hand.
-
-## Planned
-
-- Better values for companies with heavy debt or little profit
-- A better DCF, which misses by the most
 
 DealLens is a learning project, not investment advice.

@@ -13,6 +13,7 @@ DEFAULT_MODEL = "gemini-helium"
 class GeminiProvider:
     name = "gemini"
     document_chars = 100_000
+    risk_chars = 200_000  # of a long report, read for risks
 
     def __init__(self, api_key: str | None = None, model: str | None = None) -> None:
         key = api_key or os.environ.get("GEMINI_API_KEY", "").strip()

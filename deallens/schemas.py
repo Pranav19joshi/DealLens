@@ -167,6 +167,8 @@ class LearnedModel(Model):
     means: list[float]
     spreads: list[float]
     half_range: float = Field(description="Half of unseen companies were closer than this")
+    shares: "LearnedModel | None" = Field(default=None, description="The same for the value of the shares / EBITDA")
+    profit: "LearnedModel | None" = Field(default=None, description="The same for the value of the shares / net income")
 
 
 class Assumptions(Model):
@@ -474,7 +476,8 @@ class Risks(Model):
     qual_flags: list[QualFlag] = []
     protections: list[str] = []
     news_count: int = Field(default=0, description="Stories read; 0 means only ratios were checked")
-    passage_count: int = Field(default=0, description="Passages of the PDF read")
+    passage_count: int = Field(default=0, description="Passages of the PDF or the filing read")
+    filing: str | None = Field(default=None, description="The company report read in ticker mode")
     notes: list[str] = Field(default=[], description="What couldn't be checked")
 
 

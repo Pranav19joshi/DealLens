@@ -30,7 +30,7 @@ export default function Risks({ risks, currency, runId }: { risks: NonNullable<R
   const news = risks.news_count > 0 || risks.qual_flags.length > 0;
   const empty = !risks.quant_flags.length && !risks.qual_flags.length;
   return (
-    <Section title="Risks" note={`Overall ${risks.risk_tier}. ${risks.passage_count ? "Based on ratios and parts of the PDF." : news ? "Based on ratios and news headlines, not company filings." : "Based on ratios only."}`}>
+    <Section title="Risks" note={`Overall ${risks.risk_tier}. ${risks.filing ? `Based on ratios, news and the ${risks.filing}.` : risks.passage_count ? "Based on ratios and parts of the PDF." : news ? "Based on ratios and news headlines, not company filings." : "Based on ratios only."}`}>
       {empty && <p className="text-sm text-soft">Nothing was found in what was checked. That doesn&apos;t mean there are no risks.</p>}
       <div className="grid gap-4 md:grid-cols-2">
         {risks.quant_flags.map((f) => (

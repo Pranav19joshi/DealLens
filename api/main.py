@@ -18,6 +18,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from deallens.data.errors import MarketDataError
 from deallens.data.fx import get_rate
 from deallens.data.market import YahooSource
+from deallens.data.filings import fetch_filing
 from deallens.data.news import fetch_news
 from deallens.llm.base import LLMError, LLMProvider
 from deallens.llm.providers import make_provider
@@ -62,7 +63,7 @@ class Confirmation(Price):
 
 async def execute_live(run: Run, provider: LLMProvider) -> None:
     # A new source for each run, so prices aren't kept for as long as the server is open.
-    await execute(run, provider, YahooSource(), get_rate, fetch_news)
+    await execute(run, provider, YahooSource(), get_rate, fetch_news, fetch_filing)
 
 
 def state_of(run: Run, active: bool) -> str:

@@ -1,0 +1,1338 @@
+{
+ "version": "206be4df8807",
+ "companies": {
+  "SEIL.NS": {
+   "ticker": "SEIL.NS",
+   "name": "Shanti Educational Initiatives Limited",
+   "country": "IN",
+   "industry": "Education & Training Services",
+   "market": 2735.228928,
+   "now": {
+    "comps": 23.027402265565968,
+    "dcf": 9.496448163888425,
+    "learned": 39.67182562086306,
+    "blended": 25.48046757380207,
+    "low": 16.422299730250803,
+    "high": 68.67577415013737,
+    "peers": [
+     "COMPUSOFT.NS",
+     "NAVNETEDUL.NS",
+     "APTECHT.NS",
+     "SCHAND.NS",
+     "MTEDUCARE.NS",
+     "EXCELSOFT.NS"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 23.027402265565968,
+    "dcf": 9.496448163888425,
+    "learned": 39.67182562086306,
+    "blended": 18.968116035062703,
+    "low": 11.86794331736283,
+    "high": 76.0987491559071,
+    "peers": [
+     "COMPUSOFT.NS",
+     "NAVNETEDUL.NS",
+     "APTECHT.NS",
+     "SCHAND.NS",
+     "MTEDUCARE.NS",
+     "EXCELSOFT.NS"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 36.80014466873905,
+   "hard": true
+  },
+  "NTPCGREEN.NS": {
+   "ticker": "NTPCGREEN.NS",
+   "name": "NTPC Green Energy Limited",
+   "country": "IN",
+   "industry": "Utilities - Renewable",
+   "market": 66483.7423104,
+   "now": {
+    "comps": 21079.56885697665,
+    "dcf": null,
+    "learned": 39923.84128130481,
+    "blended": 27215.10175945408,
+    "low": 7758.067901122032,
+    "high": 50782.36062177584,
+    "peers": [
+     "ACMESOLAR.NS",
+     "ADANIGREEN.NS",
+     "CLEANMAX.NS",
+     "GREENPOWER.NS",
+     "INOXGREEN.NS",
+     "NLCINDIA.NS"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 21079.56885697665,
+    "dcf": null,
+    "learned": 39923.84128130481,
+    "blended": 21079.56885697665,
+    "low": 3386.4243433058364,
+    "high": 45820.479685187405,
+    "peers": [
+     "ACMESOLAR.NS",
+     "ADANIGREEN.NS",
+     "CLEANMAX.NS",
+     "GREENPOWER.NS",
+     "INOXGREEN.NS",
+     "NLCINDIA.NS"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 20209.70924441518,
+   "hard": true
+  },
+  "PVRINOX.NS": {
+   "ticker": "PVRINOX.NS",
+   "name": "PVR INOX Limited",
+   "country": "IN",
+   "industry": "Entertainment",
+   "market": 15735.43936,
+   "now": {
+    "comps": 11810.101661159933,
+    "dcf": 16953.84701332187,
+    "learned": 23589.355295839567,
+    "blended": 16766.334793428625,
+    "low": 11177.556528952417,
+    "high": 25149.502190142935,
+    "peers": [
+     "CINELINE.NS",
+     "UFO.NS",
+     "MUKTAARTS.NS",
+     "603103.SS",
+     "079160.KS",
+     "CNK"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 11810.101661159933,
+    "dcf": 16953.84701332187,
+    "learned": 23589.355295839567,
+    "blended": 13353.225266808515,
+    "low": 8902.150177872343,
+    "high": 20029.837900212773,
+    "peers": [
+     "CINELINE.NS",
+     "UFO.NS",
+     "MUKTAARTS.NS",
+     "603103.SS",
+     "079160.KS",
+     "CNK"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 29377.345121032555,
+   "hard": true
+  },
+  "GUJTHEM.NS": {
+   "ticker": "GUJTHEM.NS",
+   "name": "Gujarat Themis Biosyn Limited",
+   "country": "IN",
+   "industry": "Drug Manufacturers - Specialty & Generic",
+   "market": 4488.6142976,
+   "now": {
+    "comps": -338.6848385326632,
+    "dcf": null,
+    "learned": 405.0945734297232,
+    "blended": 405.0945734297232,
+    "low": 270.0630489531488,
+    "high": 607.6418601445848,
+    "peers": [
+     "ALIVUS.NS",
+     "SUPRIYA.NS",
+     "SOLARA.NS",
+     "AARTIDRUGS.NS",
+     "ANUHPHR.NS",
+     "ADVENZYMES.NS",
+     "BAJAJHCARE.NS"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": -338.6848385326632,
+    "dcf": null,
+    "learned": 405.0945734297232,
+    "blended": null,
+    "low": null,
+    "high": null,
+    "peers": [
+     "ALIVUS.NS",
+     "SUPRIYA.NS",
+     "SOLARA.NS",
+     "AARTIDRUGS.NS",
+     "ANUHPHR.NS",
+     "ADVENZYMES.NS",
+     "BAJAJHCARE.NS"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 56.189589942388466,
+   "hard": true
+  },
+  "PAYTM.NS": {
+   "ticker": "PAYTM.NS",
+   "name": "One97 Communications Limited",
+   "country": "IN",
+   "industry": "Software - Infrastructure",
+   "market": 103517.8409984,
+   "now": {
+    "comps": 28257.246030926486,
+    "dcf": 25756.213230434445,
+    "learned": 25406.284200949038,
+    "blended": 26646.599393029817,
+    "low": 17764.39959535321,
+    "high": 39969.89908954473,
+    "peers": [
+     "MOBIKWIK.NS",
+     "PINELABS.NS",
+     "ZAGGLE.NS",
+     "NPST.NS",
+     "GROWW.NS",
+     "CCAVENUE.NS"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 28257.246030926486,
+    "dcf": 25756.213230434445,
+    "learned": 25406.284200949038,
+    "blended": 27506.93619077887,
+    "low": 18337.957460519247,
+    "high": 41260.404286168305,
+    "peers": [
+     "MOBIKWIK.NS",
+     "PINELABS.NS",
+     "ZAGGLE.NS",
+     "NPST.NS",
+     "GROWW.NS",
+     "CCAVENUE.NS"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 27959.030164096446,
+   "hard": true
+  },
+  "QPOWER.NS": {
+   "ticker": "QPOWER.NS",
+   "name": "Quality Power Electrical Equipments Limited",
+   "country": "IN",
+   "industry": "Electrical Equipment & Parts",
+   "market": 13926.8931584,
+   "now": {
+    "comps": 11819.12606685882,
+    "dcf": 7591.261583469682,
+    "learned": 8276.429693395252,
+    "blended": 9574.31307505601,
+    "low": 6382.875383370673,
+    "high": 14361.469612584016,
+    "peers": [
+     "GVT&D.NS",
+     "POWERINDIA.NS",
+     "YASHHV.BO",
+     "ATLANTAELE.NS",
+     "MODINSU.BO",
+     "S&SPOWER.NS"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 11819.12606685882,
+    "dcf": 7591.261583469682,
+    "learned": 8276.429693395252,
+    "blended": 10550.76672184208,
+    "low": 7033.844481228053,
+    "high": 15826.150082763119,
+    "peers": [
+     "GVT&D.NS",
+     "POWERINDIA.NS",
+     "YASHHV.BO",
+     "ATLANTAELE.NS",
+     "MODINSU.BO",
+     "S&SPOWER.NS"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 6010.112300023679,
+   "hard": false
+  },
+  "FMGOETZE.NS": {
+   "ticker": "FMGOETZE.NS",
+   "name": "Federal-Mogul Goetze (India) Limited",
+   "country": "IN",
+   "industry": "Auto Parts",
+   "market": 2225.5632384,
+   "now": {
+    "comps": 3546.5695672541665,
+    "dcf": 2781.660779818004,
+    "learned": 4367.6649354521805,
+    "blended": 3703.007768617432,
+    "low": 2750.527733821236,
+    "high": 5106.322995991622,
+    "peers": [
+     "IPRINGLTD.NS",
+     "SAMKRG.BO",
+     "SUNDRMFAST.NS",
+     "TALBROAUTO.NS",
+     "RML.NS",
+     "RICOAUTO.NS"
+    ],
+    "confidence": "High"
+   },
+   "before": {
+    "comps": 3546.5695672541665,
+    "dcf": 2781.660779818004,
+    "learned": 4367.6649354521805,
+    "blended": 3317.0969310233177,
+    "low": 2591.481977361967,
+    "high": 4355.526201005848,
+    "peers": [
+     "IPRINGLTD.NS",
+     "SAMKRG.BO",
+     "SUNDRMFAST.NS",
+     "TALBROAUTO.NS",
+     "RML.NS",
+     "RICOAUTO.NS"
+    ],
+    "confidence": "High"
+   },
+   "industry_multiple": 4609.610773520003,
+   "hard": false
+  },
+  "ALKYLAMINE.NS": {
+   "ticker": "ALKYLAMINE.NS",
+   "name": "Alkyl Amines Chemicals Limited",
+   "country": "IN",
+   "industry": "Specialty Chemicals",
+   "market": 7489.122304,
+   "now": {
+    "comps": 5268.727694889333,
+    "dcf": 2473.4535626745173,
+    "learned": 6201.298019860746,
+    "blended": 5068.084329211949,
+    "low": 3699.0977600785686,
+    "high": 6841.9138444361315,
+    "peers": [
+     "BALAMINES.NS",
+     "DEEPAKNTR.NS",
+     "VINATIORGA.NS",
+     "GNFC.NS",
+     "VALIANTORG.NS",
+     "JUBLINGREA.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 5268.727694889333,
+    "dcf": 2473.4535626745173,
+    "learned": 6201.298019860746,
+    "blended": 4430.145455224889,
+    "low": 3281.58922609251,
+    "high": 5980.696364553601,
+    "peers": [
+     "BALAMINES.NS",
+     "DEEPAKNTR.NS",
+     "VINATIORGA.NS",
+     "GNFC.NS",
+     "VALIANTORG.NS",
+     "JUBLINGREA.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 8558.049462796856,
+   "hard": false
+  },
+  "AEGISLOG.NS": {
+   "ticker": "AEGISLOG.NS",
+   "name": "Aegis Logistics Limited",
+   "country": "IN",
+   "industry": "Oil & Gas Refining & Marketing",
+   "market": 59652.1254912,
+   "now": {
+    "comps": 23169.558457744686,
+    "dcf": 17138.939168080396,
+    "learned": 15437.437790749758,
+    "blended": 18758.382337175775,
+    "low": 12489.150164927394,
+    "high": 27783.732345284105,
+    "peers": [
+     "ATGL.NS",
+     "MGL.NS",
+     "IGL.NS",
+     "JSWINFRA.NS",
+     "GPPL.NS",
+     "ADANIPORTS.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 23169.558457744686,
+    "dcf": 17138.939168080396,
+    "learned": 15437.437790749758,
+    "blended": 21360.372670845398,
+    "low": 14108.417266605642,
+    "high": 31595.643154795205,
+    "peers": [
+     "ATGL.NS",
+     "MGL.NS",
+     "IGL.NS",
+     "JSWINFRA.NS",
+     "GPPL.NS",
+     "ADANIPORTS.NS"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 10719.029095379405,
+   "hard": false
+  },
+  "INOXGREEN.NS": {
+   "ticker": "INOXGREEN.NS",
+   "name": "Inox Green Energy Services Limited",
+   "country": "IN",
+   "industry": "Utilities - Renewable",
+   "market": 5135.9350784,
+   "now": {
+    "comps": 1165.793919078245,
+    "dcf": 1466.0778789233896,
+    "learned": 1852.7178141507272,
+    "blended": 1467.210452393739,
+    "low": 978.1403015958259,
+    "high": 2200.8156785906085,
+    "peers": [
+     "INOXWIND.NS",
+     "POWERMECH.NS",
+     "SWSOLAR.NS",
+     "SANGHVIMOV.NS",
+     "SUZLON.NS",
+     "KPIGREEN.NS"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 1165.793919078245,
+    "dcf": 1466.0778789233896,
+    "learned": 1852.7178141507272,
+    "blended": 1255.8791070317884,
+    "low": 837.2527380211923,
+    "high": 1883.8186605476826,
+    "peers": [
+     "INOXWIND.NS",
+     "POWERMECH.NS",
+     "SWSOLAR.NS",
+     "SANGHVIMOV.NS",
+     "SUZLON.NS",
+     "KPIGREEN.NS"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 1588.2413139047699,
+   "hard": false
+  },
+  "KOVAI.NS": {
+   "ticker": "KOVAI.NS",
+   "name": "Kovai Medical Center and Hospital Limited",
+   "country": "IN",
+   "industry": "Medical Care Facilities",
+   "market": 8096.72704,
+   "now": {
+    "comps": 14388.552624215723,
+    "dcf": 9624.037840001673,
+    "learned": 9145.942412269538,
+    "blended": 11272.967736165961,
+    "low": 8558.11880043207,
+    "high": 14429.39870229243,
+    "peers": [
+     "RAINBOW.NS",
+     "JLHL.NS",
+     "FORTIS.NS",
+     "MEDANTA.NS",
+     "ASTERDM.NS",
+     "HCG.NS",
+     "INDRAMEDCO.NS",
+     "AGARWALEYE.NS",
+     "LALPATHLAB.NS"
+    ],
+    "confidence": "High"
+   },
+   "before": {
+    "comps": 14388.552624215723,
+    "dcf": 9624.037840001673,
+    "learned": 9145.942412269538,
+    "blended": 12959.198188951508,
+    "low": 10124.373585118366,
+    "high": 16587.773681857932,
+    "peers": [
+     "RAINBOW.NS",
+     "JLHL.NS",
+     "FORTIS.NS",
+     "MEDANTA.NS",
+     "ASTERDM.NS",
+     "HCG.NS",
+     "INDRAMEDCO.NS",
+     "AGARWALEYE.NS",
+     "LALPATHLAB.NS"
+    ],
+    "confidence": "High"
+   },
+   "industry_multiple": 9507.108227654988,
+   "hard": false
+  },
+  "NAUKRI.NS": {
+   "ticker": "NAUKRI.NS",
+   "name": "Info Edge (India) Limited",
+   "country": "IN",
+   "industry": "Internet Content & Information",
+   "market": 76996.1754624,
+   "now": {
+    "comps": 16636.45336167477,
+    "dcf": 25737.174086344345,
+    "learned": 22031.69979280532,
+    "blended": 20391.640586870282,
+    "low": 13594.427057913521,
+    "high": 30587.46088030542,
+    "peers": [
+     "INDIAMART.NS",
+     "CARTRADE.NS",
+     "MATRIMONY.NS",
+     "QUESS.NS",
+     "TEAMLEASE.NS",
+     "BZ"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 16636.45336167477,
+    "dcf": 25737.174086344345,
+    "learned": 22031.69979280532,
+    "blended": 19366.669579075642,
+    "low": 12911.113052717095,
+    "high": 29050.004368613463,
+    "peers": [
+     "INDIAMART.NS",
+     "CARTRADE.NS",
+     "MATRIMONY.NS",
+     "QUESS.NS",
+     "TEAMLEASE.NS",
+     "BZ"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 22403.880671588,
+   "hard": false
+  },
+  "KFINTECH.NS": {
+   "ticker": "KFINTECH.NS",
+   "name": "KFin Technologies Limited",
+   "country": "IN",
+   "industry": "Software - Application",
+   "market": 16676.5461504,
+   "now": {
+    "comps": 14706.987788962431,
+    "dcf": 11225.031618095545,
+    "learned": 10524.16227360783,
+    "blended": 12308.106060965347,
+    "low": 9117.115600715071,
+    "high": 16615.94318230322,
+    "peers": [
+     "CAMS.NS",
+     "CDSL.NS",
+     "NSDL.BO",
+     "PROTEAN.NS",
+     "ALANKIT.NS",
+     "CPU.AX"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 14706.987788962431,
+    "dcf": 11225.031618095545,
+    "learned": 10524.16227360783,
+    "blended": 13662.400937702365,
+    "low": 10120.29699089064,
+    "high": 18444.241265898192,
+    "peers": [
+     "CAMS.NS",
+     "CDSL.NS",
+     "NSDL.BO",
+     "PROTEAN.NS",
+     "ALANKIT.NS",
+     "CPU.AX"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 10029.630924997105,
+   "hard": false
+  },
+  "LEMONTREE.NS": {
+   "ticker": "LEMONTREE.NS",
+   "name": "Lemon Tree Hotels Limited",
+   "country": "IN",
+   "industry": "Lodging",
+   "market": 8985.88672,
+   "now": {
+    "comps": 6768.434336801672,
+    "dcf": 6970.227197214118,
+    "learned": 8795.071651411057,
+    "blended": 7556.2959544372015,
+    "low": 5037.530636291468,
+    "high": 12912.718888038504,
+    "peers": [
+     "THELEELA.NS",
+     "JUNIPER.NS",
+     "ITCHOTELS.NS",
+     "SAMHI.NS",
+     "PARKHOTELS.NS",
+     "TAJGVK.NS",
+     "EIHOTEL.NS",
+     "ORIENTHOT.NS",
+     "MHRIL.NS",
+     "THOMASCOOK.NS"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 6768.434336801672,
+    "dcf": 6970.227197214118,
+    "learned": 8795.071651411057,
+    "blended": 6828.972194925405,
+    "low": 4552.64812995027,
+    "high": 12820.24355371414,
+    "peers": [
+     "THELEELA.NS",
+     "JUNIPER.NS",
+     "ITCHOTELS.NS",
+     "SAMHI.NS",
+     "PARKHOTELS.NS",
+     "TAJGVK.NS",
+     "EIHOTEL.NS",
+     "ORIENTHOT.NS",
+     "MHRIL.NS",
+     "THOMASCOOK.NS"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 11628.466546745873,
+   "hard": true
+  },
+  "SHARDACROP.NS": {
+   "ticker": "SHARDACROP.NS",
+   "name": "Sharda Cropchem Limited",
+   "country": "IN",
+   "industry": "Agricultural Inputs",
+   "market": 5638.780928,
+   "now": {
+    "comps": 17756.627473469624,
+    "dcf": 14792.296368879988,
+    "learned": 14057.104010412664,
+    "blended": 15681.446461143745,
+    "low": 11511.60184326295,
+    "high": 21104.857986865627,
+    "peers": [
+     "DHANUKA.NS",
+     "PIIND.NS",
+     "SUMICHEM.NS",
+     "UPL.NS",
+     "BAYERCROP.NS",
+     "RALLIS.NS",
+     "PUNJABCHEM.NS",
+     "NACLIND.NS",
+     "GODREJAGRO.NS",
+     "AARTIIND.NS"
+    ],
+    "confidence": "High"
+   },
+   "before": {
+    "comps": 17756.627473469624,
+    "dcf": 14792.296368879988,
+    "learned": 14057.104010412664,
+    "blended": 16867.32814209273,
+    "low": 13109.998992046243,
+    "high": 21590.180021878696,
+    "peers": [
+     "DHANUKA.NS",
+     "PIIND.NS",
+     "SUMICHEM.NS",
+     "UPL.NS",
+     "BAYERCROP.NS",
+     "RALLIS.NS",
+     "PUNJABCHEM.NS",
+     "NACLIND.NS",
+     "GODREJAGRO.NS",
+     "AARTIIND.NS"
+    ],
+    "confidence": "High"
+   },
+   "industry_multiple": 12692.898100780742,
+   "hard": false
+  },
+  "HTO": {
+   "ticker": "HTO",
+   "name": "H2O America",
+   "country": "US",
+   "industry": "Utilities - Regulated Water",
+   "market": 2694.26688,
+   "now": {
+    "comps": 2836.7884563170232,
+    "dcf": 1180.0249357170055,
+    "learned": 2322.5455141812513,
+    "blended": 2332.85858848593,
+    "low": 1728.0433988784664,
+    "high": 3149.3590944560056,
+    "peers": [
+     "AWR",
+     "GWRS",
+     "ARTNA",
+     "MSEX",
+     "AWK",
+     "YORW",
+     "CPK",
+     "MGEE"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 2836.7884563170232,
+    "dcf": 1180.0249357170055,
+    "learned": 2322.5455141812513,
+    "blended": 2339.759400137018,
+    "low": 1733.1551112126058,
+    "high": 3158.6751901849743,
+    "peers": [
+     "AWR",
+     "GWRS",
+     "ARTNA",
+     "MSEX",
+     "AWK",
+     "YORW",
+     "CPK",
+     "MGEE"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 2336.3242617571473,
+   "hard": true
+  },
+  "SOBO": {
+   "ticker": "SOBO",
+   "name": "South Bow Corporation",
+   "country": "US",
+   "industry": "Oil & Gas Midstream",
+   "market": 7616.19968,
+   "now": {
+    "comps": 7316.915802733225,
+    "dcf": 9485.798981938105,
+    "learned": 6790.6960358308825,
+    "blended": 7474.146408459946,
+    "low": 5379.386593524998,
+    "high": 10375.562419300806,
+    "peers": [
+     "PAA",
+     "KMI",
+     "WES",
+     "GEL",
+     "DTM",
+     "AM"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 7316.915802733225,
+    "dcf": 9485.798981938105,
+    "learned": 6790.6960358308825,
+    "blended": 7967.58075649469,
+    "low": 5901.911671477547,
+    "high": 10756.234021267832,
+    "peers": [
+     "PAA",
+     "KMI",
+     "WES",
+     "GEL",
+     "DTM",
+     "AM"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 8254.692260107071,
+   "hard": true
+  },
+  "CODI": {
+   "ticker": "CODI",
+   "name": "Compass Diversified",
+   "country": "US",
+   "industry": "Conglomerates",
+   "market": 1041.265792,
+   "now": {
+    "comps": 38.81033041071146,
+    "dcf": -357.09542486673377,
+    "learned": 1314.171514676958,
+    "blended": null,
+    "low": null,
+    "high": null,
+    "peers": [
+     "SPB",
+     "OXM",
+     "GHC",
+     "WWW",
+     "FOXF",
+     "YETI"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 38.81033041071146,
+    "dcf": -357.09542486673377,
+    "learned": 1314.171514676958,
+    "blended": null,
+    "low": null,
+    "high": null,
+    "peers": [
+     "SPB",
+     "OXM",
+     "GHC",
+     "WWW",
+     "FOXF",
+     "YETI"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 1907.0390428996445,
+   "hard": true
+  },
+  "FCX": {
+   "ticker": "FCX",
+   "name": "Freeport-McMoRan Inc.",
+   "country": "US",
+   "industry": "Copper",
+   "market": 73440.026624,
+   "now": {
+    "comps": 48762.09581341619,
+    "dcf": 92071.02578009533,
+    "learned": 105508.77907425286,
+    "blended": 76509.92291542495,
+    "low": 51006.61527694997,
+    "high": 114764.88437313742,
+    "peers": [
+     "SCCO",
+     "CENX",
+     "MLI",
+     "AA",
+     "NEM",
+     "HL"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 48762.09581341619,
+    "dcf": 92071.02578009533,
+    "learned": 105508.77907425286,
+    "blended": 61754.77480341994,
+    "low": 41169.84986894663,
+    "high": 92632.1622051299,
+    "peers": [
+     "SCCO",
+     "CENX",
+     "MLI",
+     "AA",
+     "NEM",
+     "HL"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 105915.80197069298,
+   "hard": false
+  },
+  "MSI": {
+   "ticker": "MSI",
+   "name": "Motorola Solutions, Inc.",
+   "country": "US",
+   "industry": "Communication Equipment",
+   "market": 94025.408512,
+   "now": {
+    "comps": 51975.52539440967,
+    "dcf": 52508.95496753926,
+    "learned": 54342.29728483827,
+    "blended": 53007.289160456414,
+    "low": 41411.944656606574,
+    "high": 67849.33012538421,
+    "peers": [
+     "BKTI",
+     "NSSC",
+     "CSCO",
+     "MSA",
+     "ALLE",
+     "ZBRA"
+    ],
+    "confidence": "High"
+   },
+   "before": {
+    "comps": 51975.52539440967,
+    "dcf": 52508.95496753926,
+    "learned": 54342.29728483827,
+    "blended": 52135.55426634855,
+    "low": 40730.9017705848,
+    "high": 66733.50946092614,
+    "peers": [
+     "BKTI",
+     "NSSC",
+     "CSCO",
+     "MSA",
+     "ALLE",
+     "ZBRA"
+    ],
+    "confidence": "High"
+   },
+   "industry_multiple": 71017.02803371186,
+   "hard": false
+  },
+  "DRVN": {
+   "ticker": "DRVN",
+   "name": "Driven Brands Holdings Inc.",
+   "country": "US",
+   "industry": "Auto & Truck Dealerships",
+   "market": 2009.45408,
+   "now": {
+    "comps": 3535.4064115310566,
+    "dcf": 3450.272391108345,
+    "learned": 3309.7566145236624,
+    "blended": 3428.4100578060134,
+    "low": 2539.563005782232,
+    "high": 4628.353578038118,
+    "peers": [
+     "VVV",
+     "MNRO",
+     "ORLY",
+     "AZO",
+     "DORM",
+     "XPEL"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 3535.4064115310566,
+    "dcf": 3450.272391108345,
+    "learned": 3309.7566145236624,
+    "blended": 3509.866205404243,
+    "low": 2599.9008928920316,
+    "high": 4738.319377295728,
+    "peers": [
+     "VVV",
+     "MNRO",
+     "ORLY",
+     "AZO",
+     "DORM",
+     "XPEL"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 3709.270711967991,
+   "hard": true
+  },
+  "OGE": {
+   "ticker": "OGE",
+   "name": "OGE Energy Corp.",
+   "country": "US",
+   "industry": "Utilities - Regulated Electric",
+   "market": 10487.207936,
+   "now": {
+    "comps": 12642.94499576457,
+    "dcf": 11993.463725862992,
+    "learned": 9083.59682858048,
+    "blended": 10974.000963063252,
+    "low": 8128.889602269075,
+    "high": 14814.90130013539,
+    "peers": [
+     "LNT",
+     "AEE",
+     "TXNM",
+     "ETR",
+     "EVRG",
+     "MGEE",
+     "PNW",
+     "CMS",
+     "NI",
+     "BKH"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 12642.94499576457,
+    "dcf": 11993.463725862992,
+    "learned": 9083.59682858048,
+    "blended": 12448.100614794097,
+    "low": 9220.815270217849,
+    "high": 16804.935829972033,
+    "peers": [
+     "LNT",
+     "AEE",
+     "TXNM",
+     "ETR",
+     "EVRG",
+     "MGEE",
+     "PNW",
+     "CMS",
+     "NI",
+     "BKH"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 11361.11756453742,
+   "hard": true
+  },
+  "TRGP": {
+   "ticker": "TRGP",
+   "name": "Targa Resources Corp.",
+   "country": "US",
+   "industry": "Oil & Gas Midstream",
+   "market": 67882.274816,
+   "now": {
+    "comps": 68930.7752846806,
+    "dcf": 127870.6358877233,
+    "learned": 65431.922790398974,
+    "blended": 77422.09520750798,
+    "low": 51614.73013833866,
+    "high": 116133.14281126198,
+    "peers": [
+     "KNTK",
+     "EPD",
+     "AM",
+     "GEL",
+     "MPLX",
+     "WMB"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 68930.7752846806,
+    "dcf": 127870.6358877233,
+    "learned": 65431.922790398974,
+    "blended": 86612.73346559341,
+    "low": 57741.822310395604,
+    "high": 129919.10019839011,
+    "peers": [
+     "KNTK",
+     "EPD",
+     "AM",
+     "GEL",
+     "MPLX",
+     "WMB"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 55712.64546803485,
+   "hard": true
+  },
+  "HRI": {
+   "ticker": "HRI",
+   "name": "Herc Holdings Inc.",
+   "country": "US",
+   "industry": "Rental & Leasing Services",
+   "market": 5110.1952,
+   "now": {
+    "comps": 9730.087201132486,
+    "dcf": 6634.458130442432,
+    "learned": 8958.177748510654,
+    "blended": 8863.778209736367,
+    "low": 6565.761636841753,
+    "high": 12309.543208823832,
+    "peers": [
+     "SUNB",
+     "URI",
+     "MGRC",
+     "WSC",
+     "NPKI",
+     "R"
+    ],
+    "confidence": "Medium"
+   },
+   "before": {
+    "comps": 9730.087201132486,
+    "dcf": 6634.458130442432,
+    "learned": 8958.177748510654,
+    "blended": 8801.398479925469,
+    "low": 6519.55442957442,
+    "high": 11881.887947899384,
+    "peers": [
+     "SUNB",
+     "URI",
+     "MGRC",
+     "WSC",
+     "NPKI",
+     "R"
+    ],
+    "confidence": "Medium"
+   },
+   "industry_multiple": 12516.45518409212,
+   "hard": true
+  },
+  "REX": {
+   "ticker": "REX",
+   "name": "REX American Resources Corporation",
+   "country": "US",
+   "industry": "Chemicals",
+   "market": 1123.327232,
+   "now": {
+    "comps": 1114.8594801830516,
+    "dcf": 1262.7581916011231,
+    "learned": 1703.5191195513858,
+    "blended": 1352.1982459976725,
+    "low": 1031.7062483879554,
+    "high": 1776.3197464953319,
+    "peers": [
+     "ALTO",
+     "GPRE",
+     "DAR",
+     "VLO",
+     "ANDE",
+     "ADM"
+    ],
+    "confidence": "High"
+   },
+   "before": {
+    "comps": 1114.8594801830516,
+    "dcf": 1262.7581916011231,
+    "learned": 1703.5191195513858,
+    "blended": 1159.229093608473,
+    "low": 905.6477293816196,
+    "high": 1483.8132398188454,
+    "peers": [
+     "ALTO",
+     "GPRE",
+     "DAR",
+     "VLO",
+     "ANDE",
+     "ADM"
+    ],
+    "confidence": "High"
+   },
+   "industry_multiple": 1753.0750646340853,
+   "hard": false
+  },
+  "GTLB": {
+   "ticker": "GTLB",
+   "name": "GitLab Inc.",
+   "country": "US",
+   "industry": "Software - Infrastructure",
+   "market": 8815.562752,
+   "now": {
+    "comps": 3499.508483043386,
+    "dcf": null,
+    "learned": null,
+    "blended": 3499.508483043386,
+    "low": 2333.0056553622576,
+    "high": 5249.262724565079,
+    "peers": [
+     "TEAM",
+     "DT",
+     "TENB",
+     "PD",
+     "RPD",
+     "MSFT"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 3499.508483043386,
+    "dcf": null,
+    "learned": null,
+    "blended": 3499.508483043386,
+    "low": 2333.0056553622576,
+    "high": 5249.262724565079,
+    "peers": [
+     "TEAM",
+     "DT",
+     "TENB",
+     "PD",
+     "RPD",
+     "MSFT"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": null,
+   "hard": true
+  },
+  "STGW": {
+   "ticker": "STGW",
+   "name": "Stagwell Inc.",
+   "country": "US",
+   "industry": "Advertising Agencies",
+   "market": 2684.31104,
+   "now": {
+    "comps": 1192.8841310504592,
+    "dcf": 1220.659923167869,
+    "learned": 3604.889899712123,
+    "blended": 1864.359480181587,
+    "low": 1183.1103526196619,
+    "high": 2870.637188553117,
+    "peers": [
+     "OMC",
+     "CRTO",
+     "EPAM",
+     "ADV",
+     "TTEC",
+     "QUAD"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 1192.8841310504592,
+    "dcf": 1220.659923167869,
+    "learned": 3604.889899712123,
+    "blended": 1201.2168686856821,
+    "low": 732.4102012359787,
+    "high": 1895.522210223522,
+    "peers": [
+     "OMC",
+     "CRTO",
+     "EPAM",
+     "ADV",
+     "TTEC",
+     "QUAD"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 4973.178796310879,
+   "hard": true
+  },
+  "TNDM": {
+   "ticker": "TNDM",
+   "name": "Tandem Diabetes Care, Inc.",
+   "country": "US",
+   "industry": "Medical Devices",
+   "market": 1194.870784,
+   "now": {
+    "comps": 1292.9882409389543,
+    "dcf": null,
+    "learned": null,
+    "blended": 1292.9882409389543,
+    "low": 861.9921606259695,
+    "high": 1939.4823614084314,
+    "peers": [
+     "PODD",
+     "ABT",
+     "EMBC",
+     "DXCM",
+     "YPSN.SW",
+     "2235.HK"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 1292.9882409389543,
+    "dcf": null,
+    "learned": null,
+    "blended": 1292.9882409389543,
+    "low": 861.9921606259695,
+    "high": 1939.4823614084314,
+    "peers": [
+     "PODD",
+     "ABT",
+     "EMBC",
+     "DXCM",
+     "YPSN.SW",
+     "2235.HK"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": null,
+   "hard": true
+  },
+  "HLF": {
+   "ticker": "HLF",
+   "name": "Herbalife Ltd.",
+   "country": "US",
+   "industry": "Packaged Foods",
+   "market": 1879.73248,
+   "now": {
+    "comps": 1600.718645347219,
+    "dcf": 3749.8816857030047,
+    "learned": 4578.6769220498545,
+    "blended": 2985.933084973792,
+    "low": 1669.6969631285208,
+    "high": 5330.977927282689,
+    "peers": [
+     "NATR",
+     "USNA",
+     "LFVN",
+     "BRBR",
+     "WW",
+     "CELH"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 1600.718645347219,
+    "dcf": 3749.8816857030047,
+    "learned": 4578.6769220498545,
+    "blended": 2245.467557453955,
+    "low": 1108.859170060507,
+    "high": 4534.657703264868,
+    "peers": [
+     "NATR",
+     "USNA",
+     "LFVN",
+     "BRBR",
+     "WW",
+     "CELH"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 5251.689838778708,
+   "hard": true
+  },
+  "SCI": {
+   "ticker": "SCI",
+   "name": "Service Corporation International",
+   "country": "US",
+   "industry": "Personal Services",
+   "market": 10304.494592,
+   "now": {
+    "comps": 3893.4457099299834,
+    "dcf": 11564.690660309912,
+    "learned": 10386.483297286204,
+    "blended": 7617.3619469292535,
+    "low": 4331.175726038897,
+    "high": 12130.250753395749,
+    "peers": [
+     "CSV",
+     "MATW",
+     "PFP.AX",
+     "2485.T",
+     "1448.HK",
+     "9628.T"
+    ],
+    "confidence": "Low"
+   },
+   "before": {
+    "comps": 3893.4457099299834,
+    "dcf": 11564.690660309912,
+    "learned": 10386.483297286204,
+    "blended": 6194.819195043963,
+    "low": 3145.364298933562,
+    "high": 10339.439172314327,
+    "peers": [
+     "CSV",
+     "MATW",
+     "PFP.AX",
+     "2485.T",
+     "1448.HK",
+     "9628.T"
+    ],
+    "confidence": "Low"
+   },
+   "industry_multiple": 11540.620416146809,
+   "hard": true
+  }
+ },
+ "left_out": {
+  "CARLINDIA.NS": "market cap or currency is missing",
+  "DBL.NS": "the currency of the statements is unclear",
+  "BCE": "reports in CAD",
+  "ABEV": "reports in BRL",
+  "VOR": "Revenue is zero or negative"
+ }
+}

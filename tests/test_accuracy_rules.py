@@ -150,7 +150,26 @@ def test_learned_value_is_mixed_in(make_fin, make_candidate, inr):
     mixed = value_company(fin, peers, a, inr)
     a.blend.learned_weight = 0
     plain = value_company(fin, peers, a, inr)
-    assert mixed.blended.mid == pytest.approx((mixed.ml_model.mid + plain.blended.mid) / 2)
+    assert mixed.blended.mid == pytest.approx((mixed.ml_model.mid * plain.blended.mid) ** 0.5)
+
+
+def test_learned_answers_from_ebitda_and_profit_are_averaged(make_fin):
+    flat = dict(weights=[0.0] * 10, half_range=0)
+    three = model(**flat, shares=model(average=1.5, **flat), profit=model(average=3.0, **flat))
+    fin = make_fin(is_private=False, industry="Pumps")
+    value = value_learned(fin, [], 50, three, load_assumptions().comps)
+    parts = [exp(2) * fin.ebitda - 50, exp(1.5) * fin.ebitda, exp(3) * fin.net_income]
+    assert value.mid == pytest.approx((parts[0] * parts[1] * parts[2]) ** (1 / 3))
+
+
+def test_very_heavy_debt_is_valued_from_profit(make_fin, make_candidate, inr):
+    a = load_assumptions()
+    a.learned = model(profit=model(average=2.5))
+    fin = make_fin(is_private=False, industry="Pumps", total_debt=1000, cash=0)
+    peers = filter_peers(fin, [make_candidate(f"P{i}") for i in range(6)], a)
+    result = value_company(fin, peers, a, inr)
+    assert result.blended.mid == result.ml_model.mid and result.confidence == "Low"
+    assert value_company(fin.model_copy(update={"net_income": -5}), peers, a, inr).blended is None
 
 
 def test_sales_alone_give_a_low_confidence_value(run):
@@ -170,6 +189,7 @@ def test_a_very_different_second_opinion_lowers_confidence(make_fin, make_candid
     peers = filter_peers(fin, [make_candidate(f"P{i}") for i in range(6)], a)
     a.learned = None
     before = value_company(fin, peers, a, inr)
+    a.blend.learned_weight = 0
     a.learned = model(average=4.0)
     after = value_company(fin, peers, a, inr)
     assert (before.confidence, after.confidence) == ("High", "Medium") and before.blended.mid == after.blended.mid

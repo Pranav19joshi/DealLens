@@ -60,7 +60,7 @@ class FakeSource:
 
 
 class FakeLLM:
-    name, model, tokens, document_chars = "fake", "fake-1", 0, 20_000
+    name, model, tokens, document_chars, risk_chars = "fake", "fake-1", 0, 20_000, 0
 
     def __init__(self, *answers):
         self.answers, self.calls = list(answers), []

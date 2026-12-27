@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 
 from deallens.data.fx import get_rate
 from deallens.data.market import YahooSource
+from deallens.data.filings import fetch_filing
 from deallens.data.news import fetch_news
 from deallens.llm.base import LLMError
 from deallens.llm.providers import make_provider
@@ -89,7 +90,7 @@ def main() -> int:
         source, failures = YahooSource(), 0
         for ticker in args.tickers:
             try:
-                print(report(*await run_ticker(ticker, provider, source, get_rate, fetch_news, args.price)), flush=True)
+                print(report(*await run_ticker(ticker, provider, source, get_rate, fetch_news, args.price, get_filing=fetch_filing)), flush=True)
             except RunFailed as e:
                 failures += 1
                 print(f"\n{ticker}: {e}", flush=True)

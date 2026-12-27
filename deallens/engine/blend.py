@@ -1,5 +1,7 @@
 """Combine comps and DCF into one equity range."""
 
+from math import exp, log
+
 from deallens.schemas import BlendSettings, Range
 
 
@@ -10,8 +12,14 @@ def midpoint_gap(comps: Range, dcf: Range) -> float:
 
 
 def mix(first: Range, second: Range, share: float) -> Range:
-    """share is how much of the first one to use."""
-    return Range(**{k: share * getattr(first, k) + (1 - share) * getattr(second, k) for k in ("low", "mid", "high")})
+    """share is how much of the first one to use. Averages the logs, so one far too high value can't take over."""
+
+    def one(a: float, b: float) -> float:
+        return exp(share * log(a) + (1 - share) * log(b)) if a > 0 and b > 0 else share * a + (1 - share) * b
+
+    if second.mid <= 0:
+        return first
+    return Range(**{k: one(getattr(first, k), getattr(second, k)) for k in ("low", "mid", "high")})
 
 
 def blend(comps: Range, dcf: Range | None, settings: BlendSettings) -> tuple[Range, bool]:

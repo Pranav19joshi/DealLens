@@ -5,6 +5,8 @@ from math import exp, log
 
 from deallens.schemas import CompsSettings, Financials, LearnedModel, Peer, Range
 
+MIN_NET_MARGIN = 0.01
+
 
 def features(
     growth: float | None, past: float | None, margin: float, da_share: float, capex_to_da: float,
@@ -27,6 +29,11 @@ def features(
         float(country == "IN"),
         float(country == "US"),
     ]
+
+
+def has_profit(net_income: float | None, revenue: float) -> bool:
+    """Enough for a price/earnings ratio to mean something."""
+    return net_income is not None and net_income > MIN_NET_MARGIN * revenue
 
 
 def industry_level(model: LearnedModel, industry: str, country: str) -> float:
@@ -55,7 +62,10 @@ def main_industry(fin: Financials, peers: list[Peer]) -> str:
 def value_learned(
     fin: Financials, peers: list[Peer], claims: float, model: LearnedModel | None, settings: CompsSettings
 ) -> Range | None:
-    """The value of the shares, with a range that held half of the companies in the test."""
+    """The value of the shares, with a range that held half of the companies in the test.
+
+    Up to three answers are averaged: from EV/EBITDA, from shares/EBITDA and from shares/net income. With a lot of debt,
+    a small miss in EV is a huge one for the shares, so the last two keep the first one in check."""
     if model is None or not fin.ebitda or fin.ebitda < settings.min_ebitda_margin * fin.revenue:
         return None
     da = fin.da or 0
@@ -64,11 +74,18 @@ def value_learned(
         fin.capex / da if fin.capex is not None and da else 1.0, claims / fin.ebitda,
         (fin.net_income or 0) / fin.ebitda, fin.country,
     )  # fmt: skip
-    middle = predict(model, row, industry_level(model, main_industry(fin, peers), fin.country))
-    discount = 1 - (settings.dlom_private if fin.is_private else settings.dlom_public)
+    industry = main_industry(fin, peers)
 
-    def equity(log_multiple: float) -> float:
-        value = exp(log_multiple) * fin.ebitda - claims
-        return value * discount if value > 0 else value
+    def multiple(part: LearnedModel) -> float:
+        return exp(predict(part, row, industry_level(part, industry, fin.country)))
 
-    return Range(low=equity(middle - model.half_range), mid=equity(middle), high=equity(middle + model.half_range))
+    answers = [multiple(model) * fin.ebitda - claims]
+    if model.shares:
+        answers.append(multiple(model.shares) * fin.ebitda)
+    if model.profit and has_profit(fin.net_income, fin.revenue):
+        answers.append(multiple(model.profit) * fin.net_income)
+    good = [a for a in answers if a > 0]
+    if not good:
+        return None
+    middle = exp(sum(map(log, good)) / len(good)) * (1 - (settings.dlom_private if fin.is_private else settings.dlom_public))
+    return Range(low=middle / exp(model.half_range), mid=middle, high=middle * exp(model.half_range))

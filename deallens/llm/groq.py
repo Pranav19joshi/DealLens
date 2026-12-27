@@ -29,6 +29,7 @@ def strict_schema(node: Any) -> Any:
 class GroqProvider:
     name = "groq"
     document_chars = 6_500  # with the prompt and the answer, this just fits in one minute's tokens
+    risk_chars = 0  # only the few passages set in config
 
     def __init__(self, api_key: str | None = None, model: str | None = None) -> None:
         self._key = api_key or os.environ.get("GROQ_API_KEY", "").strip()

@@ -33,6 +33,7 @@ def clean_environment() -> dict[str, str]:
 class ClaudeProvider:
     name = "claude"
     document_chars = 40_000
+    risk_chars = 200_000  # of a long report, read for risks
 
     def __init__(self, model: str | None = None) -> None:
         self._program = find_claude()

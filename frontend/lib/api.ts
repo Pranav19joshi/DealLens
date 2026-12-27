@@ -116,6 +116,7 @@ export type Run = {
     protections: string[];
     news_count: number;
     passage_count?: number;
+    filing?: string | null;
     notes: string[];
   } | null;
   valuation: Valuation | null;
