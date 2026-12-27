@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
+import Confirm from "@/components/Confirm";
 import Progress from "@/components/Progress";
 import Results from "@/components/Results";
 import { ErrorNote, Spinner } from "@/components/ui";
@@ -30,6 +31,7 @@ function Loader() {
 function RunPage({ id }: { id: string }) {
   const [run, setRun] = useState<Run | null>(null);
   const [error, setError] = useState("");
+  const [editing, setEditing] = useState(false);
   const path = `/runs/${encodeURIComponent(id)}`;
 
   const refresh = useCallback(async () => {
@@ -87,7 +89,20 @@ function RunPage({ id }: { id: string }) {
   return (
     <div className="mx-auto max-w-6xl px-5 py-8 sm:py-12">
       {error && <div className="mb-6"><ErrorNote>{error}</ErrorNote></div>}
-      {ready ? <Results run={run} send={send} /> : <Progress run={run} send={send} />}
+      {run.extraction && (run.state === "needs_confirmation" || (editing && run.state !== "running")) ? (
+        <Confirm
+          run={run}
+          confirm={async (body) => {
+            await send("confirm", body);
+            setEditing(false);
+          }}
+          cancel={run.state === "needs_confirmation" ? undefined : () => setEditing(false)}
+        />
+      ) : ready ? (
+        <Results run={run} send={send} edit={run.extraction && run.state !== "running" ? () => setEditing(true) : undefined} />
+      ) : (
+        <Progress run={run} send={send} />
+      )}
     </div>
   );
 }

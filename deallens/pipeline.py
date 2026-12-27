@@ -14,15 +14,19 @@ from pydantic import BaseModel
 
 from deallens.config import load_assumptions, load_market
 from deallens.data.errors import MarketDataError
+from deallens.data.pdf import read_pages, remove_prices
 from deallens.engine.validate import validate
 from deallens.engine.valuation import value_company, without_peers
 from deallens.engine.verdict import decide
 from deallens.llm.base import LLMProvider, load_prompt
 from deallens.schemas import (
     Deal,
+    Extraction,
     Financials,
     MarketCheck,
     Overrides,
+    PdfDraft,
+    PdfPages,
     PeerSet,
     Risks,
     RunRequest,
@@ -34,7 +38,8 @@ from deallens.schemas import (
 from deallens.stages.extract import financials_from_market, unit_for
 from deallens.stages.memo import write_memo
 from deallens.stages.peers import GetRate, MarketSource, find_peers
-from deallens.stages.risk import GetNews, find_risks
+from deallens.stages.read_pdf import draft_financials, read_company
+from deallens.stages.risk import GetNews, find_document_risks, find_risks
 
 RUNS_DIR = Path(__file__).resolve().parent.parent / "runs"
 # Each stage and the files it leaves behind.
@@ -47,9 +52,16 @@ STAGES = {
     "verdict": ("verdict.json",),
     "memo": ("deal_memo.md",),
 }
-PROMPTS = ("peers", "risk", "memo")
+# A PDF run stops after reading, until the user has confirmed the figures.
+PDF_STAGES = {**STAGES, "extract": ("pages.json", "extraction.json"), "validate": ("deal.json", "financials.json")}
+PDF_FILE = "document.pdf"
+PROMPTS = ("extract", "peers", "risk", "risk_document", "memo")
 
 M = TypeVar("M", bound=BaseModel)
+
+
+class NotConfirmed(ValueError):
+    """The figures can't be confirmed yet. The message is shown to the user."""
 
 
 class RunFailed(Exception):
@@ -68,7 +80,8 @@ class Run:
 
     @classmethod
     def create(cls, request: RunRequest, runs_dir: Path = RUNS_DIR) -> "Run":
-        safe = re.sub(r"[^A-Z0-9.\-]", "_", request.ticker)
+        name = request.ticker or Path(request.pdf_name or "PDF").stem.upper()[:30]
+        safe = re.sub(r"[^A-Z0-9.\-]", "_", name).rstrip(".")
         run_id = f"{datetime.now():%Y%m%d-%H%M%S-%f}-{safe}"
         folder = runs_dir / run_id
         folder.mkdir(parents=True)
@@ -90,6 +103,15 @@ class Run:
     def has(self, name: str) -> bool:
         return (self.folder / name).exists()
 
+    @property
+    def from_pdf(self) -> bool:
+        return self.has(PDF_FILE)
+
+    @property
+    def waiting(self) -> bool:
+        """For the user to confirm the figures from a PDF."""
+        return self.status.stages["validate"].state == "needs_confirmation"
+
     def request(self) -> RunRequest:
         if self.has("request.json"):
             return self.load("request.json", RunRequest)
@@ -100,7 +122,9 @@ class Run:
         self.save("status.json", self.status)
 
     def finished(self, stage: str) -> bool:
-        return self.status.stages[stage].state == "done" and all(map(self.has, STAGES[stage]))
+        return self.status.stages[stage].state == "done" and all(
+            map(self.has, (PDF_STAGES if self.from_pdf else STAGES)[stage])
+        )
 
     def fail(self, stage: str, error: str) -> None:
         self.status.stages[stage].state, self.status.stages[stage].error = "failed", error
@@ -146,6 +170,8 @@ def asking_price(request: RunRequest, currency: str, get_rate: GetRate) -> float
 def save_valuation(run: Run, valuation: Valuation) -> None:
     """The market comparison is only for people to read. Nothing in the pipeline uses it."""
     run.save("valuation.json", valuation)
+    if not run.has("market_check.json"):
+        return  # a PDF has no market price
     market_cap = run.load("market_check.json", MarketCheck).market_cap
     fair = valuation.blended.mid if valuation.blended else None
     run.save(
@@ -179,10 +205,52 @@ def recalculate(run: Run, overrides: Overrides) -> None:
     run.save_status()
 
 
+def whole_price(request: RunRequest) -> float | None:
+    """The typed price in whole rupees or dollars."""
+    return None if request.asking_price is None else request.asking_price * unit_for(request.price_currency or "USD")[1]
+
+
+async def read_document(run: Run, provider: LLMProvider) -> None:
+    """Reads the PDF. Everything after this uses text without the asking price."""
+    path = run.folder / PDF_FILE
+    pages = await asyncio.to_thread(read_pages, path)
+    pages, mentions = await asyncio.to_thread(remove_prices, pages, whole_price(run.request()))
+    run.save("pages.json", PdfPages(pages=pages))
+    draft, sources, warnings = await read_company(path, pages, provider)
+    run.save("extraction.json", Extraction(draft=draft, sources=sources, warnings=warnings, price_mentions=mentions))
+
+
+def confirm(run: Run, draft: PdfDraft, request: RunRequest, get_rate: GetRate) -> None:
+    """Saves the figures the user approved. The next execute() goes on from here."""
+    extraction = run.load("extraction.json", Extraction)
+    fin, checks = draft_financials(draft, extraction.sources, load_assumptions().validation)
+    if fin is None or not checks.ok:
+        raise NotConfirmed(". ".join(checks.errors))
+    fin.confirmed = True
+    deal = Deal(
+        run_id=run.id, mode="pdf", company_name=fin.company_name,
+        asking_price_equity=asking_price(request, fin.currency, get_rate), currency=fin.currency, unit_scale=fin.unit_scale,
+    )  # fmt: skip
+    # The price may have been typed just now, so the text for the risk step is cleaned again.
+    pages, _ = remove_prices(run.load("pages.json", PdfPages).pages, whole_price(request))
+    run.save("pages.json", PdfPages(pages=pages))
+    run.save("request.json", request)
+    run.save("extraction.json", extraction.model_copy(update={"draft": draft}))
+    run.save("deal.json", deal)
+    run.save("financials.json", fin)
+    names = list(STAGES)
+    for name in names[names.index("validate") + 1 :]:
+        run.status.stages[name] = StageStatus()
+    run.status.stages["validate"] = StageStatus(state="done")
+    run.save_status()
+    run.event("confirmed")
+
+
 async def execute(
     run: Run, provider: LLMProvider, source: MarketSource, get_rate: GetRate, get_news: GetNews
-) -> Valuation:
-    """Runs every stage that isn't finished. Once one runs, all the later ones do too."""
+) -> Valuation | None:
+    """Runs every stage that isn't finished. Once one runs, all the later ones do too.
+    Returns None when a PDF's figures still have to be confirmed."""
     assumptions = load_assumptions()
     request = run.request()
     run.status.provider, run.status.model = provider.name, provider.model
@@ -193,6 +261,15 @@ async def execute(
     for name in todo:
         run.status.stages[name] = StageStatus()
     run.save_status()
+
+    if run.from_pdf and "validate" in todo:
+        if "extract" in todo:
+            with run.stage("extract", provider):
+                await read_document(run, provider)
+        run.status.stages["validate"] = StageStatus(state="needs_confirmation")
+        run.save_status()
+        run.event("needs_confirmation", stage="validate")
+        return None
 
     if "extract" in todo:
         with run.stage("extract", provider):
@@ -234,7 +311,12 @@ async def execute(
     # After peers, not alongside them, because free plans limit tokens per minute.
     if "risk" in todo:
         with run.stage("risk", provider):
-            run.save("risks.json", await find_risks(fin, request.ticker, provider, get_news, assumptions.risk))
+            if run.from_pdf:
+                pages = run.load("pages.json", PdfPages).pages
+                risks = await find_document_risks(fin, pages, provider, assumptions.risk)
+            else:
+                risks = await find_risks(fin, request.ticker, provider, get_news, assumptions.risk)
+            run.save("risks.json", risks)
     risks = run.load("risks.json", Risks)
 
     if "valuation" in todo:

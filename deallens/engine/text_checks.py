@@ -38,7 +38,7 @@ _MONTH = (
 _DAY = r"(?:0?[1-9]|[12]\d|3[01])"
 _YEAR = r"(?:19|20)\d{2}"
 _ALLOWED = re.compile(
-    rf"(?<![\w.,])(?:Year [1-5]|FY(?:{_YEAR}|\d{{2}})|Q[1-4]|10-[KQ]|{_YEAR}-\d{{2}}-\d{{2}}|"
+    rf"(?<![\w.,])(?:Year (?:10|[1-9])|FY(?:{_YEAR}|\d{{2}})|Q[1-4]|10-[KQ]|{_YEAR}-\d{{2}}-\d{{2}}|"
     rf"{_DAY} {_MONTH} {_YEAR}|{_MONTH} {_DAY}, {_YEAR}|{_MONTH} {_YEAR})(?![.,]?\d|\s?%|\w)"
 )
 # Catches amounts written in words, such as "forty-five crore".

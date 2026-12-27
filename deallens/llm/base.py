@@ -45,6 +45,7 @@ class LLMProvider(Protocol):
     name: str
     model: str
     tokens: int  # used so far, for all calls
+    document_chars: int  # how much of a document fits in one call
 
     async def run(self, prompt: str, text: str, schema: type[T]) -> T:
         """Raises pydantic.ValidationError when the answer doesn't fit the schema."""

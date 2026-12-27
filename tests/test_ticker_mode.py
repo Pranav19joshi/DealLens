@@ -60,7 +60,7 @@ class FakeSource:
 
 
 class FakeLLM:
-    name, model, tokens = "fake", "fake-1", 0
+    name, model, tokens, document_chars = "fake", "fake-1", 0, 20_000
 
     def __init__(self, *answers):
         self.answers, self.calls = list(answers), []
@@ -270,8 +270,16 @@ def test_bad_memo_is_sent_back_with_the_reason(tmp_path, source, bad, reason):
     assert reason in llm.calls[2][0]
 
 
+def test_memo_with_stray_numbers_twice_loses_only_those_sentences(tmp_path, source):
+    bad = memo_answer(valuation="It is worth 45 crore. The value is {{blended.mid}}.", risks="Half of sales, 50%, come from one buyer.")
+    folder, _ = run(tmp_path, source, FakeLLM(ideas(*PEERS), bad, bad))
+    memo = (folder / "deal_memo.md").read_text(encoding="utf-8")
+    assert "45 crore" not in memo and "50%" not in memo
+    assert "The value is INR" in memo and "The risks found are listed below." in memo
+
+
 def test_memo_that_stays_bad_fails_but_keeps_the_verdict(tmp_path, source):
-    bad = memo_answer(valuation="It is worth 45 crore.")
+    bad = memo_answer(valuation="This is a Hard Pass.")
     with pytest.raises(RunFailed, match="memo failed"):
         run(tmp_path, source, FakeLLM(ideas(*PEERS), bad, bad))
     folder = next(tmp_path.iterdir())

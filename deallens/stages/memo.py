@@ -4,7 +4,7 @@ import json
 import re
 
 from deallens.engine.text_checks import fill, placeholder_problems, stray_numbers
-from deallens.llm.base import AnswerError, LLMProvider, ask, load_prompt
+from deallens.llm.base import AnswerError, LLMError, LLMProvider, ask, load_prompt
 from deallens.schemas import Deal, Financials, MemoDraft, PeerSet, QuantFlag, Range, Risks, Valuation, Verdict
 
 SUMMARY_CHARS = 500
@@ -115,7 +115,7 @@ def describe(
             {"id": f"r{i}", "metric": f.metric, "severity": f.severity}
             for i, f in enumerate(risks.quant_flags, start=1)
         ],
-        "news_risks": [
+        "written_risks": [
             {"id": f"q{i}", "severity": f.severity, "summary": f.summary}
             for i, f in enumerate(risks.qual_flags, start=1)
             if f.verified
@@ -163,7 +163,9 @@ def render(
         out.append(f"- Fair value: {values['blended.mid']} ({values['blended.low']} to {values['blended.high']})")
     if "offer.high" in values:
         out.append(f"- Suggested offer: {values['offer.low']} to {values['offer.high']}")
-    checked = "financial ratios and recent news" if risks.news_count else "financial ratios"
+    checked = "financial ratios"
+    if risks.news_count or risks.passage_count:
+        checked += " and recent news" if risks.news_count else " and parts of the PDF"
     out += [f"- Risk: {risks.risk_tier} (only {checked} were checked)", f"- Confidence in the valuation: {val.confidence}"]
     out += [f"- Figures: {fin.period_type} to {fin.period_end}"]
     out += ["", "## Summary", "", prose(draft.summary), "", "## Valuation", "", prose(draft.valuation), ""]
@@ -192,6 +194,21 @@ def render(
     return "\n".join(out) + "\n"
 
 
+def without_stray_numbers(draft: MemoDraft, names: list[str]) -> MemoDraft:
+    """Drops the sentences in which the LLM typed a number itself. The rest of the memo is still good."""
+
+    def keep(text: str) -> str:
+        sentences = re.split(r"(?<=[.!?])\s+", text.strip())
+        return " ".join(s for s in sentences if not stray_numbers(s, names))
+
+    return MemoDraft(
+        summary=keep(draft.summary),
+        valuation=keep(draft.valuation) or "The table below shows what each method gives.",
+        risks=keep(draft.risks) or "The risks found are listed below.",
+        next_steps=[step for step in map(keep, draft.next_steps) if step],
+    )
+
+
 async def write_memo(
     deal: Deal,
     fin: Financials,
@@ -203,11 +220,23 @@ async def write_memo(
 ) -> str:
     values = memo_values(deal, fin, peers, val, risks, verdict)
     names = [deal.company_name, *(p.name for p in peers.selected)]
-    draft = await ask(
-        provider,
-        load_prompt("memo"),
-        describe(deal, fin, peers, val, risks, verdict, values),
-        MemoDraft,
-        check=lambda d: check_draft(d, values, names, verdict.verdict),
-    )
+    last: list[MemoDraft] = []
+
+    def check(draft: MemoDraft) -> None:
+        last.append(draft)
+        check_draft(draft, values, names, verdict.verdict)
+
+    facts = describe(deal, fin, peers, val, risks, verdict, values)
+    try:
+        draft = await ask(provider, load_prompt("memo"), facts, MemoDraft, check=check)
+    except LLMError as failed:
+        if not last:
+            raise
+        draft = without_stray_numbers(last[-1], names)
+        if not draft.summary or not draft.next_steps:
+            raise
+        try:
+            check_draft(draft, values, names, verdict.verdict)
+        except AnswerError:  # something other than a number is wrong
+            raise failed from None
     return render(draft, values, deal, fin, peers, val, risks, verdict)

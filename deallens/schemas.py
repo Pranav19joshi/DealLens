@@ -15,6 +15,7 @@ class Model(BaseModel):
 
 
 UnitScale = Literal["one", "thousand", "lakh", "million", "crore", "billion"]
+UNIT_SIZES: dict[str, float] = {"one": 1, "thousand": 1e3, "lakh": 1e5, "million": 1e6, "crore": 1e7, "billion": 1e9}
 PeriodType = Literal["TTM", "FY"]
 Multiple = Literal["ev_ebitda", "ev_revenue"]
 Severity = Literal["low", "medium", "high"]
@@ -110,6 +111,8 @@ class RiskSettings(Model):
     fcf_to_net_income: Limits = Limits(medium=0.5, high=0.0)
     max_news: int = 10
     max_news_chars: int = 350
+    max_passages: int = 12  # from a PDF
+    max_passage_chars: int = 700
 
 
 class VerdictSettings(Model):
@@ -151,7 +154,8 @@ class MarketRates(Model):
 class RunRequest(Model):
     """What the user typed, kept so a failed run can be tried again."""
 
-    ticker: str
+    ticker: str | None = None
+    pdf_name: str | None = Field(default=None, description="The uploaded file's name; the file is document.pdf")
     asking_price: float | None = Field(default=None, gt=0, description="For all the shares")
     price_currency: Literal["INR", "USD"] | None = Field(
         default=None, description="INR means crore, USD means million; none means the run's own unit"
@@ -163,7 +167,7 @@ class RunRequest(Model):
 
 class Deal(Model):
     run_id: str
-    mode: Literal["ticker", "private"]
+    mode: Literal["ticker", "pdf"]
     company_name: str
     ticker: str | None = None
     asking_price_equity: float | None = Field(default=None, gt=0)
@@ -225,6 +229,86 @@ class Financials(Model):
     @property
     def past_growth(self) -> float | None:
         return self.revenue / self.revenue_prior - 1 if self.revenue and (self.revenue_prior or 0) > 0 else None
+
+
+# --- extraction.json (PDF only) ----------------------------------------------
+
+Currency = Literal["INR", "USD"]
+Amount = float | None
+
+
+class PdfFigures(Model):
+    """Figures from a PDF, in the unit the PDF uses. These are what the user confirms."""
+
+    revenue: Amount = None
+    revenue_prior: Amount = None
+    gross_profit: Amount = None
+    ebit: Amount = Field(default=None, description="Operating profit without other income")
+    ebit_prior: Amount = None
+    da: Amount = Field(default=None, ge=0)
+    da_prior: Amount = Field(default=None, ge=0)
+    printed_ebitda: Amount = Field(default=None, description="Used only when EBIT or D&A is missing")
+    printed_ebitda_prior: Amount = None
+    interest_expense: Amount = Field(default=None, ge=0)
+    profit_before_tax: Amount = None
+    tax: Amount = None
+    net_income: Amount = None
+    operating_cash_flow: Amount = None
+    capex: Amount = Field(default=None, ge=0)
+    total_debt: Amount = Field(default=None, ge=0)
+    cash: Amount = Field(default=None, ge=0)
+    minority_interest: Amount = None
+
+
+class PdfDraft(Model):
+    company_name: str = Field(max_length=200)
+    business_summary: str = Field(max_length=2000)
+    country: str = Field(pattern=r"^[A-Z]{2}$")
+    is_private: bool
+    currency: Currency | None
+    unit: UnitScale | None
+    period_end: date | None
+    figures: PdfFigures
+
+
+class Extraction(Model):
+    """What was read from the PDF, waiting for the user."""
+
+    draft: PdfDraft
+    sources: list[Source] = []
+    warnings: list[str] = []
+    price_mentions: list[str] = Field(default=[], description="Lines that state an asking price. Never sent to the LLM")
+
+
+class PdfPages(Model):
+    """The text of every page, without asking prices."""
+
+    pages: list[str]
+
+
+class ReadFigure(Model):
+    field: Literal[
+        "revenue", "other_income", "gross_profit", "operating_income", "ebitda", "finance_costs", "depreciation",
+        "profit_before_exceptional", "profit_before_tax", "tax", "net_income", "cash_equivalents", "bank_balances",
+        "short_term_investments", "borrowings", "lease_liabilities", "minority_interest", "operating_cash_flow", "capex",
+    ]  # fmt: skip
+    label: str = Field(description="The row's own words")
+    page: int
+    current: str | None = Field(description="Exactly as printed, for the newest full year")
+    prior: str | None = Field(description="Exactly as printed, for the full year before")
+
+
+class ReadAnswer(Model):
+    """What the LLM returns for the extract job."""
+
+    company_name: str | None
+    business_summary: str | None
+    country: str | None
+    is_listed: bool | None
+    currency: Literal["INR", "USD", "other"] | None
+    unit: UnitScale | None
+    period_end: str | None = Field(description="YYYY-MM-DD")
+    figures: list[ReadFigure]
 
 
 # --- peers.json --------------------------------------------------------------
@@ -312,6 +396,7 @@ class Risks(Model):
     qual_flags: list[QualFlag] = []
     protections: list[str] = []
     news_count: int = Field(default=0, description="Stories read; 0 means only ratios were checked")
+    passage_count: int = Field(default=0, description="Passages of the PDF read")
     notes: list[str] = Field(default=[], description="What couldn't be checked")
 
 

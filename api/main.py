@@ -9,32 +9,54 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
-from fastapi import FastAPI, Header, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
+from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from deallens.data.errors import MarketDataError
 from deallens.data.fx import get_rate
 from deallens.data.market import YahooSource
 from deallens.data.news import fetch_news
 from deallens.llm.base import LLMError, LLMProvider
 from deallens.llm.providers import make_provider
-from deallens.pipeline import RUNS_DIR, STAGES, Run, RunFailed, execute, recalculate, revalue
-from deallens.schemas import Deal, Financials, Overrides, RunRequest, StageStatus, Valuation, Verdict
+from deallens.config import load_assumptions
+from deallens.pipeline import (
+    PDF_FILE,
+    RUNS_DIR,
+    STAGES,
+    NotConfirmed,
+    Run,
+    RunFailed,
+    confirm,
+    execute,
+    recalculate,
+    revalue,
+)
+from deallens.schemas import Deal, Extraction, Financials, Overrides, PdfDraft, RunRequest, StageStatus, Valuation, Verdict
+from deallens.stages.read_pdf import draft_financials
 
 FRONTEND = Path(__file__).resolve().parent.parent / "frontend" / "out"
 LOCAL_HOSTS = ["127.0.0.1", "localhost"]
-RESULT_FILES = ("deal", "financials", "peers", "risks", "valuation", "verdict", "market_check")
+RESULT_FILES = ("extraction", "deal", "financials", "peers", "risks", "valuation", "verdict", "market_check")
 POLL_SECONDS = 0.3
+MAX_PDF_BYTES = 100 * 1024 * 1024
 
 Execute = Callable[[Run, LLMProvider], "asyncio.Future"]
 
 
-class NewRun(BaseModel):
-    ticker: str = Field(pattern=r"^\s*[A-Za-z0-9][A-Za-z0-9.&\-]{0,19}\s*$")
+class Price(BaseModel):
     asking_price: float | None = Field(default=None, gt=0, le=1e12, allow_inf_nan=False)
     price_currency: Literal["INR", "USD"] | None = None
+
+
+class NewRun(Price):
+    ticker: str = Field(pattern=r"^\s*[A-Za-z0-9][A-Za-z0-9.&\-]{0,19}\s*$")
+
+
+class Confirmation(Price):
+    draft: PdfDraft
 
 
 async def execute_live(run: Run, provider: LLMProvider) -> None:
@@ -45,6 +67,8 @@ async def execute_live(run: Run, provider: LLMProvider) -> None:
 def state_of(run: Run, active: bool) -> str:
     if active:
         return "running"
+    if run.waiting:
+        return "needs_confirmation"
     if any(s.state == "failed" for s in run.status.stages.values()):
         return "failed"
     return "complete" if all(map(run.finished, STAGES)) else "incomplete"
@@ -55,6 +79,7 @@ def create_app(
     get_provider: Callable[[], LLMProvider] = make_provider,
     work: Callable = execute_live,
     frontend: Path = FRONTEND,
+    rates: Callable[[str, str], float] = get_rate,
 ) -> FastAPI:
     jobs: dict[str, asyncio.Task] = {}
     # One run at a time, because free AI plans limit tokens per minute.
@@ -141,6 +166,60 @@ def create_app(
         launch(run, llm)
         return {"run_id": run.id}
 
+    @app.post("/api/runs/pdf", status_code=201)
+    async def start_pdf(
+        file: UploadFile = File(),
+        asking_price: float | None = Form(default=None, gt=0, le=1e12, allow_inf_nan=False),
+        price_currency: Literal["INR", "USD"] | None = Form(default=None),
+    ):
+        if (file.size or 0) > MAX_PDF_BYTES:
+            raise HTTPException(413, "This PDF is over 100 MB")
+        content = await file.read()
+        # Some PDFs have a few stray bytes before the header.
+        if b"%PDF-" not in content[:1024]:
+            raise HTTPException(415, "This file isn't a PDF")
+        llm = provider()
+        name = re.split(r"[\\/]", file.filename or "")[-1][:100] or "document.pdf"
+        run = Run.create(
+            RunRequest(pdf_name=name, asking_price=asking_price, price_currency=price_currency), runs_dir
+        )
+        (run.folder / PDF_FILE).write_bytes(content)
+        launch(run, llm)
+        return {"run_id": run.id}
+
+    @app.get("/api/runs/{run_id}/document")
+    async def document(run_id: str):
+        run = find(run_id)
+        if not run.from_pdf:
+            raise HTTPException(404, "This run has no PDF")
+        return FileResponse(run.folder / PDF_FILE, media_type="application/pdf", content_disposition_type="inline")
+
+    def extracted(run: Run) -> Run:
+        if not run.from_pdf or not run.has("extraction.json"):
+            raise HTTPException(409, "This run has no figures to confirm")
+        return run
+
+    @app.post("/api/runs/{run_id}/check")
+    async def check(run_id: str, draft: PdfDraft):
+        """What the typed figures lead to. Saves nothing."""
+        run = extracted(find(run_id))
+        fin, checks = draft_financials(draft, run.load("extraction.json", Extraction).sources, load_assumptions().validation)
+        return {"financials": fin, "errors": checks.errors, "warnings": checks.warnings}
+
+    @app.post("/api/runs/{run_id}/confirm", status_code=202)
+    async def confirm_figures(run_id: str, body: Confirmation):
+        run = extracted(idle(run_id))
+        llm = provider()
+        price = body.model_dump(include={"asking_price", "price_currency"})
+        try:
+            confirm(run, body.draft, run.request().model_copy(update=price), rates)
+        except NotConfirmed as e:
+            raise HTTPException(422, str(e)) from e
+        except MarketDataError as e:
+            raise HTTPException(502, f"The price can't be converted: {e}") from e
+        launch(run, llm)
+        return {"run_id": run.id}
+
     @app.get("/api/runs")
     async def list_runs():
         rows = []
@@ -150,14 +229,14 @@ def create_app(
                 deal = run.load("deal.json", Deal) if run.has("deal.json") else None
                 valuation = run.load("valuation.json", Valuation) if run.has("valuation.json") else None
                 verdict = run.load("verdict.json", Verdict) if run.has("verdict.json") else None
-                ticker = deal.ticker if deal else run.request().ticker
+                request = run.request()
             except (ValueError, OSError):
                 continue  # one broken folder shouldn't hide the rest
             rows.append(
                 {
                     "run_id": run.id,
-                    "ticker": ticker,
-                    "company_name": deal.company_name if deal else None,
+                    "ticker": request.ticker,
+                    "company_name": deal.company_name if deal else request.pdf_name,
                     "state": state_of(run, active(run.id)),
                     "verdict": verdict.verdict if verdict else None,
                     "fair_mid": valuation.blended.mid if valuation and valuation.blended else None,
@@ -224,6 +303,8 @@ def create_app(
         run = idle(run_id)
         if state_of(run, False) == "complete":
             raise HTTPException(409, "This run is already finished")
+        if run.waiting:
+            raise HTTPException(409, "Confirm the figures first")
         launch(run, provider())
         return {"run_id": run.id}
 

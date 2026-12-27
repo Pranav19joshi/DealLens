@@ -8,7 +8,7 @@ import Peers from "@/components/Peers";
 import Risks from "@/components/Risks";
 import { ErrorNote, Section, Spinner } from "@/components/ui";
 import ValueChart from "@/components/ValueChart";
-import { call, money, pct, verdictTone, type Overrides, type Run, type Valuation, type Verdict } from "@/lib/api";
+import { call, documentUrl, money, pct, verdictTone, type Overrides, type Run, type Valuation, type Verdict } from "@/lib/api";
 
 const NONE: Overrides = { growth: null, discount_rate: null, terminal_growth: null, ebit_margin: null, excluded_peers: [] };
 /** Further than this from the market value, the page shows a warning. The verdict doesn't use it. */
@@ -16,7 +16,7 @@ const FAR = 0.3;
 const same = (a: Overrides, b: Overrides) =>
   JSON.stringify({ ...a, excluded_peers: [...a.excluded_peers].sort() }) === JSON.stringify({ ...b, excluded_peers: [...b.excluded_peers].sort() });
 
-export default function Results({ run, send }: { run: Run; send: (action: string, body?: unknown) => Promise<void> }) {
+export default function Results({ run, send, edit }: { run: Run; send: (action: string, body?: unknown) => Promise<void>; edit?: () => void }) {
   const deal = run.deal!;
   const base = run.base!;
   const saved = useMemo<Overrides>(() => ({ ...NONE, ...run.valuation!.overrides }), [run.valuation]);
@@ -84,10 +84,16 @@ export default function Results({ run, send }: { run: Run; send: (action: string
         <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-0">
             <p className="font-mono text-sm text-dim">
-              {deal.ticker} · {run.financials?.period_type === "TTM" ? "12 months" : run.financials?.period_type} to {run.financials?.period_end}
+              {deal.ticker ?? "PDF"} · {run.financials?.period_type === "TTM" ? "12 months" : run.financials?.period_type} to {run.financials?.period_end}
             </p>
             <h1 className="mt-1 text-3xl font-semibold tracking-[-0.035em] text-balance sm:text-4xl">{deal.company_name}</h1>
           </div>
+          {run.extraction && (
+            <div className="flex gap-2">
+              <a className="btn" href={documentUrl(run.run_id)} target="_blank" rel="noopener noreferrer">Open PDF</a>
+              {edit && <button className="btn" onClick={edit}>Change figures</button>}
+            </div>
+          )}
         </div>
       </header>
 
@@ -122,7 +128,7 @@ export default function Results({ run, send }: { run: Run; send: (action: string
                   (converted ? `. You typed ${money(run.request.asking_price, run.request.price_currency)}` : "")
             }
           />
-          <Stat label="Risk" value={risks.risk_tier} note={risks.news_count || risks.qual_flags.length ? "From ratios and news headlines" : "From ratios only"} />
+          <Stat label="Risk" value={risks.risk_tier} note={risks.passage_count ? "From ratios and parts of the PDF" : risks.news_count || risks.qual_flags.length ? "From ratios and news headlines" : "From ratios only"} />
           <Stat label="Confidence" value={valuation.confidence} note={`How well the data and the methods agree, not how accurate the value is. ${valuation.peer_count} similar companies`} />
         </dl>
       </section>
@@ -138,7 +144,7 @@ export default function Results({ run, send }: { run: Run; send: (action: string
 
       <DcfLab run={run} valuation={valuation} draft={draft} base={base} onChange={(change) => setDraft({ ...draft, ...change })} />
       <Peers run={run} excluded={draft.excluded_peers} onChange={(excluded_peers) => setDraft({ ...draft, excluded_peers })} />
-      <Risks risks={risks} currency={deal.currency} />
+      <Risks risks={risks} currency={deal.currency} runId={run.run_id} />
       <Memo run={run} dirty={dirty} send={send} />
 
       {(valuation.warnings.length > 0 || (run.financials?.flags.length ?? 0) > 0) && (

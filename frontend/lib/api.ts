@@ -1,7 +1,7 @@
 export type Range = { low: number; mid: number; high: number };
 export type Severity = "low" | "medium" | "high";
 export type StageState = "pending" | "running" | "needs_confirmation" | "done" | "failed";
-export type RunState = "running" | "complete" | "failed" | "incomplete";
+export type RunState = "running" | "needs_confirmation" | "complete" | "failed" | "incomplete";
 export type Currency = "INR" | "USD";
 
 export type Overrides = {
@@ -51,17 +51,45 @@ export type Peer = {
   flags: string[];
 };
 
+export type Unit = "one" | "thousand" | "lakh" | "million" | "crore" | "billion";
+export type Figure =
+  | "revenue" | "revenue_prior" | "gross_profit" | "ebit" | "ebit_prior" | "da" | "da_prior" | "printed_ebitda" | "printed_ebitda_prior"
+  | "interest_expense" | "profit_before_tax" | "tax" | "net_income" | "operating_cash_flow" | "capex" | "total_debt" | "cash" | "minority_interest";
+
+export type Draft = {
+  company_name: string;
+  business_summary: string;
+  country: string;
+  is_private: boolean;
+  currency: Currency | null;
+  unit: Unit | null;
+  period_end: string | null;
+  figures: Record<Figure, number | null>;
+};
+
+export type Checked = {
+  financials: { revenue: number | null; ebitda: number | null; fcf: number | null; tax_rate: number | null; currency: Currency } | null;
+  errors: string[];
+  warnings: string[];
+};
+
 export type Run = {
   run_id: string;
   state: RunState;
-  request: { ticker: string; asking_price: number | null; price_currency: Currency | null };
+  request: { ticker: string | null; pdf_name?: string | null; asking_price: number | null; price_currency: Currency | null };
   status: {
     stages: Record<string, { state: StageState; error: string | null; seconds: number | null; tokens: number | null }>;
     provider: string | null;
     model: string | null;
     memo_stale: boolean;
   };
-  deal: { company_name: string; ticker: string; asking_price_equity: number | null; currency: Currency; unit_scale: string } | null;
+  extraction: {
+    draft: Draft;
+    sources: { field: string; page: number; text: string }[];
+    warnings: string[];
+    price_mentions: string[];
+  } | null;
+  deal: { company_name: string; ticker: string | null; asking_price_equity: number | null; currency: Currency; unit_scale: string } | null;
   financials: {
     revenue: number;
     ebitda: number | null;
@@ -82,6 +110,7 @@ export type Run = {
     qual_flags: { category: string; severity: Severity; summary: string; quote: string; source: string; verified: boolean }[];
     protections: string[];
     news_count: number;
+    passage_count?: number;
     notes: string[];
   } | null;
   valuation: Valuation | null;
@@ -100,7 +129,7 @@ export type Run = {
 
 export type RunRow = {
   run_id: string;
-  ticker: string;
+  ticker: string | null;
   company_name: string | null;
   state: RunState;
   verdict: string | null;
@@ -116,8 +145,9 @@ export async function call<T>(path: string, body?: unknown, signal?: AbortSignal
   try {
     reply = await fetch(`/api${path}`, {
       method: body === undefined ? "GET" : "POST",
-      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      // The browser sets the type for uploads itself.
+      headers: body === undefined || body instanceof FormData ? undefined : { "Content-Type": "application/json" },
+      body: body === undefined || body instanceof FormData ? body : JSON.stringify(body),
       signal,
     });
   } catch (e) {
@@ -133,6 +163,8 @@ export async function call<T>(path: string, body?: unknown, signal?: AbortSignal
 }
 
 export const eventsUrl = (id: string) => `/api/runs/${encodeURIComponent(id)}/events`;
+
+export const documentUrl = (id: string, page?: number) => `/api/runs/${encodeURIComponent(id)}/document${page ? `#page=${page}` : ""}`;
 
 // --- formatting ---------------------------------------------------------------
 

@@ -11,7 +11,10 @@ const SHOWN = 8;
 
 export default function Home() {
   const router = useRouter();
+  const [mode, setMode] = useState<"ticker" | "pdf">("ticker");
   const [ticker, setTicker] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [over, setOver] = useState(false);
   const [price, setPrice] = useState("");
   const [chosen, setChosen] = useState<Currency | null>(null);
   const [busy, setBusy] = useState(false);
@@ -20,7 +23,7 @@ export default function Home() {
   const [all, setAll] = useState(false);
 
   // Follows the ticker until you pick one yourself.
-  const currency: Currency = chosen ?? (/\.(NS|BO)$/i.test(ticker.trim()) ? "INR" : "USD");
+  const currency: Currency = chosen ?? (mode === "pdf" || /\.(NS|BO)$/i.test(ticker.trim()) ? "INR" : "USD");
   const amount = price.trim() === "" ? null : Number(price.replace(/,/g, ""));
   const badPrice = amount !== null && !(amount > 0);
 
@@ -36,16 +39,29 @@ export default function Home() {
     setBusy(true);
     setError("");
     try {
-      const { run_id } = await call<{ run_id: string }>("/runs", {
-        ticker,
-        asking_price: amount,
-        price_currency: amount === null ? null : currency,
-      });
+      let body: unknown = { ticker, asking_price: amount, price_currency: amount === null ? null : currency };
+      if (mode === "pdf") {
+        const form = new FormData();
+        form.append("file", file!);
+        if (amount !== null) {
+          form.append("asking_price", String(amount));
+          form.append("price_currency", currency);
+        }
+        body = form;
+      }
+      const { run_id } = await call<{ run_id: string }>(mode === "pdf" ? "/runs/pdf" : "/runs", body);
       router.push(`/run/?id=${encodeURIComponent(run_id)}`);
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);
     }
+  }
+
+  function choose(picked: File | undefined) {
+    if (!picked) return;
+    const ok = picked.type === "application/pdf" || /\.pdf$/i.test(picked.name);
+    setError(ok ? "" : "Choose a PDF file.");
+    if (ok) setFile(picked);
   }
 
   return (
@@ -58,11 +74,49 @@ export default function Home() {
           What is this company really worth?
         </h1>
         <p className="mx-auto mt-5 max-w-lg animate-rise text-base text-soft text-pretty sm:text-lg" style={{ animationDelay: "60ms" }}>
-          Type a ticker. Get a fair value, the risks, a verdict on the price and a deal memo.
+          Type a ticker or add a company's PDF. Get a fair value, the risks, a verdict on the price and a deal memo.
         </p>
 
         <form onSubmit={start} className="mt-10 animate-rise text-left" style={{ animationDelay: "120ms" }}>
           <div className="card overflow-hidden shadow-[0_0_80px_-20px_rgb(50_145_255/0.35)] transition-colors focus-within:border-edge">
+            <div className="flex gap-1 border-b border-line px-3 pt-2" role="tablist" aria-label="Where the numbers come from">
+              {(["ticker", "pdf"] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === m}
+                  onClick={() => {
+                    setMode(m);
+                    setError("");
+                  }}
+                  className={`-mb-px border-b px-3 py-2 text-[13px] transition-colors ${mode === m ? "border-ink text-ink" : "border-transparent text-soft hover:text-ink"}`}
+                >
+                  {m === "ticker" ? "Listed company" : "Company PDF"}
+                </button>
+              ))}
+            </div>
+            {mode === "pdf" ? (
+              <label
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setOver(true);
+                }}
+                onDragLeave={() => setOver(false)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setOver(false);
+                  choose(e.dataTransfer.files[0]);
+                }}
+                className={`block cursor-pointer px-5 py-6 text-center transition-colors focus-within:bg-raised hover:bg-raised ${over ? "bg-raised" : ""}`}
+              >
+                <input type="file" accept="application/pdf,.pdf" className="sr-only" onChange={(e) => choose(e.target.files?.[0])} />
+                <span className="block truncate text-base font-medium">{file ? file.name : "Drop a PDF here, or click to choose"}</span>
+                <span className="mt-1 block text-[13px] text-dim">
+                  {file ? `${(file.size / 1e6).toFixed(1)} MB. Click to choose another` : "An annual report, results or a pitch document with yearly figures"}
+                </span>
+              </label>
+            ) : (
             <label className="block px-5 pt-4">
               <span className="text-xs text-soft">Ticker</span>
               <input
@@ -77,6 +131,7 @@ export default function Home() {
                 className="mt-1 w-full bg-transparent pb-4 font-mono text-2xl tracking-tight outline-none placeholder:text-[#4a4a4a]"
               />
             </label>
+            )}
             <div className="flex flex-wrap items-end gap-x-4 gap-y-3 border-t border-line px-5 py-4">
               <label className="min-w-40 flex-1">
                 <span className="text-xs text-soft">Asking price for all the shares (optional)</span>
@@ -103,9 +158,9 @@ export default function Home() {
                   </button>
                 ))}
               </div>
-              <button className="btn btn-main" disabled={busy || !ticker.trim() || badPrice}>
+              <button className="btn btn-main" disabled={busy || (mode === "pdf" ? !file : !ticker.trim()) || badPrice}>
                 {busy && <Spinner />}
-                {busy ? "Starting" : "Analyze"}
+                {busy ? (mode === "pdf" ? "Uploading" : "Starting") : "Analyze"}
               </button>
             </div>
           </div>
@@ -114,6 +169,8 @@ export default function Home() {
               <span className="text-bad">Type the price as a number above zero.</span>
             ) : amount ? (
               <span>That is {money(amount, currency)} for the whole company.</span>
+            ) : mode === "pdf" ? (
+              <span>Parts of the text are sent to the AI shown above. Don&apos;t use confidential files with a free AI plan.</span>
             ) : (
               <>
                 Try
@@ -143,7 +200,7 @@ export default function Home() {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium">{run.company_name ?? run.ticker}</p>
                 <p className="mt-0.5 font-mono text-xs text-dim">
-                  {run.ticker} · {runDate(run.run_id)}
+                  {run.ticker ?? "PDF"} · {runDate(run.run_id)}
                 </p>
               </div>
               <span className="hidden font-mono text-sm text-soft tabular-nums sm:block">{run.fair_mid !== null && money(run.fair_mid, run.currency)}</span>
@@ -152,6 +209,8 @@ export default function Home() {
                   <Badge tone={verdictTone(run.verdict)}>{run.verdict}</Badge>
                 ) : run.state === "running" ? (
                   <Badge><Spinner className="size-3" /> Running</Badge>
+                ) : run.state === "needs_confirmation" ? (
+                  <Badge tone="info">Check numbers</Badge>
                 ) : (
                   <Badge tone={run.state === "failed" ? "bad" : "none"}>{run.state === "failed" ? "Failed" : "Not finished"}</Badge>
                 )}

@@ -18,6 +18,10 @@ export default function Progress({ run, send }: { run: Run; send: (action: strin
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const stages = run.status.stages;
+  const pdf = !run.request.ticker;
+  const about: Record<string, string> = pdf
+    ? { extract: "AI copies the figures, code finds each one in the PDF", validate: "You check the figures", risk: "Debt, cash and passages in the PDF" }
+    : {};
   const done = STAGES.filter(([key]) => stages[key]?.state === "done").length;
   const waiting = run.state === "running" && !STAGES.some(([key]) => stages[key]?.state === "running") && done === 0;
 
@@ -34,7 +38,7 @@ export default function Progress({ run, send }: { run: Run; send: (action: strin
 
   return (
     <div className="mx-auto max-w-xl animate-rise pt-6">
-      <p className="font-mono text-sm text-dim">{run.request.ticker}</p>
+      <p className="font-mono text-sm text-dim">{run.request.ticker ?? run.request.pdf_name}</p>
       <h1 className="mt-1 text-3xl font-semibold tracking-[-0.03em]" aria-live="polite">
         {run.deal?.company_name ?? "Getting started"}
       </h1>
@@ -61,7 +65,7 @@ export default function Progress({ run, send }: { run: Run; send: (action: strin
               <Mark state={state} />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium">{title}</p>
-                <p className="mt-0.5 text-[13px] break-words text-soft">{state === "failed" ? <span className="text-bad">{short(stage.error)}</span> : text}</p>
+                <p className="mt-0.5 text-[13px] break-words text-soft">{state === "failed" ? <span className="text-bad">{short(stage.error)}</span> : (about[key] ?? text)}</p>
               </div>
               <span className="shrink-0 text-right font-mono text-xs text-dim tabular-nums">
                 {state === "running" ? <Clock /> : stage?.seconds != null && `${stage.seconds.toFixed(1)}s`}

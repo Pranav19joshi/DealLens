@@ -1,5 +1,5 @@
 import { Badge, Section } from "@/components/ui";
-import { money, type Currency, type Run, type Severity, type Tone } from "@/lib/api";
+import { documentUrl, money, type Currency, type Run, type Severity, type Tone } from "@/lib/api";
 
 const TONE: Record<Severity, Tone> = { high: "bad", medium: "warn", low: "none" };
 const NAME: Record<Severity, string> = { high: "High", medium: "Medium", low: "Low" };
@@ -12,8 +12,9 @@ function ratio(metric: string, value: number | null, currency: Currency) {
 }
 
 /** Sources look like "Reuters, 2026-08-20, https://...". Only web links become links. */
-function Source({ text }: { text: string }) {
-  const url = text.match(/https?:\/\/\S+$/)?.[0];
+function Source({ text, runId }: { text: string; runId: string }) {
+  const page = text.match(/^Company document, page (\d+)$/)?.[1];
+  const url = page ? documentUrl(runId, +page) : text.match(/https?:\/\/\S+$/)?.[0];
   const label = text.replace(/,?\s*(https?:\/\/\S+)?$/, "").replace(", ", " · ");
   return url ? (
     <a href={url} target="_blank" rel="noopener noreferrer" className="text-[13px] text-soft underline decoration-edge underline-offset-4 hover:text-ink">
@@ -24,12 +25,12 @@ function Source({ text }: { text: string }) {
   );
 }
 
-export default function Risks({ risks, currency }: { risks: NonNullable<Run["risks"]>; currency: Currency }) {
+export default function Risks({ risks, currency, runId }: { risks: NonNullable<Run["risks"]>; currency: Currency; runId: string }) {
   // Older runs didn't save how many news items were read.
   const news = risks.news_count > 0 || risks.qual_flags.length > 0;
   const empty = !risks.quant_flags.length && !risks.qual_flags.length;
   return (
-    <Section title="Risks" note={`Overall ${risks.risk_tier}. ${news ? "Based on ratios and news headlines, not company filings." : "Based on ratios only."}`}>
+    <Section title="Risks" note={`Overall ${risks.risk_tier}. ${risks.passage_count ? "Based on ratios and parts of the PDF." : news ? "Based on ratios and news headlines, not company filings." : "Based on ratios only."}`}>
       {empty && <p className="text-sm text-soft">Nothing was found in what was checked. That doesn&apos;t mean there are no risks.</p>}
       <div className="grid gap-4 md:grid-cols-2">
         {risks.quant_flags.map((f) => (
@@ -47,7 +48,7 @@ export default function Risks({ risks, currency }: { risks: NonNullable<Run["ris
             </div>
             <h3 className="mt-3 text-sm font-medium">{f.summary}</h3>
             <blockquote className="my-3 border-l-2 border-edge pl-3 text-[13px] break-words text-soft">“{f.quote}”</blockquote>
-            <div className="mt-auto"><Source text={f.source} /></div>
+            <div className="mt-auto"><Source text={f.source} runId={runId} /></div>
           </article>
         ))}
       </div>

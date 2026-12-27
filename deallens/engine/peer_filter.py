@@ -123,7 +123,7 @@ def filter_peers(
         ratio = c.revenue_vs_target
         flags = list(c.peer.flags)
         if ratio and max(ratio, 1 / ratio) > settings.size_gap_flag:
-            flags.append(f"Revenue is {ratio:.2g}x the target's")
+            flags.append(f"Revenue is {ratio:{',.0f' if ratio >= 10 else '.2g'}}x the target's")
         selected.append(c.peer.model_copy(update={"flags": flags}))
 
     return PeerSet(
