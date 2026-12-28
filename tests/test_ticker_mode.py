@@ -10,17 +10,19 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
+from deallens.data import fx
 from deallens.data.errors import MarketDataError
 from deallens.data.market import CompanyData, PeriodFigures, UnsupportedCompany, YahooSource, same_company
 from deallens.data.news import NewsItem, parse_news
 from deallens.llm.base import LLMError, ask
 from deallens.llm.gemini import GeminiProvider
 from deallens.pipeline import RunFailed, run_ticker
-from deallens.schemas import Financials, MarketCheck, PeerIdea, PeerIdeas, PeerJudgements, PeerSet, Risks, Status, Valuation, Verdict
+from deallens.schemas import ELSEWHERE, Financials, MarketCheck, PeerIdea, PeerIdeas, PeerJudgements, PeerSet, Risks, Status, Valuation, Verdict
+from deallens.stages.extract import financials_from_market
 from deallens.stages.peers import build_candidate
 from deallens.stages.risk import shorten
 
-RATES = {("GBP", "USD"): 1.25, ("GBP", "INR"): 110, ("INR", "USD"): 0.01, ("USD", "INR"): 100}
+RATES = {("EUR", "USD"): 2, ("GBP", "USD"): 1.25, ("GBP", "INR"): 110, ("INR", "USD"): 0.01, ("USD", "INR"): 100}
 
 
 def rate(source, target):
@@ -320,10 +322,34 @@ def test_bank_target_fails_clearly(tmp_path, source):
         run(tmp_path, source, FakeLLM(), ticker="bank.ns")
 
 
-def test_unsupported_currency_fails_clearly(tmp_path):
-    source = FakeSource(company("TOY", currency="JPY", price_currency="JPY", listing="JP"))
-    with pytest.raises(RunFailed, match="JPY aren't supported"):
-        run(tmp_path, source, FakeLLM(), ticker="TOY")
+def test_other_currencies_are_converted_to_dollars_with_a_note(tmp_path):
+    # Shares in pounds, statements in euros, like some European companies.
+    target = company("TOY", currency="EUR", price_currency="GBP", listing="GB", cap=8e9, expected_growth=0.1)
+    source = FakeSource(target, *(company(t, cap=(10 + i) * 1e9) for i, t in enumerate(PEERS)))
+    folder, valuation = run(tmp_path, source, FakeLLM(ideas(*PEERS), memo_answer()), ticker="TOY", asking_price=6000)
+    saved = {name: json.loads((folder / f"{name}.json").read_text(encoding="utf-8")) for name in ("deal", "financials", "market_check")}
+    fin = saved["financials"]
+    assert (fin["currency"], fin["unit_scale"], fin["revenue"], fin["total_debt"]) == ("USD", "million", 10000, 2000)
+    assert (fin["tax_rate"], fin["expected_growth"]) == (0.25, 0.1)  # shares of something don't change
+    assert saved["market_check"]["market_cap"] == 10000 and saved["deal"]["asking_price_equity"] == 6000
+    assert ELSEWHERE in fin["flags"] and "1 EUR = 2 USD" in fin["flags"][1]
+    assert valuation.blended.mid > 0
+
+
+@pytest.mark.parametrize("listing, based_in, noted", [("IN", "India", False), ("US", "United States", False), ("US", "Sweden", True), ("JP", "Japan", True)])
+def test_note_for_companies_from_elsewhere(listing, based_in, noted):
+    fin = financials_from_market(company("X", currency="USD", listing=listing, based_in=based_in))
+    assert (ELSEWHERE in fin.flags) is noted
+
+
+def test_missing_exchange_rates_go_through_the_dollar(monkeypatch):
+    known = {("SAR", "USD"): 0.25, ("USD", "INR"): 100.0}
+    monkeypatch.setattr(fx, "_latest", lambda a, b: known.get((a, b)))
+    fx.get_rate.cache_clear()
+    assert fx.get_rate("SAR", "INR") == 25
+    with pytest.raises(MarketDataError, match="no XYZ/INR"):
+        fx.get_rate("XYZ", "INR")
+    fx.get_rate.cache_clear()
 
 
 def test_market_cap_is_converted_to_the_reporting_currency():

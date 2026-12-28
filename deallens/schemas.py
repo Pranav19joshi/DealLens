@@ -21,6 +21,7 @@ Currency = Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")]  # a code su
 LEASES_OUT = "Leases aren't counted as debt, because US profit already has the rent taken out"
 ODD_PROFIT = "Operating income and EBIT are far apart: one-off items or bad data"
 SALES_DROP = "Analysts expect lower sales but higher profit, so last year's sales growth is used instead of their forecast"
+ELSEWHERE = "DealLens works best for US and Indian companies. This one is from another country, so treat its value with extra care"
 Multiple = Literal["ev_ebitda", "ev_revenue"]
 Severity = Literal["low", "medium", "high"]
 RiskTier = Literal["Low", "Medium", "High"]

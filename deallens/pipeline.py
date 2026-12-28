@@ -36,7 +36,7 @@ from deallens.schemas import (
     Valuation,
     Verdict,
 )
-from deallens.stages.extract import financials_from_market, unit_for
+from deallens.stages.extract import financials_from_market, run_currency, unit_for
 from deallens.stages.memo import write_memo
 from deallens.stages.peers import GetRate, MarketSource, find_peers
 from deallens.stages.read_pdf import draft_financials, read_company
@@ -298,17 +298,17 @@ async def execute(
     if "extract" in todo:
         with run.stage("extract", provider):
             company = await asyncio.to_thread(source.fetch, request.ticker)
-            if company.currency not in assumptions.dcf.terminal_growth:
-                raise MarketDataError(f"companies reporting in {company.currency} aren't supported yet")
-            unit, unit_size = unit_for(company.currency)
+            currency = run_currency(company.currency)
+            unit, unit_size = unit_for(currency)
+            to_run = await asyncio.to_thread(get_rate, company.currency, currency)
             deal = Deal(
                 run_id=run.id, mode="ticker", company_name=company.name, ticker=request.ticker,
-                asking_price_equity=await asyncio.to_thread(asking_price, request, company.currency, get_rate),
-                currency=company.currency, unit_scale=unit,
+                asking_price_equity=await asyncio.to_thread(asking_price, request, currency, get_rate),
+                currency=currency, unit_scale=unit,
             )  # fmt: skip
-            rate = await asyncio.to_thread(get_rate, company.price_currency, company.currency)
+            rate = await asyncio.to_thread(get_rate, company.price_currency, currency)
             run.save("deal.json", deal)
-            run.save("financials.json", financials_from_market(company))
+            run.save("financials.json", financials_from_market(company, to_run))
             run.save(
                 "market_check.json",
                 MarketCheck(market_cap=company.market_cap * rate / unit_size, fair_mid=None, fair_vs_market_pct=None),

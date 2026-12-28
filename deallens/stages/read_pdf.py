@@ -13,6 +13,7 @@ from deallens.data.pdf import NUMBER, Page, clean, in_batches, pick_pages, print
 from deallens.engine.validate import ValidationResult, validate
 from deallens.llm.base import LLMProvider, ask, load_prompt
 from deallens.schemas import (
+    ELSEWHERE,
     LEASES_OUT,
     UNIT_SIZES,
     Financials,
@@ -23,7 +24,7 @@ from deallens.schemas import (
     Source,
     ValidationSettings,
 )
-from deallens.stages.extract import UNITS, unit_for
+from deallens.stages.extract import converted, run_currency, unit_for
 
 ADDED_UP = {"depreciation", "cash", "debt", "capex"}
 PART_OF = {
@@ -319,8 +320,7 @@ def draft_financials(draft: PdfDraft, sources: list[Source], settings: Validatio
         return None, ValidationResult(errors=missing)
 
     f = draft.figures
-    # Interest rates and growth limits are only known for some currencies, so others become US dollars.
-    currency, rate = (draft.currency if draft.currency in UNITS else "USD"), 1.0
+    currency, rate = run_currency(draft.currency), 1.0
     if currency != draft.currency:
         try:
             if get_rate is None:
@@ -378,8 +378,10 @@ def draft_financials(draft: PdfDraft, sources: list[Source], settings: Validatio
         if any("differs" in w for w in printed.warnings):
             checks.warnings.append("The EBITDA printed in the PDF differs from EBIT + D&A, which is used here")
     fin.flags = checks.warnings + checks.flags + [LEASES_OUT] * leases_out
-    if rate != 1:
-        fin.flags.append(f"Converted from {draft.currency} to US dollars at the latest rate: 1 {draft.currency} = {rate:,.4g} USD")
+    if currency != draft.currency:
+        fin.flags.append(converted(draft.currency, rate))
+    if draft.country not in ("IN", "US"):
+        fin.flags.append(ELSEWHERE)
     return fin, checks
 
 

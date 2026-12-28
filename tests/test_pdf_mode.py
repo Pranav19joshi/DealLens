@@ -254,7 +254,7 @@ def test_other_currencies_become_us_dollars():
     pounds = draft(currency="GBP", country="GB", unit="thousand")
     fin, checks = draft_financials(pounds, [], settings, rate)
     assert checks.ok and (fin.currency, fin.unit_scale, fin.revenue, fin.ebitda) == ("USD", "million", 62.5, pytest.approx(10.125))
-    assert fin.tax_rate == 0.25 and "1 GBP = 1.25 USD" in fin.flags[-1]  # shares of something don't change
+    assert fin.tax_rate == 0.25 and "1 GBP = 1.25 USD" in fin.flags[-2]  # shares of something don't change
 
     def no_rate(source, target):
         raise MarketDataError("Yahoo is down")

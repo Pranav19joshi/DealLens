@@ -1,7 +1,7 @@
 """Stage 1 for tickers: Yahoo data to financials.json."""
 
 from deallens.data.market import CompanyData
-from deallens.schemas import LEASES_OUT, Financials, UnitScale
+from deallens.schemas import ELSEWHERE, LEASES_OUT, Financials, UnitScale
 
 UNITS: dict[str, tuple[UnitScale, float]] = {"INR": ("crore", 1e7), "USD": ("million", 1e6)}
 
@@ -10,12 +10,23 @@ def unit_for(currency: str) -> tuple[UnitScale, float]:
     return UNITS.get(currency, ("million", 1e6))
 
 
-def financials_from_market(company: CompanyData) -> Financials:
-    unit, size = unit_for(company.currency)
+def run_currency(currency: str) -> str:
+    """Interest rates and growth limits are only known for some currencies, so others become US dollars."""
+    return currency if currency in UNITS else "USD"
+
+
+def converted(source: str, rate: float) -> str:
+    return f"Converted from {source} to US dollars at the latest rate: 1 {source} = {rate:,.4g} USD"
+
+
+def financials_from_market(company: CompanyData, rate: float = 1.0) -> Financials:
+    """rate turns the company's currency into the run's."""
+    currency = run_currency(company.currency)
+    unit, size = unit_for(currency)
     f = company.figures
 
     def scaled(value: float | None) -> float | None:
-        return None if value is None else value / size
+        return None if value is None else value * rate / size
 
     return Financials(
         company_name=company.name,
@@ -24,7 +35,7 @@ def financials_from_market(company: CompanyData) -> Financials:
         is_private=False,
         # Where the shares trade decides which market prices them.
         country=company.listing_country,
-        currency=company.currency,
+        currency=currency,
         unit_scale=unit,
         period_type=f.period_type,
         period_end=f.period_end,
@@ -46,5 +57,8 @@ def financials_from_market(company: CompanyData) -> Financials:
         cash=scaled(company.cash),
         minority_interest=scaled(company.minority_interest),
         stakes=scaled(company.stakes),
-        flags=list(f.flags) + [LEASES_OUT] * bool(company.leases_left_out),
+        flags=[ELSEWHERE] * (not company.well_tested)
+        + [converted(company.currency, rate)] * (currency != company.currency)
+        + list(f.flags)
+        + [LEASES_OUT] * bool(company.leases_left_out),
     )
