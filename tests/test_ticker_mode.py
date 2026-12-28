@@ -20,7 +20,7 @@ from deallens.schemas import Financials, MarketCheck, PeerIdea, PeerIdeas, PeerJ
 from deallens.stages.peers import build_candidate
 from deallens.stages.risk import shorten
 
-RATES = {("INR", "USD"): 0.01, ("USD", "INR"): 100}
+RATES = {("GBP", "USD"): 1.25, ("GBP", "INR"): 110, ("INR", "USD"): 0.01, ("USD", "INR"): 100}
 
 
 def rate(source, target):

@@ -6,7 +6,7 @@ Type a stock ticker, upload a company's PDF or fill in the figures yourself. Dea
 
 ![DealLens results for Tata Consultancy Services: verdict, fair value, asking price and stock market value](docs/results.jpg)
 
-It works with companies that report in Indian rupees or US dollars, and runs on your own computer.
+Tickers must report in Indian rupees or US dollars. PDFs can use other currencies, such as pounds, which are converted to US dollars. It runs on your own computer.
 
 **Contents:** [A quick tour](#a-quick-tour) · [How it works](#how-it-works) · [Setup](#setup) · [Run](#run) · [Project layout](#project-layout) · [Accuracy](#how-accurate-is-it) · [Known limits](#known-limits)
 
@@ -212,6 +212,8 @@ Repeat the risk test, with your own reports in `pdf/`:
 - Values for heavy debt, thin profit and very expensive stocks are often far off. See above.
 - Investors pay extra for some famous brands, and this doesn't capture it: Coca-Cola comes out at about half its market price.
 - Stakes in other companies count at their value in the books, which can be far below what they would sell for. They aren't read from PDFs.
+- A PDF in another currency is converted at the latest exchange rate and valued with US interest rates.
+- Small UK companies often file accounts without sales or profit. Those can't be valued unless you type the figures in.
 - Results depend on which similar companies the AI picks, and those can change between runs.
 - Company reports are read only for US-listed companies, and only when Yahoo has them. For Indian companies, upload the annual report as a PDF.
 - A long report is read in part: the passages most likely to describe a problem, chosen by code.

@@ -5,9 +5,9 @@ Money is in one currency and one unit per run. Rates and margins are fractions.
 
 from datetime import date
 from enum import StrEnum
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 
 class Model(BaseModel):
@@ -17,6 +17,7 @@ class Model(BaseModel):
 UnitScale = Literal["one", "thousand", "lakh", "million", "crore", "billion"]
 UNIT_SIZES: dict[str, float] = {"one": 1, "thousand": 1e3, "lakh": 1e5, "million": 1e6, "crore": 1e7, "billion": 1e9}
 PeriodType = Literal["TTM", "FY"]
+Currency = Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")]  # a code such as USD
 LEASES_OUT = "Leases aren't counted as debt, because US profit already has the rent taken out"
 ODD_PROFIT = "Operating income and EBIT are far apart: one-off items or bad data"
 SALES_DROP = "Analysts expect lower sales but higher profit, so last year's sales growth is used instead of their forecast"
@@ -216,8 +217,8 @@ class RunRequest(Model):
     pdf_name: str | None = Field(default=None, description="The uploaded file's name; the file is document.pdf")
     typed: bool = Field(default=False, description="No PDF: the user types the figures")
     asking_price: float | None = Field(default=None, gt=0, description="For all the shares")
-    price_currency: Literal["INR", "USD"] | None = Field(
-        default=None, description="INR means crore, USD means million; none means the run's own unit"
+    price_currency: Currency | None = Field(
+        default=None, description="INR means crore, others mean million; none means the run's own unit"
     )
 
 
@@ -296,7 +297,6 @@ class Financials(Model):
 
 # --- extraction.json (PDF only) ----------------------------------------------
 
-Currency = Literal["INR", "USD"]
 Amount = float | None
 
 
@@ -369,7 +369,7 @@ class ReadAnswer(Model):
     business_summary: str | None
     country: str | None
     is_listed: bool | None
-    currency: Literal["INR", "USD", "other"] | None
+    currency: str | None = Field(description="Three-letter code, such as GBP")
     unit: UnitScale | None
     period_end: str | None = Field(description="YYYY-MM-DD")
     figures: list[ReadFigure]

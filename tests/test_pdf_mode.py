@@ -11,6 +11,7 @@ from test_ticker_mode import PEERS, FakeLLM, FakeSource, company, ideas, memo_an
 
 from api.main import create_app
 from deallens.config import load_assumptions
+from deallens.data.errors import MarketDataError
 from deallens.data.pdf import REMOVED, Page, PdfError, find_statements, in_batches, printed_unit, read_pages, remove_prices, risk_passages
 from deallens.pipeline import execute
 from deallens.schemas import PdfDraft, PdfFigures, ReadAnswer, ReadFigure, RiskIdeas
@@ -243,6 +244,46 @@ def test_confirmed_figures_become_financials():
     assert checks.errors == ["Revenue is missing"]
 
 
+def test_other_currencies_become_us_dollars():
+    settings = load_assumptions().validation
+
+    def rate(source, target):
+        assert (source, target) == ("GBP", "USD")
+        return 1.25
+
+    pounds = draft(currency="GBP", country="GB", unit="thousand")
+    fin, checks = draft_financials(pounds, [], settings, rate)
+    assert checks.ok and (fin.currency, fin.unit_scale, fin.revenue, fin.ebitda) == ("USD", "million", 62.5, pytest.approx(10.125))
+    assert fin.tax_rate == 0.25 and "1 GBP = 1.25 USD" in fin.flags[-1]  # shares of something don't change
+
+    def no_rate(source, target):
+        raise MarketDataError("Yahoo is down")
+
+    fin, checks = draft_financials(pounds, [], settings, no_rate)
+    assert fin is None and "can't be converted" in checks.errors[0]
+    fin, _ = draft_financials(draft(), [], settings, no_rate)  # rupees stay rupees
+    assert fin.currency == "INR"
+
+
+@pytest.mark.parametrize(
+    "text, unit",
+    [("Group income statement 2026 £'000 2025 £’000", "thousand"), ("2026 £m 2025 £m", "million"), ("Amounts in £ millions", "million"),
+     ("Revenue rose to £3m", None), ("2026 £ 2025 £", None)],
+)  # fmt: skip
+def test_british_units(text, unit):
+    assert printed_unit(text) == unit
+
+
+@pytest.mark.parametrize("text, value", [("£1,234", 1234), ("-£50", -50), ("(£50)", -50), ("£-", 0)])
+def test_pound_amounts(text, value):
+    assert amount(text) == value
+
+
+@pytest.mark.parametrize("tax, net, used", [(-995, 2985, 995), (-995, 4975, -995), (995, 2985, 995)])
+def test_tax_in_brackets_is_a_cost_unless_profit_grew(tax, net, used):
+    assert to_figures({"profit_before_tax": (3980, None), "tax": (tax, None), "net_income": (net, None)}).tax == used
+
+
 def test_risk_passages_prefer_facts_over_standard_wording():
     standard = "Our objectives are to obtain reasonable assurance about whether the statements are free from material misstatement due to fraud or error."
     found = risk_passages([standard, ABOUT], 5, 700)
@@ -392,3 +433,19 @@ def test_private_company_without_a_pdf(client, app):
     assert run["state"] == "complete", run["status"]
     assert run["valuation"]["comps"]["multiple_used"] == "ev_revenue" and run["valuation"]["confidence"] == "Low"
     assert client.get(f"/api/runs/{run_id}/document").status_code == 404
+
+
+def test_a_pound_pdf_is_valued_in_dollars(client, app, tmp_path):
+    path = make_pdf(tmp_path / "pumps.pdf", ABOUT, PROFIT, BALANCE, CASH)
+    app.scripts.append([read_answer(currency="gbp", country="GB", unit="thousand")])
+    run_id = upload(client, path).json()["run_id"]
+    read = wait(client, run_id)["extraction"]["draft"]
+    assert read["currency"] == "GBP" and read["figures"]["revenue"] == 50000  # still as printed
+    app.scripts.append([ideas(*PEERS), RISK, memo_answer(summary="It makes pumps.")])
+    body = {"draft": read, "asking_price": 10, "price_currency": "GBP"}
+    assert client.post(f"/api/runs/{run_id}/confirm", json=body).status_code == 202
+    run = wait(client, run_id)
+    pound = rate("GBP", "USD")
+    assert run["state"] == "complete", run["status"]
+    assert run["deal"]["currency"] == "USD" and run["deal"]["asking_price_equity"] == pytest.approx(10 * pound)
+    assert run["financials"]["revenue"] == pytest.approx(5000 * pound)  # the page says lakhs, which beats the AI

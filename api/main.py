@@ -36,7 +36,7 @@ from deallens.pipeline import (
     revalue,
     start_typed,
 )
-from deallens.schemas import Deal, Extraction, Financials, Overrides, PdfDraft, RunRequest, StageStatus, Valuation, Verdict
+from deallens.schemas import Currency, Deal, Extraction, Financials, Overrides, PdfDraft, RunRequest, StageStatus, Valuation, Verdict
 from deallens.stages.read_pdf import draft_financials
 
 FRONTEND = Path(__file__).resolve().parent.parent / "frontend" / "out"
@@ -50,7 +50,7 @@ Execute = Callable[[Run, LLMProvider], "asyncio.Future"]
 
 class Price(BaseModel):
     asking_price: float | None = Field(default=None, gt=0, le=1e12, allow_inf_nan=False)
-    price_currency: Literal["INR", "USD"] | None = None
+    price_currency: Currency | None = None
 
 
 class NewRun(Price):
@@ -212,7 +212,8 @@ def create_app(
     async def check(run_id: str, draft: PdfDraft):
         """What the typed figures lead to. Saves nothing."""
         run = extracted(find(run_id))
-        fin, checks = draft_financials(draft, run.load("extraction.json", Extraction).sources, load_assumptions().validation)
+        sources = run.load("extraction.json", Extraction).sources
+        fin, checks = await asyncio.to_thread(draft_financials, draft, sources, load_assumptions().validation, rates)
         return {"financials": fin, "errors": checks.errors, "warnings": checks.warnings}
 
     @app.post("/api/runs/{run_id}/confirm", status_code=202)

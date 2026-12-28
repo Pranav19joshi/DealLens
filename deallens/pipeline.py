@@ -211,7 +211,7 @@ def recalculate(run: Run, overrides: Overrides) -> None:
 
 
 def whole_price(request: RunRequest) -> float | None:
-    """The typed price in whole rupees or dollars."""
+    """The typed price in whole rupees, dollars or pounds."""
     return None if request.asking_price is None else request.asking_price * unit_for(request.price_currency or "USD")[1]
 
 
@@ -242,7 +242,7 @@ async def read_document(run: Run, provider: LLMProvider) -> None:
 def confirm(run: Run, draft: PdfDraft, request: RunRequest, get_rate: GetRate) -> None:
     """Saves the figures the user approved. The next execute() goes on from here."""
     extraction = run.load("extraction.json", Extraction)
-    fin, checks = draft_financials(draft, extraction.sources, load_assumptions().validation)
+    fin, checks = draft_financials(draft, extraction.sources, load_assumptions().validation, get_rate)
     if fin is None or not checks.ok:
         raise NotConfirmed(". ".join(checks.errors))
     fin.confirmed = True

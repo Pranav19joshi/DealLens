@@ -3,10 +3,12 @@ Stage 2 for PDFs: nothing goes on until a person has confirmed the figures."""
 
 import json
 import re
+from collections.abc import Callable
 from datetime import date
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from deallens.data.errors import MarketDataError
 from deallens.data.pdf import NUMBER, Page, clean, in_batches, pick_pages, printed_unit
 from deallens.engine.validate import ValidationResult, validate
 from deallens.llm.base import LLMProvider, ask, load_prompt
@@ -21,7 +23,7 @@ from deallens.schemas import (
     Source,
     ValidationSettings,
 )
-from deallens.stages.extract import unit_for
+from deallens.stages.extract import UNITS, unit_for
 
 ADDED_UP = {"depreciation", "cash", "debt", "capex"}
 PART_OF = {
@@ -32,9 +34,9 @@ WITH_PRIOR = {"revenue", "other_income", "operating_income", "ebitda", "finance_
 # Balance sheet rows that are easy to miss.
 EASY_TO_MISS = re.compile(
     r"^\W*(?:\(?\w{1,4}[).]\s*)*(?:other )?(?:bank balances|short-term investments|current investments|marketable securities|borrowings|lease liabilit|"
-    r"long-term (?:debt|borrowings)|short-term (?:debt|borrowings)|current portion of|notes payable|commercial paper|operating lease liabilit)", re.I
+    r"long-term (?:debt|borrowings)|short-term (?:debt|borrowings)|current portion of|bank loans|bank overdrafts|notes payable|commercial paper|operating lease liabilit)", re.I
 )  # fmt: skip
-CELL = re.compile(r"(?<!\S)[$₹`]?\s*(?:\(?\d[\d,]*(?:\.\d+)?\)?|[-–—])(?!\S)")
+CELL = re.compile(r"(?<!\S)[$₹`£€]?\s*(?:\(?\d[\d,]*(?:\.\d+)?\)?|[-–—])(?!\S)")
 # Which statement to trust when a figure is in several. Cash flow has all depreciation, the P&L only part of it.
 BEST_KIND = {
     "depreciation": ("cf", "pl"), "capex": ("cf",), "operating_cash_flow": ("cf",),
@@ -54,12 +56,12 @@ def amount(printed: str | None) -> float | None:
     text = (printed or "").strip()
     if not text:
         return None
-    if re.fullmatch(r"[\s$₹`]*[-–—−]+|nil", text, re.I):
+    if re.fullmatch(r"[\s$₹`£€]*[-–—−]+|nil", text, re.I):
         return 0.0
     found = NUMBER.findall(text)
     if len(found) != 1:
         return None
-    negative = "(" in text or re.match(r"\s*[$₹`]?\s*[-–−]", text)
+    negative = "(" in text or re.match(r"\s*[$₹`£€]?\s*[-–−]", text)
     return float(found[0].replace(",", "")) * (-1 if negative else 1)
 
 
@@ -241,6 +243,10 @@ def to_figures(values: dict[str, tuple]) -> PdfFigures:
     tax = now("tax")
     if tax is None and None not in (now("profit_before_tax"), now("net_income")):
         tax = now("profit_before_tax") - now("net_income")
+    elif tax is not None and tax < 0 and None not in (now("profit_before_tax"), now("net_income")):
+        # British accounts print tax as a cost, in brackets. A real tax credit makes the profit larger instead.
+        if abs(now("profit_before_tax") + tax - now("net_income")) <= 0.01 * abs(tax):
+            tax = -tax
     # Net interest income is printed as a negative cost. It counts for EBIT, but it isn't an expense.
     interest = now("finance_costs")
     figures = {
@@ -279,9 +285,11 @@ async def read_company(path: Path, pages: list[str], provider: LLMProvider) -> t
         unit = seen.pop()
     elif len(seen) > 1:
         warnings.append(f"The statements mention different units ({', '.join(sorted(seen))}). Check the unit")
-    if currency == "other":
+    currency = (currency or "").strip().upper()
+    if not re.fullmatch(r"[A-Z]{3}", currency):
         currency = None
-        warnings.append("Only companies reporting in Indian rupees or US dollars work for now")
+    if "revenue" not in values:
+        warnings.append("No sales figure was found in the PDF. Small companies may leave out their profit and loss statement. Type the figures if you know them")
     if values.get("operating_income") is None and "profit_before_tax" in values:
         warnings.append("No operating profit is printed, so it is profit before tax plus finance costs minus other income")
 
@@ -299,7 +307,7 @@ async def read_company(path: Path, pages: list[str], provider: LLMProvider) -> t
     return draft, sources, warnings
 
 
-def draft_financials(draft: PdfDraft, sources: list[Source], settings: ValidationSettings) -> tuple[Financials | None, ValidationResult]:
+def draft_financials(draft: PdfDraft, sources: list[Source], settings: ValidationSettings, get_rate: Callable[[str, str], float] | None = None) -> tuple[Financials | None, ValidationResult]:
     """The confirmed figures in the run's own unit, with everything that can be worked out from them."""
     missing = [
         text for value, text in (
@@ -311,8 +319,17 @@ def draft_financials(draft: PdfDraft, sources: list[Source], settings: Validatio
         return None, ValidationResult(errors=missing)
 
     f = draft.figures
-    unit, size = unit_for(draft.currency)
-    factor = UNIT_SIZES[draft.unit] / size
+    # Interest rates and growth limits are only known for some currencies, so others become US dollars.
+    currency, rate = (draft.currency if draft.currency in UNITS else "USD"), 1.0
+    if currency != draft.currency:
+        try:
+            if get_rate is None:
+                raise MarketDataError("no exchange rates")
+            rate = get_rate(draft.currency, currency)
+        except MarketDataError as e:
+            return None, ValidationResult(errors=[f"{draft.currency} can't be converted to US dollars: {e}"])
+    unit, size = unit_for(currency)
+    factor = UNIT_SIZES[draft.unit] / size * rate
 
     def scaled(value: float | None) -> float | None:
         return None if value is None else value * factor
@@ -334,7 +351,7 @@ def draft_financials(draft: PdfDraft, sources: list[Source], settings: Validatio
         business_summary=draft.business_summary.strip(),
         is_private=draft.is_private,
         country=draft.country,
-        currency=draft.currency,
+        currency=currency,
         unit_scale=unit,
         period_type="FY",
         period_end=draft.period_end,
@@ -361,6 +378,8 @@ def draft_financials(draft: PdfDraft, sources: list[Source], settings: Validatio
         if any("differs" in w for w in printed.warnings):
             checks.warnings.append("The EBITDA printed in the PDF differs from EBIT + D&A, which is used here")
     fin.flags = checks.warnings + checks.flags + [LEASES_OUT] * leases_out
+    if rate != 1:
+        fin.flags.append(f"Converted from {draft.currency} to US dollars at the latest rate: 1 {draft.currency} = {rate:,.4g} USD")
     return fin, checks
 
 

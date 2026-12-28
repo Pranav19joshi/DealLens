@@ -70,17 +70,17 @@ def column_headings(path: Path, number: int) -> str:
 
 STATEMENTS = {
     "pl": (
-        r"statements? of (?:consolidated )?(?:profit (?:and|&) loss|operations|income|earnings)|income statement|financial results",
+        r"statements? of (?:consolidated )?(?:profit (?:and|&) loss|operations|income|earnings)|income statement|profit and loss account|financial results",
         (
-            r"revenue|net sales|\bsales\b", r"other income|other \(income\)", r"cost of|expenses?\b", r"before (?:income )?tax",
+            r"revenue|turnover|net sales|\bsales\b", r"other income|other \(income\)", r"cost of|expenses?\b", r"before (?:income )?tax",
             r"\btax\b", r"net income|profit for the|profit after tax", r"per (?:equity |common )?share|\beps\b|basic",
         ),
     ),
     "bs": (
         r"balance sheets?|statement of (?:financial position|assets and liabilities)",
         (
-            r"total\W+assets", r"payables?", r"receivables?", r"inventor|goodwill|intangible", r"borrowings|debt|lease liabilit",
-            r"cash and", r"total\W+(?:shareholders|stockholders|equity|liabilities)",
+            r"total\W+assets", r"payables?|creditors", r"receivables?|debtors", r"inventor|goodwill|intangible", r"borrowings|debt|lease liabilit",
+            r"cash (?:and|at)", r"total\W+(?:shareholders|stockholders|equity|liabilities)",
         ),
     ),
     "cf": (
@@ -225,14 +225,14 @@ _PRICE_WORDS = re.compile(
 _ASKING = re.compile(r"asking (?:price|for)", re.I)
 _UNIT_WORDS = {"lac": "lakh", "cr": "crore", "mn": "million", "m": "million", "bn": "billion", "b": "billion"}
 _AMOUNT = re.compile(
-    r"(?P<sign>[$€£₹`]|\b(?:Rs\.?|INR|USD))?\s*(?<![\d.,])(?P<number>\d[\d,]*(?:\.\d+)?)"
+    r"(?P<sign>[$€£₹`]|\b(?:Rs\.?|INR|USD|GBP|EUR))?\s*(?<![\d.,])(?P<number>\d[\d,]*(?:\.\d+)?)"
     r"(?:\s*(?P<unit>thousand|lakh|lac|crore|cr|million|mn|billion|bn|m|b)s?\b\.?)?", re.I
 )  # fmt: skip
 
 
 def remove_prices(pages: list[str], price: float | None = None) -> tuple[list[str], list[str]]:
     """Pages without asking prices, and the lines that stated one.
-    price is what the user typed, in whole rupees or dollars."""
+    price is what the user typed, in whole rupees, dollars or pounds."""
     mentions: list[str] = []
 
     def is_price(m: re.Match) -> bool:
@@ -328,11 +328,17 @@ def risk_passages(pages: list[str], count: int, size: int, per_page_limit: int |
 
 
 _UNIT_NOTE = re.compile(
-    r"(?:\bin|[₹`$(]|\brs\.?|\binr|\busd)\s*(?:₹|`|rs\.?|inr|usd|us\$|\$)?\s*(?:in\s+)?(thousand|lakh|lac|crore|million|billion)s?\b", re.I
+    r"(?:\bin|[₹`$£€(]|\brs\.?|\binr|\busd)\s*(?:₹|`|rs\.?|inr|usd|us\$|[$£€])?\s*(?:in\s+)?(thousand|lakh|lac|crore|million|billion)s?\b", re.I
 )  # fmt: skip
+
+
+# British style: "£'000", "£000" and "£m".
+_SHORT_NOTE = re.compile(r"[£€$]\s?(?:['’‘`]?000s?|mn?)\b(?![,.]\d)", re.I)
 
 
 def printed_unit(text: str) -> str | None:
     """The unit a statement says it uses, such as "(Rs. in Crores)"."""
+    if short := _SHORT_NOTE.search(text):
+        return "thousand" if "0" in short[0] else "million"
     m = _UNIT_NOTE.search(text)
     return _UNIT_WORDS.get(m[1].lower(), m[1].lower()) if m else None

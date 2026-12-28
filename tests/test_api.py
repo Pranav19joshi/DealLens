@@ -178,7 +178,7 @@ def test_missing_key_is_explained(tmp_path):
 
 @pytest.mark.parametrize(
     "body",
-    [{"ticker": ""}, {"ticker": "../x"}, {"ticker": "A B"}, {"ticker": "A", "asking_price": -1}, {"ticker": "A", "price_currency": "EUR"}],
+    [{"ticker": ""}, {"ticker": "../x"}, {"ticker": "A B"}, {"ticker": "A", "asking_price": -1}, {"ticker": "A", "price_currency": "euros"}],
 )
 def test_bad_input_is_refused(client, body):
     assert client.post("/api/runs", json=body).status_code == 422

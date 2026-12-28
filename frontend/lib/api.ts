@@ -2,7 +2,7 @@ export type Range = { low: number; mid: number; high: number };
 export type Severity = "low" | "medium" | "high";
 export type StageState = "pending" | "running" | "needs_confirmation" | "done" | "failed";
 export type RunState = "running" | "needs_confirmation" | "complete" | "failed" | "incomplete";
-export type Currency = "INR" | "USD";
+export type Currency = string; // a code such as USD
 
 export type Overrides = {
   growth: number | null;
@@ -74,7 +74,7 @@ export type Draft = {
 };
 
 export type Checked = {
-  financials: { revenue: number | null; ebitda: number | null; fcf: number | null; tax_rate: number | null; currency: Currency } | null;
+  financials: { revenue: number | null; ebitda: number | null; fcf: number | null; tax_rate: number | null; currency: Currency; flags: string[] } | null;
   errors: string[];
   warnings: string[];
 };
@@ -178,7 +178,9 @@ export const documentUrl = (id: string, page?: number) => `/api/runs/${encodeURI
 const digits = (n: number) => (Math.abs(n) >= 100 ? 0 : Math.abs(n) >= 10 ? 1 : 2);
 const number = (n: number, locale: string) => n.toLocaleString(locale, { maximumFractionDigits: digits(n) });
 
-/** Short form of an amount in crore (INR) or million (USD). */
+const SIGNS: Record<string, string> = { USD: "$", GBP: "£", EUR: "€" };
+
+/** Short form of an amount in crore (INR) or million (others). */
 export function money(value: number | null | undefined, currency: Currency | null | undefined): string {
   if (value == null) return "–";
   const sign = value < 0 ? "-" : "";
@@ -186,8 +188,9 @@ export function money(value: number | null | undefined, currency: Currency | nul
   if (currency === "INR") {
     return v >= 1e5 ? `${sign}₹${number(v / 1e5, "en-IN")} lakh cr` : `${sign}₹${number(v, "en-IN")} cr`;
   }
-  if (v >= 1e6) return `${sign}$${number(v / 1e6, "en-US")}T`;
-  return v >= 1e3 ? `${sign}$${number(v / 1e3, "en-US")}B` : `${sign}$${number(v, "en-US")}M`;
+  const start = sign + (SIGNS[currency ?? "USD"] ?? `${currency} `);
+  if (v >= 1e6) return `${start}${number(v / 1e6, "en-US")}T`;
+  return v >= 1e3 ? `${start}${number(v / 1e3, "en-US")}B` : `${start}${number(v, "en-US")}M`;
 }
 
 export const pct = (v: number | null | undefined, places = 1) => (v == null ? "–" : `${(v * 100).toFixed(places)}%`);

@@ -41,6 +41,11 @@ const GROUPS: { title: string; rows: Row[] }[] = [
   },
 ];
 const UNITS: [Unit, string][] = [["one", "Full amounts"], ["thousand", "Thousands"], ["lakh", "Lakhs"], ["million", "Millions"], ["crore", "Crores"], ["billion", "Billions"]];
+const CURRENCIES: [Currency, string][] = [
+  ["INR", "Indian rupees (₹)"], ["USD", "US dollars ($)"], ["GBP", "British pounds (£)"], ["EUR", "Euros (€)"], ["AED", "UAE dirhams"], ["AUD", "Australian dollars"],
+  ["CAD", "Canadian dollars"], ["CHF", "Swiss francs"], ["CNY", "Chinese yuan"], ["HKD", "Hong Kong dollars"], ["JPY", "Japanese yen"], ["SGD", "Singapore dollars"],
+];
+const priceUnit = (c: Currency) => (c === "INR" ? "₹ crore" : c === "USD" ? "$ million" : c === "GBP" ? "£ million" : c === "EUR" ? "€ million" : `${c} million`);
 const FIELD = "h-10 w-full rounded-lg border border-edge bg-black px-3 text-sm outline-none transition-colors focus:border-ink disabled:opacity-50";
 
 const show = (v: number | null) => (v === null ? "" : v.toLocaleString("en-US", { maximumFractionDigits: 4 }));
@@ -105,6 +110,7 @@ export default function Confirm({ run, confirm, cancel }: { run: Run; confirm: (
 
   const edit = (change: Partial<typeof about>) => setAbout({ ...about, ...change });
   const result = checked?.financials;
+  const rate = result?.flags.find((f) => f.startsWith(`Converted from ${about.currency} `));
   const problems = [...new Set([...warnings, ...(checked?.warnings ?? [])])];
 
   return (
@@ -157,11 +163,11 @@ export default function Confirm({ run, confirm, cancel }: { run: Run; confirm: (
 
       <Section title="The figures" note={`${typed ? "For a full year." : "Type them as the PDF prints them."} One wrong unit makes everything 100 times too big or small.`}>
         <div className="mb-6 grid gap-4 sm:grid-cols-2">
-          <Field label="Currency">
+          <Field label="Currency" hint={rate ?? (about.currency && !["INR", "USD"].includes(about.currency) ? "Converted to US dollars at the latest rate" : undefined)}>
             <select className={FIELD} value={about.currency ?? ""} onChange={(e) => edit({ currency: (e.target.value || null) as Currency | null })}>
               <option value="">Choose</option>
-              <option value="INR">Indian rupees (₹)</option>
-              <option value="USD">US dollars ($)</option>
+              {CURRENCIES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+              {read.currency && !CURRENCIES.some(([code]) => code === read.currency) && <option value={read.currency}>{read.currency}</option>}
             </select>
           </Field>
           <Field label={typed ? "Amounts are in" : "The PDF's amounts are in"}>
@@ -245,8 +251,7 @@ export default function Confirm({ run, confirm, cancel }: { run: Run; confirm: (
           </Field>
           <Field label="In">
             <select className={FIELD} value={priceCurrency} onChange={(e) => setChosen(e.target.value as Currency)}>
-              <option value="INR">₹ crore</option>
-              <option value="USD">$ million</option>
+              {[...new Set(["INR", "USD", about.currency, priceCurrency])].map((c) => c && <option key={c} value={c}>{priceUnit(c)}</option>)}
             </select>
           </Field>
         </div>
