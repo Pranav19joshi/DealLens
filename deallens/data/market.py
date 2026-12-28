@@ -26,6 +26,9 @@ EXCHANGES = {
     "EBS": "CH", "STO": "SE", "CPH": "DK", "HEL": "FI", "OSL": "NO", "BRU": "BE",
     "JPX": "JP", "HKG": "HK", "SHH": "CN", "SHZ": "CN", "KSC": "KR", "KOE": "KR", "TAI": "TW",
     "SES": "SG", "ASX": "AU", "TOR": "CA", "SAO": "BR", "MEX": "MX", "SAU": "SA", "JNB": "ZA",
+    "VIE": "AT", "LIS": "PT", "ISE": "IE", "WSE": "PL", "PRA": "CZ", "ATH": "GR", "IST": "TR", "TLV": "IL",
+    "DFM": "AE", "DOH": "QA", "KUW": "KW", "CAI": "EG", "JKT": "ID", "KLS": "MY", "SET": "TH", "PHS": "PH",
+    "TWO": "TW", "NZE": "NZ", "VAN": "CA", "NEO": "CA", "CNQ": "CA", "BUE": "AR", "SGO": "CL", "IOB": "GB",
 }  # fmt: skip
 
 # Yahoo country name -> the same codes, used to spot a company's home listing
@@ -101,6 +104,7 @@ class CompanyData:
     lease_debt: float | None = None  # part of total_debt
     stakes: float | None = None  # shares of other companies whose profit isn't in EBITDA, at book value
     profit_growth: float | None = None  # forecast, like expected_growth
+    based_in: str = ""  # Yahoo's name of the country, also for countries not in COUNTRIES
 
     def __post_init__(self) -> None:
         # Under US rules rent is taken out of profit, so counting the leases as debt too would subtract them twice.
@@ -118,6 +122,11 @@ class CompanyData:
         if (past := f.revenue / f.revenue_prior - 1) > forecast:
             self.expected_growth = past
             f.flags.append(SALES_DROP)
+
+    @property
+    def well_tested(self) -> bool:
+        """The settings and accuracy tests cover only Indian and US companies."""
+        return self.listing_country in ("IN", "US") and self.based_in in ("", "India", "United States")
 
     @property
     def company_id(self) -> str:
@@ -523,6 +532,7 @@ class YahooSource:
             industry=info.get("industry") or "",
             listing_country=listing,
             home_country=COUNTRIES.get(info.get("country"), listing),
+            based_in=info.get("country") or "",
             currency=currency,
             price_currency=price_currency,
             market_cap=float(info["marketCap"]),
