@@ -173,6 +173,9 @@ export const eventsUrl = (id: string) => `/api/runs/${encodeURIComponent(id)}/ev
 
 export const documentUrl = (id: string, page?: number) => `/api/runs/${encodeURIComponent(id)}/document${page ? `#page=${page}` : ""}`;
 
+/** How the note about companies outside the US and India starts. The page shows it on top. */
+export const ELSEWHERE = "DealLens works best for US and Indian companies";
+
 // --- formatting ---------------------------------------------------------------
 
 const digits = (n: number) => (Math.abs(n) >= 100 ? 0 : Math.abs(n) >= 10 ? 1 : 2);

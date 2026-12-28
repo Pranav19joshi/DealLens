@@ -9,7 +9,7 @@ import PriceScale from "@/components/PriceScale";
 import Risks from "@/components/Risks";
 import { ErrorNote, Section, Spinner } from "@/components/ui";
 import ValueChart from "@/components/ValueChart";
-import { call, documentUrl, money, pct, verdictTone, type Overrides, type Run, type Tone, type Valuation, type Verdict } from "@/lib/api";
+import { call, documentUrl, ELSEWHERE, money, pct, verdictTone, type Overrides, type Run, type Tone, type Valuation, type Verdict } from "@/lib/api";
 
 const TABS = ["value", "peers", "risks", "memo"] as const;
 type Tab = (typeof TABS)[number];
@@ -82,7 +82,7 @@ export default function Results({ run, send, edit }: { run: Run; send: (action: 
     { key: "risks", label: "Risks", count: found },
     { key: "memo", label: "Memo" },
   ];
-  const notes = [...new Set([...valuation.warnings, ...(run.financials?.flags ?? [])])];
+  const notes = [...new Set([...valuation.warnings, ...(run.financials?.flags ?? [])])].filter((n) => !n.startsWith(ELSEWHERE));
 
   function open(key: Tab) {
     setTab(key);

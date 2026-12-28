@@ -7,7 +7,7 @@ import Confirm from "@/components/Confirm";
 import Progress from "@/components/Progress";
 import Results from "@/components/Results";
 import { ErrorNote, Spinner } from "@/components/ui";
-import { call, eventsUrl, type Run } from "@/lib/api";
+import { call, ELSEWHERE, eventsUrl, type Run } from "@/lib/api";
 
 export default function Page() {
   return (
@@ -86,9 +86,11 @@ function RunPage({ id }: { id: string }) {
   }
   // Everything but the memo is ready before the memo is written.
   const ready = run.valuation && run.verdict && run.base && run.deal && run.peers && run.risks && run.status.stages.verdict?.state === "done";
+  const care = run.financials?.flags.find((f) => f.startsWith(ELSEWHERE));
   return (
     <div className="mx-auto max-w-6xl px-5 py-8 sm:py-12">
       {error && <div className="mb-6"><ErrorNote>{error}</ErrorNote></div>}
+      {care && <p role="note" className="mb-6 rounded-lg border border-warn/30 bg-warn/10 px-4 py-3 text-sm text-warn">{care}.</p>}
       {run.extraction && (run.state === "needs_confirmation" || (editing && run.state !== "running")) ? (
         <Confirm
           run={run}
